@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/prs-1/2026/prm-manifest.schema.json",
+  "title": "PRS 1 Prompt Reproduction Manifest (PRM)",
+  "description": "Machine-readable run manifest defined by PRS 1:2026 (draft). Field semantics are normative in the specification text; this schema enforces structure and the fields mandatory at every conformance level. Level-specific completeness is defined by Annex A (conformance matrix) and Clause 23 (disclosure gaps cap the level); see tools/prs_tools.py for a reference checker.",
+  "type": "object",
+  "required": ["prm_version", "manifest_id", "claimed_level", "deployment_class", "temporal", "model", "inference", "context", "interaction", "attempts", "outputs", "disclosure_gaps"],
+  "additionalProperties": false,
+  "properties": {
+    "prm_version": { "const": "1.0" },
+    "manifest_id": { "type": "string", "description": "Unique identifier for this manifest, e.g. a UUID or urn." },
+    "title": { "type": "string" },
+    "claimed_level": { "enum": ["R0", "R1", "R2", "R3", "R4"] },
+    "assessed_by": { "enum": ["self", "third-party"], "default": "self" },
+    "deployment_class": { "enum": ["hosted", "open-weight", "mixed"] },
+
+    "temporal": {
+      "type": "object",
+      "required": ["run_started_utc", "run_ended_utc", "manifest_created_utc"],
+      "additionalProperties": false,
+      "properties": {
+        "run_started_utc": { "$ref": "#/$defs/timestamp" },
+        "run_ended_utc": { "$ref": "#/$defs/timestamp" },
+        "manifest_created_utc": { "$ref": "#/$defs/timestamp" },
+        "published_utc": { "$ref": "#/$defs/timestamp" },
+        "timezone_of_operator": { "type": "string", "description": "IANA zone, e.g. America/Los_Angeles" },
+        "model_availability_window": { "type": "string", "description": "Known dates the exact model snapshot is/was available, if published by the provider." }
+      }
+    },
+
+    "model": {
+      "type": "object",
+      "required": ["models"],
+      "additionalProperties": false,
+      "properties": {
+        "models": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/model_entry" } }
+      }
+    },
+
+    "inference": {
+      "type": "object",
+      "required": ["calls_share_configuration", "default_configuration"],
+      "additionalProperties": false,
+      "properties": {
+        "calls_share_configuration": { "type": "boolean", "description": "true if every model call used default_configuration; false requires per-call parameters in the transcript." },
+        "default_configuration": { "$ref": "#/$defs/sampling" },
+        "engine": { "$ref": "#/$defs/engine" },
+        "hardware": { "$ref": "#/$defs/hardware" }
+      }
+    },
+
+    "context": {
+      "type": "object",
+      "required": ["system_prompts", "instruction_files", "tools_offered"],
+      "additionalProperties": false,
+      "properties": {
+        "system_prompts": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "product_injected_context_known": { "type": "boolean", "description": "false if a product/harness adds hidden context the operator cannot see." },
+        "instruction_files": { "type": "array", "items": { "$ref": "#/$defs/content_ref" }, "description": "CLAUDE.md, AGENTS.md, .cursorrules, memory files etc. Empty files shall still be listed with their hash." },
+        "memory": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "attachments": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "retrieval": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "tools_offered": { "type": "array", "items": { "$ref": "#/$defs/tool_def" } },
+        "prompt_caching": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "ttl": { "type": "string" },
+            "breakpoints": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "harness": { "$ref": "#/$defs/harness" },
+    "environment": { "$ref": "#/$defs/environment" },
+
+    "interaction": {
+      "type": "object",
+      "required": ["transcript", "human_turn_count", "human_interventions"],
+      "additionalProperties": false,
+      "properties": {
+        "transcript": { "$ref": "#/$defs/content_ref", "description": "Complete ordered record: every message, model call, tool call and tool result (clause 14)." },
+        "transcript_completeness": { "enum": ["complete", "human-turns-only", "partial", "none"] },
+        "human_turn_count": { "type": "integer", "minimum": 0 },
+        "session_prior_turns": { "type": "integer", "minimum": 0, "description": "Turns in the same session before the turn that produced the output under claim." },
+        "human_interventions": { "type": "array", "items": { "$ref": "#/$defs/intervention" } },
+        "permission_approvals": { "type": "integer", "minimum": 0 }
+      }
+    },
+
+    "tool_io": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recorded": { "type": "boolean" },
+        "record": { "$ref": "#/$defs/content_ref" },
+        "external_fetches": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "replay_supported": { "type": "boolean" }
+      }
+    },
+
+    "attempts": {
+      "type": "object",
+      "required": ["total_attempts", "selection_method"],
+      "additionalProperties": false,
+      "properties": {
+        "total_attempts": { "type": "integer", "minimum": 1 },
+        "attempt_ids": { "type": "array", "items": { "type": "string" } },
+        "selection_method": { "enum": ["only-attempt", "first-attempt", "best-of-n", "human-curated", "unknown"] },
+        "selection_criteria": { "type": "string" },
+        "variance_summary": { "type": "string" }
+      }
+    },
+
+    "post_processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "human_edits": { "type": "boolean" },
+        "edit_hours": { "type": "number", "minimum": 0 },
+        "raw_output": { "$ref": "#/$defs/content_ref" },
+        "diff_to_published": { "$ref": "#/$defs/content_ref" },
+        "description": { "type": "string" }
+      }
+    },
+
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "content"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "content": { "$ref": "#/$defs/content_ref" },
+          "published_url": { "type": "string" },
+          "is_raw_model_output": { "type": "boolean" },
+          "readable_source_available": { "type": "boolean" }
+        }
+      }
+    },
+
+    "accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_calls": { "type": "integer", "minimum": 0 },
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "cache_write_tokens": { "type": "integer", "minimum": 0 },
+        "cache_read_tokens": { "type": "integer", "minimum": 0 },
+        "output_tokens": { "type": "integer", "minimum": 0 },
+        "reasoning_tokens": { "type": "integer", "minimum": 0 },
+        "wall_clock_seconds": { "type": "number", "minimum": 0 },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "basis": { "enum": ["invoiced", "api-list-price-equivalent", "estimate"] },
+            "price_table_date": { "type": "string", "format": "date" },
+            "subsidised": { "type": "boolean", "description": "true if the operator did not pay the stated amount (subscription, credits, employee access)." }
+          }
+        }
+      }
+    },
+
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": { "type": "string" },
+        "method": { "type": "string" },
+        "independent": { "type": "boolean" },
+        "results": { "$ref": "#/$defs/content_ref" }
+      }
+    },
+
+    "operator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "affiliation": { "type": "string" },
+        "conflict_of_interest": { "type": "string", "description": "e.g. employed by the model provider; early access; free usage." },
+        "access_tier": { "type": "string", "description": "Plan / tier / rate-limit class used, e.g. API tier 4, internal, Pro subscription." }
+      }
+    },
+
+    "redactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["location", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "location": { "type": "string" },
+          "reason": { "enum": ["secret", "personal-data", "third-party-confidential", "safety", "other"] },
+          "replaced_with_hash": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+
+    "disclosure_gaps": {
+      "type": "array",
+      "description": "Every field the operator knows exists but cannot or will not disclose. An empty array is an affirmative claim of completeness.",
+      "items": {
+        "type": "object",
+        "required": ["field", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "field": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "description": "e.g. sigstore, minisign, gpg" },
+        "bundle_digest": { "$ref": "#/$defs/sha256" },
+        "signature_ref": { "type": "string" }
+      }
+    }
+  },
+
+  "$defs": {
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$|[+-][0-9]{2}:[0-9]{2}$" },
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "content_ref": {
+      "type": "object",
+      "description": "A piece of content, by inline text, bundle path, or URL; always with a digest when the content exists.",
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "inline": { "type": "string" },
+        "path": { "type": "string", "description": "Path relative to bundle root." },
+        "url": { "type": "string" },
+        "digest": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "media_type": { "type": "string" },
+        "disclosed": { "type": "boolean", "default": true },
+        "note": { "type": "string" }
+      }
+    },
+    "model_entry": {
+      "type": "object",
+      "required": ["role", "provider_or_hub", "identifier"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "type": "string", "description": "e.g. primary, subagent, judge, embedding, image" },
+        "provider_or_hub": { "type": "string", "description": "e.g. anthropic-api, aws-bedrock, google-vertex, huggingface, local" },
+        "identifier": { "type": "string", "description": "Exact model ID as sent, e.g. claude-fable-5-2, or repo id org/name." },
+        "resolved_identifier": { "type": "string", "description": "Model ID echoed by the service in the response, if different (alias resolution)." },
+        "snapshot": { "type": "string", "description": "Dated snapshot or version string, if the provider exposes one." },
+        "api_version": { "type": "string", "description": "e.g. anthropic-version header value." },
+        "beta_features": { "type": "array", "items": { "type": "string" } },
+        "region": { "type": "string" },
+        "endpoint": { "type": "string" },
+        "sample_request_ids": { "type": "array", "items": { "type": "string" } },
+        "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Hub commit SHA (open-weight)." },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "digest"],
+            "additionalProperties": false,
+            "properties": { "path": { "type": "string" }, "digest": { "$ref": "#/$defs/sha256" }, "bytes": { "type": "integer" } }
+          }
+        },
+        "tokenizer": { "$ref": "#/$defs/content_ref" },
+        "chat_template": { "$ref": "#/$defs/content_ref" },
+        "quantization": { "type": "string", "description": "none, or method+bits+group size, e.g. AWQ int4 g128, GGUF Q4_K_M, FP8 E4M3 dynamic" },
+        "adapters": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "archive": { "$ref": "#/$defs/content_ref", "description": "Mirror of weights for when the hub revision disappears." },
+        "license": { "type": "string" }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temperature": { "type": "number" },
+        "top_p": { "type": "number" },
+        "top_k": { "type": "integer" },
+        "min_p": { "type": "number" },
+        "repetition_penalty": { "type": "number" },
+        "frequency_penalty": { "type": "number" },
+        "presence_penalty": { "type": "number" },
+        "seed": { "type": "integer" },
+        "max_output_tokens": { "type": "integer" },
+        "stop_sequences": { "type": "array", "items": { "type": "string" } },
+        "logit_bias": { "type": "object" },
+        "reasoning": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": { "type": "string", "description": "e.g. off, enabled, adaptive" },
+            "effort": { "type": "string", "description": "Provider effort tier as named, e.g. low, medium, high, xhigh, max" },
+            "budget_tokens": { "type": "integer" },
+            "effort_source": { "enum": ["explicit", "harness-default", "provider-default", "unknown"] }
+          }
+        },
+        "fast_mode": { "type": "boolean" },
+        "service_tier": { "type": "string" },
+        "structured_output": { "$ref": "#/$defs/content_ref" },
+        "tool_choice": { "type": "string" },
+        "parallel_tool_calls": { "type": "boolean" },
+        "unset_parameters_are": { "enum": ["provider-default", "engine-default", "harness-default"] }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "e.g. vllm, sglang, llama.cpp, tensorrt-llm, transformers, hosted-opaque" },
+        "version": { "type": "string" },
+        "commit": { "type": "string" },
+        "container_image": { "$ref": "#/$defs/content_ref" },
+        "launch_command": { "type": "string" },
+        "dtype": { "type": "string" },
+        "kv_cache_dtype": { "type": "string" },
+        "attention_backend": { "type": "string" },
+        "tensor_parallel": { "type": "integer" },
+        "pipeline_parallel": { "type": "integer" },
+        "max_model_len": { "type": "integer" },
+        "max_batch_size": { "type": "integer" },
+        "batch_invariant": { "type": "boolean" },
+        "prefix_caching": { "type": "boolean" },
+        "chunked_prefill": { "type": "boolean" },
+        "speculative_decoding": { "type": "string" },
+        "env_vars": { "type": "object", "additionalProperties": { "type": "string" } },
+        "deterministic_flags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accelerator": { "type": "string" },
+        "count": { "type": "integer" },
+        "driver_version": { "type": "string" },
+        "cuda_or_rocm_version": { "type": "string" },
+        "cudnn_version": { "type": "string" },
+        "interconnect": { "type": "string" },
+        "cpu": { "type": "string" },
+        "host_os": { "type": "string" }
+      }
+    },
+    "tool_def": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["builtin", "mcp", "plugin", "skill", "subagent", "custom", "provider-server-tool"] },
+        "version": { "type": "string" },
+        "schema": { "$ref": "#/$defs/content_ref" },
+        "source": { "type": "string" },
+        "transport": { "type": "string" },
+        "used": { "type": "boolean" }
+      }
+    },
+    "harness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "e.g. claude-code, cowork, claude.ai, agent-sdk, custom" },
+        "version": { "type": "string" },
+        "surface": { "type": "string", "description": "cli, desktop, web, ide, headless" },
+        "invocation": { "type": "string", "description": "Exact command or UI path." },
+        "settings": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "permission_mode": { "type": "string" },
+        "plugins": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "skills": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "mcp_servers": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "subagent_definitions": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "hooks": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "orchestration": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": { "type": "string", "description": "e.g. single-agent, subagents, workflow, ultracode, loop, goal" },
+            "per_agent_overrides": { "$ref": "#/$defs/content_ref" },
+            "max_parallel_agents": { "type": "integer" },
+            "total_agents_spawned": { "type": "integer" }
+          }
+        },
+        "stop_condition": { "type": "string" },
+        "budget_limits": { "type": "string" },
+        "context_management": { "type": "string", "description": "compaction / summarisation policy and number of compactions" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "container_image": { "$ref": "#/$defs/content_ref" },
+        "os": { "type": "string" },
+        "architecture": { "type": "string" },
+        "runtimes": { "type": "object", "additionalProperties": { "type": "string" } },
+        "packages_lockfiles": { "type": "array", "items": { "$ref": "#/$defs/content_ref" } },
+        "browser": { "type": "string" },
+        "graphics_renderer": { "type": "string", "description": "e.g. WebGL UNMASKED_RENDERER string; SwiftShader vs hardware GPU" },
+        "initial_filesystem": { "$ref": "#/$defs/content_ref" },
+        "working_directory": { "type": "string" },
+        "network_policy": { "type": "string" },
+        "locale": { "type": "string" },
+        "timezone": { "type": "string" },
+        "clock_frozen": { "type": "boolean" },
+        "env_var_names": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "intervention": {
+      "type": "object",
+      "required": ["kind", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "at_utc": { "$ref": "#/$defs/timestamp" },
+        "kind": { "enum": ["message", "interrupt", "approval", "denial", "file-edit", "config-change", "restart", "other"] },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}

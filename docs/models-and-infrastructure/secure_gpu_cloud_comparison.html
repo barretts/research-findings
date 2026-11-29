@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure GPU Cloud Matrix — Private & Low-Deposit Comparison</title>
+  <!-- Load Google Fonts: Inter for UI & JetBrains Mono for pricing/specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for smooth table navigation */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #334155;
+      outline: none;
+    }
+    html:not(.dark) input[type="range"] {
+      background: #cbd5e1;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10b981;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200 transition-colors duration-200">
+
+  <!-- Toast Notification Container (Replaces browser alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight">Secure GPU Cloud Matrix</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              100% Data-Center Verified
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+            Managed Tier 3/4 GPU rentals for small budgets — zero P2P community hosts
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Reset Button -->
+        <button id="btn-reset-filters" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
+          Reset Filters
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="btn-theme-toggle" aria-label="Toggle Light/Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 pb-44 sm:pb-32">
+
+    <!-- Interactive $10 Budget & Runtime Stretch Calculator -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <!-- Left Controls -->
+        <div class="space-y-4 lg:w-5/12">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Small-Fry Budget Simulator
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">How far does your budget stretch?</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Compare exact runtime hours against <strong class="text-slate-700 dark:text-slate-200">RunPod Secure Cloud</strong> across vetted Tier 3/4 data centers.
+            </p>
+          </div>
+
+          <!-- Budget Slider + Presets -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="budget-slider" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Your Out-of-Pocket Budget
+              </label>
+              <div class="flex items-center gap-1 font-mono text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                <span>$</span>
+                <input id="budget-input" type="number" min="0" max="500" step="1" value="10"
+                  class="w-16 bg-transparent border-b border-emerald-500/40 focus:border-emerald-500 focus:outline-none text-right font-mono font-bold" />
+              </div>
+            </div>
+
+            <input id="budget-slider" type="range" min="0" max="100" step="1" value="10" class="w-full" />
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button data-budget="0" class="budget-preset px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition">$0 (Free)</button>
+              <button data-budget="5" class="budget-preset px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition">$5</button>
+              <button data-budget="10" class="budget-preset px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40 transition">$10</button>
+              <button data-budget="25" class="budget-preset px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition">$25</button>
+              <button data-budget="50" class="budget-preset px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition">$50</button>
+            </div>
+          </div>
+
+          <!-- Safety & Credit Toggles -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 cursor-pointer select-none hover:border-emerald-500/40 transition">
+              <input id="toggle-free-credits" type="checkbox" checked class="mt-0.5 rounded text-emerald-500 focus:ring-emerald-500 bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700" />
+              <div>
+                <span class="block text-xs font-semibold">Include Free Credits</span>
+                <span class="block text-[11px] text-slate-500 dark:text-slate-400">Adds Modal ($30/mo) & Lightning credits</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 cursor-pointer select-none hover:border-emerald-500/40 transition">
+              <input id="toggle-prepaid-only" type="checkbox" class="mt-0.5 rounded text-emerald-500 focus:ring-emerald-500 bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700" />
+              <div>
+                <span class="block text-xs font-semibold">Prepaid Cap Only</span>
+                <span class="block text-[11px] text-slate-500 dark:text-slate-400">Auto-stops at $0 (no surprise bills)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Top Picks Summary -->
+        <div class="lg:w-7/12 flex flex-col justify-between rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold">Top Runtime Stretchers for Your Budget</h3>
+              <p id="top-picks-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Ranked by total hours you can run with $10 + free starter credits</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="calc-vram-filter" class="text-xs text-slate-500 dark:text-slate-400">Min VRAM:</label>
+              <select id="calc-vram-filter" class="text-xs font-medium rounded-lg px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-emerald-500">
+                <option value="0">Any VRAM</option>
+                <option value="24">24 GB+</option>
+                <option value="48" selected>48 GB+ (70B Q4 / LoRA)</option>
+                <option value="80">80 GB+ (A100 / H100)</option>
+                <option value="96">96 GB+ (RTX PRO / H200)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="top-picks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Mode Navigation Tabs -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start overflow-x-auto max-w-full">
+        <button data-tab="cards" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition whitespace-nowrap">
+          GPU Card Rates ($/hr)
+        </button>
+        <button data-tab="matrix" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition whitespace-nowrap">
+          Side-by-Side Matrix
+        </button>
+        <button data-tab="providers" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition whitespace-nowrap">
+          Security & Billing Rules (7)
+        </button>
+      </div>
+
+      <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500/20 border border-emerald-500"></span>
+        <span>Baseline: <strong>RunPod Secure Cloud</strong> ($10 min deposit)</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: GPU CARD RATES ($/HR) -->
+    <section id="tab-cards" class="space-y-4">
+      <!-- Filter & Sort Bar -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Search input -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Search GPU or Provider</label>
+            <input id="filter-search" type="text" placeholder="e.g. A6000, H100, Verda..."
+              class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <!-- GPU Class Filter -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">GPU Model / Tier</label>
+            <select id="filter-gpu-family" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-emerald-500">
+              <option value="all">All Secure GPUs (56 configs)</option>
+              <option value="RTX A6000">RTX A6000 (48 GB)</option>
+              <option value="L40">L40 / L40S (48 GB)</option>
+              <option value="RTX 6000 Ada">RTX 6000 Ada (48 GB)</option>
+              <option value="A100">A100 (40 GB & 80 GB)</option>
+              <option value="RTX PRO 6000">RTX PRO 6000 Blackwell (96 GB)</option>
+              <option value="H100">H100 PCIe / SXM (80 GB)</option>
+              <option value="H200">H200 / B200 (141–180 GB)</option>
+              <option value="entry">Budget 16–24 GB (T4, L4, 4090, A5000)</option>
+            </select>
+          </div>
+
+          <!-- Min Deposit Filter -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Max Upfront Deposit</label>
+            <select id="filter-deposit" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-emerald-500">
+              <option value="10">Up to $10 (All Listed)</option>
+              <option value="5">Up to $5 ($0 or $5 only)</option>
+              <option value="0">$0 Upfront Only</option>
+            </select>
+          </div>
+
+          <!-- Sort Order -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Sort Results By</label>
+            <select id="filter-sort" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-emerald-500">
+              <option value="price-asc">Lowest Price ($/hr)</option>
+              <option value="hours-desc">Most Hours for Budget</option>
+              <option value="vram-desc">Highest VRAM (GB)</option>
+              <option value="value-asc">Best $/GB VRAM Value</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Provider Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Providers:</span>
+          <div id="provider-pills" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Count & Data Table -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/50">
+          <span id="results-count" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Showing 56 GPU offerings</span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">On-demand single-GPU rates · Excludes persistent disk storage</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50/50 dark:bg-slate-950/30">
+                <th class="py-3.5 px-4">Provider</th>
+                <th class="py-3.5 px-4">GPU Card</th>
+                <th class="py-3.5 px-4">VRAM</th>
+                <th class="py-3.5 px-4">Hourly Rate</th>
+                <th class="py-3.5 px-4">vs. RunPod Secure</th>
+                <th class="py-3.5 px-4">Runtime on Budget</th>
+                <th class="py-3.5 px-4">Min Deposit / Billing</th>
+                <th class="py-3.5 px-4 text-right">Compare</th>
+              </tr>
+            </thead>
+            <tbody id="gpu-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SIDE-BY-SIDE MATRIX TABLE -->
+    <section id="tab-matrix" class="hidden space-y-4">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+        <div class="mb-4">
+          <h3 class="text-base sm:text-lg font-bold">Cross-Provider Hourly Card Price Matrix ($/hr)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Green badges highlight the lowest managed data-center price for each GPU tier. Dashes (—) indicate the provider does not list that card on-demand.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr id="matrix-header-row" class="bg-slate-100/80 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+                <!-- Populated dynamically -->
+              </tr>
+            </thead>
+            <tbody id="matrix-body" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROVIDER SECURITY, BILLING & DEPOSIT PROFILES -->
+    <section id="tab-providers" class="hidden space-y-4">
+      <div id="providers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Shortlist / Pin Comparison Drawer -->
+  <div id="pin-drawer" class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-300 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 w-full sm:w-auto overflow-x-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0">
+          Pinned (<span id="pin-count">0</span>/4):
+        </span>
+        <div id="pinned-chips" class="flex items-center gap-2">
+          <!-- Pinned items appear here -->
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+        <button id="btn-copy-summary" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          Copy Markdown Summary
+        </button>
+        <button id="btn-clear-pins" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED DATASET: MANAGED / SECURE GPU PROVIDERS ONLY (NO P2P HOSTS)
+    // =========================================================================
+    const PROVIDERS = {
+      runpod: {
+        id: 'runpod',
+        name: 'RunPod Secure Cloud',
+        shortName: 'RunPod Secure',
+        badge: 'Baseline',
+        isBaseline: true,
+        minDeposit: 10,
+        freeCredits: 0,
+        prepaidCap: true,
+        billingGranularity: 'Per-second',
+        billingType: 'Prepaid Wallet (Auto-stops at $0)',
+        infrastructure: 'Vetted Tier 3/4 Data Centers (Zero P2P hosts)',
+        compliance: ['SOC 2 Type II', 'ISO 27001', 'HIPAA (BAA)', 'GDPR'],
+        storageNote: 'Network storage $0.07/GB/mo; volume disk $0.10–$0.20/GB/mo.',
+        highlight: 'Your current baseline: $10 prepaid cap, per-second billing, wide GPU inventory.',
+        url: 'https://www.runpod.io/pricing'
+      },
+      verda: {
+        id: 'verda',
+        name: 'Verda (DataCrunch)',
+        shortName: 'Verda',
+        badge: 'EU + TEEs',
+        isBaseline: false,
+        minDeposit: 5,
+        freeCredits: 0,
+        prepaidCap: true,
+        billingGranularity: 'Per-minute / sec refund',
+        billingType: 'Prepaid Wallet (Auto-stops at $0)',
+        infrastructure: 'EU-Owned Green Data Centers (Finland & Iceland)',
+        compliance: ['SOC 2 Type II', 'ISO 27001', 'GDPR', 'Hardware TEE (CC)'],
+        storageNote: 'NVMe block storage $0.20/GiB/mo; zero egress fees.',
+        highlight: '$5 minimum deposit with prepaid protection and optional hardware Confidential Computing.',
+        url: 'https://verda.com'
+      },
+      thunder: {
+        id: 'thunder',
+        name: 'Thunder Compute',
+        shortName: 'Thunder Compute',
+        badge: 'Cheapest 48/80GB',
+        isBaseline: false,
+        minDeposit: 0,
+        freeCredits: 0,
+        prepaidCap: false,
+        billingGranularity: 'Per-minute',
+        billingType: 'Post-paid Card (Set shutdown timer)',
+        infrastructure: 'Managed US Tier 3/4 Data Centers (Single-Tenant)',
+        compliance: ['Single-Tenant Isolation', 'Zero Egress Fees'],
+        storageNote: 'First 100 GB instance disk FREE while running; snapshots $0.05/GB/mo.',
+        highlight: 'Lowest managed RTX A6000 ($0.35/hr) & A100 80GB ($1.09/hr) with 1-click VS Code.',
+        url: 'https://www.thundercompute.com/pricing'
+      },
+      hyperstack: {
+        id: 'hyperstack',
+        name: 'Hyperstack',
+        shortName: 'Hyperstack',
+        badge: '$10 Prepaid',
+        isBaseline: false,
+        minDeposit: 10,
+        freeCredits: 0,
+        prepaidCap: true,
+        billingGranularity: 'Per-minute',
+        billingType: 'Prepaid Wallet (Auto-stops at $0)',
+        infrastructure: 'NexGen Enterprise Data Centers (NA & Europe)',
+        compliance: ['ISO 27001', 'GDPR Compliant', 'Private VPCs'],
+        storageNote: 'High-speed SSD storage ~$0.10/TB/hr; zero ingress/egress fees.',
+        highlight: 'Matches RunPod’s $10 prepaid wallet safety with strong A100 ($1.35/hr) & H100 ($2.50/hr) rates.',
+        url: 'https://www.hyperstack.cloud/gpu-pricing'
+      },
+      modal: {
+        id: 'modal',
+        name: 'Modal',
+        shortName: 'Modal',
+        badge: '$30/mo Free',
+        isBaseline: false,
+        minDeposit: 0,
+        freeCredits: 30,
+        prepaidCap: false,
+        billingGranularity: 'Per-second (Scale-to-0)',
+        billingType: 'Serverless ($30/mo free credits included)',
+        infrastructure: 'Isolated gVisor Sandboxes on Managed Cloud',
+        compliance: ['SOC 2 Type II', 'gVisor Sandbox Isolation', 'HIPAA (Ent)'],
+        storageNote: '1 TiB free network egress/mo; volumes $0.09/GiB/mo. CPU/RAM ~$0.05/hr extra.',
+        highlight: 'Best for short scripts/inference: $30/mo free compute & scales to $0.00 the second your job ends.',
+        url: 'https://modal.com/pricing'
+      },
+      digitalocean: {
+        id: 'digitalocean',
+        name: 'DigitalOcean GPU',
+        shortName: 'DigitalOcean',
+        badge: 'First-Party Cloud',
+        isBaseline: false,
+        minDeposit: 0,
+        freeCredits: 0,
+        prepaidCap: false,
+        billingGranularity: 'Per-second (5-min min)',
+        billingType: 'Post-paid Card ($1 temp auth check)',
+        infrastructure: 'First-Party DigitalOcean Data Centers + VPCs',
+        compliance: ['SOC 2 Type II', 'ISO 27001', 'GDPR', 'Cloud Firewalls'],
+        storageNote: 'Includes local NVMe scratch disk; must destroy Droplet (not just power off) to stop billing.',
+        highlight: 'Rock-solid first-party cloud with private VPC networking and simple SSH Droplets.',
+        url: 'https://www.digitalocean.com/pricing/gpu-droplets'
+      },
+      lightning: {
+        id: 'lightning',
+        name: 'Lightning AI',
+        shortName: 'Lightning AI',
+        badge: 'No Card Free Tier',
+        isBaseline: false,
+        minDeposit: 0,
+        freeCredits: 15, // Up to 30 credits/mo (~$15 equivalent value on starter)
+        prepaidCap: false,
+        billingGranularity: 'Per-minute',
+        billingType: 'Free Monthly Credits + Pay-as-you-go',
+        infrastructure: 'Managed Cloud Studios backed by AWS & GCP',
+        compliance: ['SOC 2 Type II', 'AWS/GCP Backed', 'Zero Egress Fees'],
+        storageNote: 'First 10 GB persistent Drive free; $0.10/GB/mo after. 4-hr session limit on free tier.',
+        highlight: 'Zero credit card required to start; persistent Studio environment feels like a cloud laptop.',
+        url: 'https://lightning.ai/pricing'
+      }
+    };
+
+    // Individual GPU card offerings across the 7 secure providers
+    const GPU_OFFERINGS = [
+      // --- RunPod Secure Cloud ---
+      { id: 'rp-a5000', provider: 'runpod', gpu: 'RTX A5000', family: 'entry', vram: 24, price: 0.27, arch: 'Ampere' },
+      { id: 'rp-3090', provider: 'runpod', gpu: 'RTX 3090', family: 'entry', vram: 24, price: 0.50, arch: 'Ampere' },
+      { id: 'rp-a40', provider: 'runpod', gpu: 'A40', family: 'RTX A6000', vram: 48, price: 0.59, arch: 'Ampere' },
+      { id: 'rp-a6000', provider: 'runpod', gpu: 'RTX A6000', family: 'RTX A6000', vram: 48, price: 0.69, arch: 'Ampere' },
+      { id: 'rp-l4', provider: 'runpod', gpu: 'L4', family: 'entry', vram: 24, price: 0.69, arch: 'Ada' },
+      { id: 'rp-l40', provider: 'runpod', gpu: 'L40', family: 'L40', vram: 48, price: 0.82, arch: 'Ada' },
+      { id: 'rp-4090', provider: 'runpod', gpu: 'RTX 4090', family: 'entry', vram: 24, price: 0.89, arch: 'Ada' },
+      { id: 'rp-l40s', provider: 'runpod', gpu: 'L40S', family: 'L40', vram: 48, price: 1.09, arch: 'Ada' },
+      { id: 'rp-6000ada', provider: 'runpod', gpu: 'RTX 6000 Ada', family: 'RTX 6000 Ada', vram: 48, price: 1.09, arch: 'Ada' },
+      { id: 'rp-a100-pcie', provider: 'runpod', gpu: 'A100 PCIe 80GB', family: 'A100', vram: 80, price: 2.09, arch: 'Ampere' },
+      { id: 'rp-a100-sxm', provider: 'runpod', gpu: 'A100 SXM 80GB', family: 'A100', vram: 80, price: 2.19, arch: 'Ampere' },
+      { id: 'rp-pro6000', provider: 'runpod', gpu: 'RTX PRO 6000', family: 'RTX PRO 6000', vram: 96, price: 2.69, arch: 'Blackwell' },
+      { id: 'rp-h100-pcie', provider: 'runpod', gpu: 'H100 PCIe', family: 'H100', vram: 80, price: 2.89, arch: 'Hopper' },
+      { id: 'rp-h100-sxm', provider: 'runpod', gpu: 'H100 SXM', family: 'H100', vram: 80, price: 4.39, arch: 'Hopper' },
+      { id: 'rp-h200', provider: 'runpod', gpu: 'H200', family: 'H200', vram: 141, price: 5.29, arch: 'Hopper' },
+
+      // --- Verda (DataCrunch) ---
+      { id: 'vd-v100', provider: 'verda', gpu: 'Tesla V100', family: 'entry', vram: 16, price: 0.25, arch: 'Volta' },
+      { id: 'vd-a6000', provider: 'verda', gpu: 'RTX A6000', family: 'RTX A6000', vram: 48, price: 0.46, arch: 'Ampere' },
+      { id: 'vd-6000ada', provider: 'verda', gpu: 'RTX 6000 Ada', family: 'RTX 6000 Ada', vram: 48, price: 0.84, arch: 'Ada' },
+      { id: 'vd-a100-40', provider: 'verda', gpu: 'A100 40GB', family: 'A100', vram: 40, price: 0.87, arch: 'Ampere' },
+      { id: 'vd-l40s', provider: 'verda', gpu: 'L40S', family: 'L40', vram: 48, price: 1.04, arch: 'Ada' },
+      { id: 'vd-a100-80', provider: 'verda', gpu: 'A100 80GB', family: 'A100', vram: 80, price: 1.22, arch: 'Ampere' },
+      { id: 'vd-pro6000', provider: 'verda', gpu: 'RTX PRO 6000', family: 'RTX PRO 6000', vram: 96, price: 1.48, arch: 'Blackwell' },
+      { id: 'vd-pro6000-cc', provider: 'verda', gpu: 'RTX PRO 6000 CC (TEE)', family: 'RTX PRO 6000', vram: 96, price: 1.51, arch: 'Blackwell TEE' },
+      { id: 'vd-h100', provider: 'verda', gpu: 'H100 SXM', family: 'H100', vram: 80, price: 2.89, arch: 'Hopper' },
+      { id: 'vd-h200', provider: 'verda', gpu: 'H200', family: 'H200', vram: 141, price: 4.59, arch: 'Hopper' },
+
+      // --- Thunder Compute ---
+      { id: 'tc-a6000', provider: 'thunder', gpu: 'RTX A6000', family: 'RTX A6000', vram: 48, price: 0.35, arch: 'Ampere' },
+      { id: 'tc-l40', provider: 'thunder', gpu: 'L40', family: 'L40', vram: 48, price: 0.79, arch: 'Ada' },
+      { id: 'tc-a100-80', provider: 'thunder', gpu: 'A100 80GB', family: 'A100', vram: 80, price: 1.09, arch: 'Ampere' },
+      { id: 'tc-h100', provider: 'thunder', gpu: 'H100 SXM', family: 'H100', vram: 80, price: 3.20, arch: 'Hopper' },
+
+      // --- Hyperstack ---
+      { id: 'hs-a4000', provider: 'hyperstack', gpu: 'RTX A4000', family: 'entry', vram: 16, price: 0.15, arch: 'Ampere' },
+      { id: 'hs-a6000', provider: 'hyperstack', gpu: 'RTX A6000', family: 'RTX A6000', vram: 48, price: 0.50, arch: 'Ampere' },
+      { id: 'hs-l40', provider: 'hyperstack', gpu: 'L40', family: 'L40', vram: 48, price: 1.00, arch: 'Ada' },
+      { id: 'hs-a100-pcie', provider: 'hyperstack', gpu: 'A100 PCIe 80GB', family: 'A100', vram: 80, price: 1.35, arch: 'Ampere' },
+      { id: 'hs-a100-sxm', provider: 'hyperstack', gpu: 'A100 SXM 80GB', family: 'A100', vram: 80, price: 1.60, arch: 'Ampere' },
+      { id: 'hs-pro6000', provider: 'hyperstack', gpu: 'RTX PRO 6000', family: 'RTX PRO 6000', vram: 96, price: 1.85, arch: 'Blackwell' },
+      { id: 'hs-h100-pcie', provider: 'hyperstack', gpu: 'H100 PCIe', family: 'H100', vram: 80, price: 2.50, arch: 'Hopper' },
+      { id: 'hs-h100-sxm', provider: 'hyperstack', gpu: 'H100 SXM', family: 'H100', vram: 80, price: 3.20, arch: 'Hopper' },
+      { id: 'hs-h200', provider: 'hyperstack', gpu: 'H200 SXM', family: 'H200', vram: 141, price: 3.99, arch: 'Hopper' },
+
+      // --- Modal (Serverless) ---
+      { id: 'md-t4', provider: 'modal', gpu: 'Tesla T4', family: 'entry', vram: 16, price: 0.59, arch: 'Turing' },
+      { id: 'md-l4', provider: 'modal', gpu: 'L4', family: 'entry', vram: 24, price: 0.80, arch: 'Ada' },
+      { id: 'md-a10', provider: 'modal', gpu: 'A10', family: 'entry', vram: 24, price: 1.10, arch: 'Ampere' },
+      { id: 'md-l40s', provider: 'modal', gpu: 'L40S', family: 'L40', vram: 48, price: 1.95, arch: 'Ada' },
+      { id: 'md-a100-40', provider: 'modal', gpu: 'A100 40GB', family: 'A100', vram: 40, price: 2.10, arch: 'Ampere' },
+      { id: 'md-a100-80', provider: 'modal', gpu: 'A100 80GB', family: 'A100', vram: 80, price: 2.50, arch: 'Ampere' },
+      { id: 'md-pro6000', provider: 'modal', gpu: 'RTX PRO 6000', family: 'RTX PRO 6000', vram: 96, price: 3.03, arch: 'Blackwell' },
+      { id: 'md-h100', provider: 'modal', gpu: 'H100 SXM', family: 'H100', vram: 80, price: 3.95, arch: 'Hopper' },
+      { id: 'md-h200', provider: 'modal', gpu: 'H200 SXM', family: 'H200', vram: 141, price: 4.54, arch: 'Hopper' },
+
+      // --- DigitalOcean ---
+      { id: 'do-4000ada', provider: 'digitalocean', gpu: 'RTX 4000 Ada', family: 'entry', vram: 20, price: 0.76, arch: 'Ada' },
+      { id: 'do-6000ada', provider: 'digitalocean', gpu: 'RTX 6000 Ada', family: 'RTX 6000 Ada', vram: 48, price: 1.57, arch: 'Ada' },
+      { id: 'do-l40s', provider: 'digitalocean', gpu: 'L40S', family: 'L40', vram: 48, price: 1.57, arch: 'Ada' },
+      { id: 'do-h100', provider: 'digitalocean', gpu: 'H100 SXM', family: 'H100', vram: 80, price: 4.41, arch: 'Hopper' },
+      { id: 'do-h200', provider: 'digitalocean', gpu: 'H200', family: 'H200', vram: 141, price: 4.47, arch: 'Hopper' },
+
+      // --- Lightning AI ---
+      { id: 'la-t4', provider: 'lightning', gpu: 'Tesla T4', family: 'entry', vram: 16, price: 0.55, arch: 'Turing' },
+      { id: 'la-l4', provider: 'lightning', gpu: 'L4', family: 'entry', vram: 24, price: 0.79, arch: 'Ada' },
+      { id: 'la-a100-40', provider: 'lightning', gpu: 'A100 40GB', family: 'A100', vram: 40, price: 2.19, arch: 'Ampere' },
+      { id: 'la-l40s', provider: 'lightning', gpu: 'L40S', family: 'L40', vram: 48, price: 3.54, arch: 'Ada' },
+      { id: 'la-h200', provider: 'lightning', gpu: 'H200', family: 'H200', vram: 141, price: 4.50, arch: 'Hopper' },
+      { id: 'la-pro6000', provider: 'lightning', gpu: 'RTX PRO 6000', family: 'RTX PRO 6000', vram: 96, price: 4.64, arch: 'Blackwell' },
+      { id: 'la-h100', provider: 'lightning', gpu: 'H100 SXM', family: 'H100', vram: 80, price: 5.45, arch: 'Hopper' },
+    ];
+
+    // Baseline RunPod Secure prices by GPU family/model for accurate delta comparison
+    const RUNPOD_BASELINE_PRICES = {
+      'RTX A6000': 0.69,
+      'A40': 0.59,
+      'L40': 0.82,
+      'L40S': 1.09,
+      'RTX 6000 Ada': 1.09,
+      'A100 40GB': 2.09,
+      'A100 PCIe 80GB': 2.09,
+      'A100 80GB': 2.09,
+      'A100 SXM 80GB': 2.19,
+      'RTX PRO 6000': 2.69,
+      'RTX PRO 6000 CC (TEE)': 2.69,
+      'H100 PCIe': 2.89,
+      'H100 SXM': 4.39,
+      'H200': 5.29,
+      'H200 SXM': 5.29,
+      'L4': 0.69,
+      'Tesla T4': 0.50,
+      'Tesla V100': 0.50,
+      'RTX A4000': 0.27,
+      'RTX A5000': 0.27,
+      'RTX 3090': 0.50,
+      'RTX 4090': 0.89,
+      'RTX 4000 Ada': 0.69,
+      'A10': 0.69
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      budget: 10,
+      includeFreeCredits: true,
+      prepaidOnly: false,
+      calcMinVram: 48,
+      activeTab: 'cards',
+      searchQuery: '',
+      gpuFamily: 'all',
+      maxDeposit: 10,
+      sortBy: 'price-asc',
+      selectedProviders: new Set(Object.keys(PROVIDERS)),
+      pinnedIds: new Set(['rp-a6000', 'tc-a6000', 'vd-a6000'])
+    };
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-lg border border-slate-700 flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function getEffectiveBudget(providerId) {
+      const prov = PROVIDERS[providerId];
+      // If user budget is below provider's required minimum deposit and provider has no free credits
+      if (state.budget < prov.minDeposit && (!state.includeFreeCredits || prov.freeCredits === 0)) {
+        return { usable: 0, locked: true, reason: `Requires $${prov.minDeposit} min deposit` };
+      }
+      const credits = state.includeFreeCredits ? prov.freeCredits : 0;
+      return { usable: state.budget + credits, locked: false, creditsUsed: credits };
+    }
+
+    function formatHours(hours) {
+      if (hours <= 0) return '0.0 hrs';
+      if (hours >= 100) return `${Math.round(hours)} hrs`;
+      return `${hours.toFixed(1)} hrs`;
+    }
+
+    function getRunPodDeltaBadge(offering) {
+      if (offering.provider === 'runpod') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Baseline</span>`;
+      }
+      const baseline = RUNPOD_BASELINE_PRICES[offering.gpu];
+      if (!baseline) return `<span class="text-xs text-slate-400">—</span>`;
+
+      const pct = Math.round(((offering.price - baseline) / baseline) * 100);
+      if (pct < 0) {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${pct}% cheaper</span>`;
+      } else if (pct === 0) {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-500">Same price</span>`;
+      } else {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400">+${pct}%</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+
+    // Render Top Picks inside the Budget Stretch Calculator
+    function renderTopPicks() {
+      const grid = document.getElementById('top-picks-grid');
+      const subtitle = document.getElementById('top-picks-subtitle');
+
+      subtitle.textContent = `Ranked by runtime hours with $${state.budget} out-of-pocket ${state.includeFreeCredits ? '+ free starter credits' : '(no free credits)'}`;
+
+      let candidates = GPU_OFFERINGS.filter(item => {
+        const prov = PROVIDERS[item.provider];
+        if (state.prepaidOnly && !prov.prepaidCap) return false;
+        if (item.vram < state.calcMinVram) return false;
+        const eff = getEffectiveBudget(item.provider);
+        return !eff.locked && eff.usable > 0;
+      }).map(item => {
+        const eff = getEffectiveBudget(item.provider);
+        const hours = eff.usable / item.price;
+        return { ...item, hours, eff };
+      });
+
+      // Sort by highest runtime hours
+      candidates.sort((a, b) => b.hours - a.hours);
+
+      // Deduplicate by provider so user sees top 4 distinct providers
+      const seenProviders = new Set();
+      const topFour = [];
+      for (const c of candidates) {
+        if (!seenProviders.has(c.provider)) {
+          seenProviders.add(c.provider);
+          topFour.push(c);
+        }
+        if (topFour.length === 4) break;
+      }
+
+      if (topFour.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
+            No providers unlock at <strong>$${state.budget}</strong> with your current filters. Try raising your budget to <strong>$5</strong> or <strong>$10</strong>, or enable <strong>Include Free Credits</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = topFour.map((item, idx) => {
+        const prov = PROVIDERS[item.provider];
+        const isFirst = idx === 0;
+        return `
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border ${isFirst ? 'border-emerald-500/60 ring-1 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800'} flex flex-col justify-between gap-2 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-900 dark:text-white">${prov.shortName}</span>
+                  ${isFirst ? '<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-emerald-500 text-white">MAX HOURS</span>' : ''}
+                </div>
+                <div class="text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5">
+                  ${item.gpu} <span class="text-slate-400">· ${item.vram} GB</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">${formatHours(item.hours)}</div>
+                <div class="font-mono text-[11px] text-slate-500">$${item.price.toFixed(2)}/hr</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>${prov.prepaidCap ? '🛡️ Prepaid Cap' : item.eff.creditsUsed > 0 ? `🎁 +$${item.eff.creditsUsed} free credit` : '💳 Post-paid card'}</span>
+              <span>Min: $${prov.minDeposit}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Provider Filter Pills
+    function renderProviderPills() {
+      const container = document.getElementById('provider-pills');
+      container.innerHTML = Object.values(PROVIDERS).map(prov => {
+        const active = state.selectedProviders.has(prov.id);
+        return `
+          <button data-provider="${prov.id}"
+            class="provider-pill px-3 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1.5 ${
+              active
+                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+                : 'bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800 opacity-65 hover:opacity-100'
+            }">
+            <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-emerald-500' : 'bg-slate-400'}"></span>
+            ${prov.shortName}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render Main GPU Card Price Table
+    function renderGpuTable() {
+      const tbody = document.getElementById('gpu-table-body');
+      const countLabel = document.getElementById('results-count');
+
+      let filtered = GPU_OFFERINGS.filter(item => {
+        const prov = PROVIDERS[item.provider];
+        if (!state.selectedProviders.has(item.provider)) return false;
+        if (state.prepaidOnly && !prov.prepaidCap) return false;
+        if (prov.minDeposit > state.maxDeposit) return false;
+
+        if (state.gpuFamily !== 'all' && item.family !== state.gpuFamily) return false;
+
+        if (state.searchQuery.trim() !== '') {
+          const q = state.searchQuery.toLowerCase();
+          const matchGpu = item.gpu.toLowerCase().includes(q);
+          const matchProv = prov.name.toLowerCase().includes(q);
+          const matchArch = item.arch.toLowerCase().includes(q);
+          if (!matchGpu && !matchProv && !matchArch) return false;
+        }
+        return true;
+      }).map(item => {
+        const eff = getEffectiveBudget(item.provider);
+        const hours = eff.locked ? 0 : eff.usable / item.price;
+        const pricePerGb = item.price / item.vram;
+        return { ...item, eff, hours, pricePerGb };
+      });
+
+      // Apply Sort
+      filtered.sort((a, b) => {
+        if (state.sortBy === 'price-asc') return a.price - b.price;
+        if (state.sortBy === 'hours-desc') return b.hours - a.hours;
+        if (state.sortBy === 'vram-desc') return b.vram - a.vram || a.price - b.price;
+        if (state.sortBy === 'value-asc') return a.pricePerGb - b.pricePerGb;
+        return 0;
+      });
+
+      countLabel.textContent = `Showing ${filtered.length} secure GPU configuration${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-12 px-4 text-center text-sm text-slate-500 dark:text-slate-400">
+              No GPU offerings match your active filters. Click <strong>Reset Filters</strong> in the top bar to restore all 56 secure configurations.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const prov = PROVIDERS[item.provider];
+        const isPinned = state.pinnedIds.has(item.id);
+        const rowHighlight = prov.isBaseline ? 'bg-emerald-500/[0.03] dark:bg-emerald-500/[0.04]' : '';
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition ${rowHighlight}">
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                ${prov.shortName}
+                ${prov.isBaseline ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Your Baseline"></span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${prov.badge}</div>
+            </td>
+
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="font-semibold text-slate-800 dark:text-slate-100">${item.gpu}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${item.arch}</div>
+            </td>
+
+            <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs font-semibold">
+              <span class="px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${item.vram} GB</span>
+            </td>
+
+            <td class="py-3.5 px-4 whitespace-nowrap font-mono">
+              <span class="text-base font-bold text-slate-900 dark:text-white">$${item.price.toFixed(2)}</span>
+              <span class="text-xs text-slate-500">/hr</span>
+            </td>
+
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              ${getRunPodDeltaBadge(item)}
+            </td>
+
+            <td class="py-3.5 px-4 whitespace-nowrap font-mono">
+              ${
+                item.eff.locked
+                  ? `<span class="text-xs text-rose-500 font-sans font-medium">${item.eff.reason}</span>`
+                  : `<span class="text-sm font-bold text-emerald-600 dark:text-emerald-400">${formatHours(item.hours)}</span>
+                     ${item.eff.creditsUsed > 0 ? `<span class="block text-[10px] font-sans text-slate-400">incl. $${item.eff.creditsUsed} credit</span>` : ''}`
+              }
+            </td>
+
+            <td class="py-3.5 px-4 whitespace-nowrap text-xs">
+              <div class="font-medium text-slate-700 dark:text-slate-300">
+                ${prov.minDeposit === 0 ? '$0 upfront' : `$${prov.minDeposit} min deposit`}
+                ${prov.prepaidCap ? ' · <span class="text-emerald-600 dark:text-emerald-400">Prepaid</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-500">${prov.billingGranularity}</div>
+            </td>
+
+            <td class="py-3.5 px-4 whitespace-nowrap text-right">
+              <button data-pin="${item.id}"
+                class="pin-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  isPinned
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                }">
+                ${isPinned ? 'Pinned ✓' : '+ Pin'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Render Side-by-Side Cross-Provider Matrix
+    function renderMatrixTable() {
+      const headerRow = document.getElementById('matrix-header-row');
+      const tbody = document.getElementById('matrix-body');
+
+      const providerList = Object.values(PROVIDERS);
+
+      headerRow.innerHTML = `
+        <th class="py-3.5 px-4 font-bold text-slate-700 dark:text-slate-200 sticky left-0 bg-slate-100 dark:bg-slate-950 z-10 min-w-[170px]">
+          GPU Model (VRAM)
+        </th>
+        ${providerList.map(p => `
+          <th class="py-3.5 px-3 font-bold text-center min-w-[125px] ${p.isBaseline ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'text-slate-700 dark:text-slate-200'}">
+            <div>${p.shortName}</div>
+            <div class="text-[10px] font-normal text-slate-500 dark:text-slate-400">Min: $${p.minDeposit}</div>
+          </th>
+        `).join('')}
+      `;
+
+      // Curated rows for clean side-by-side comparison
+      const matrixRows = [
+        { label: 'Budget 16–24 GB', sub: 'T4 / L4 / A4000 / A5000', match: o => o.vram <= 24 },
+        { label: 'RTX A6000', sub: '48 GB · Ampere', match: o => o.gpu === 'RTX A6000' },
+        { label: 'L40 / L40S', sub: '48 GB · Ada Lovelace', match: o => o.gpu === 'L40' || o.gpu === 'L40S' },
+        { label: 'RTX 6000 Ada', sub: '48 GB · Ada Lovelace', match: o => o.gpu === 'RTX 6000 Ada' },
+        { label: 'A100 80GB', sub: '80 GB · PCIe / SXM', match: o => o.gpu.includes('A100') && o.vram === 80 },
+        { label: 'RTX PRO 6000', sub: '96 GB · Blackwell', match: o => o.gpu.includes('RTX PRO 6000') },
+        { label: 'H100 (80GB)', sub: '80 GB · PCIe / SXM', match: o => o.gpu.includes('H100') },
+        { label: 'H200 (141GB)', sub: '141 GB · HBM3e', match: o => o.gpu.includes('H200') }
+      ];
+
+      tbody.innerHTML = matrixRows.map(row => {
+        // Find cheapest offering per provider in this row
+        const cells = providerList.map(p => {
+          const matches = GPU_OFFERINGS.filter(o => o.provider === p.id && row.match(o));
+          if (matches.length === 0) return null;
+          matches.sort((a, b) => a.price - b.price);
+          return matches[0];
+        });
+
+        const validPrices = cells.filter(Boolean).map(c => c.price);
+        const minPrice = validPrices.length ? Math.min(...validPrices) : null;
+
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition">
+            <td class="py-3.5 px-4 sticky left-0 bg-white dark:bg-slate-900 z-10 border-r border-slate-200/60 dark:border-slate-800/60">
+              <div class="font-bold text-slate-900 dark:text-white">${row.label}</div>
+              <div class="text-[11px] text-slate-500">${row.sub}</div>
+            </td>
+            ${cells.map((cell, idx) => {
+              const p = providerList[idx];
+              const colBg = p.isBaseline ? 'bg-emerald-500/[0.04]' : '';
+              if (!cell) {
+                return `<td class="py-3.5 px-3 text-center text-slate-400 dark:text-slate-600 ${colBg}">—</td>`;
+              }
+              const isCheapest = cell.price === minPrice;
+              return `
+                <td class="py-3.5 px-3 text-center font-mono ${colBg}">
+                  <div class="inline-flex flex-col items-center">
+                    <span class="px-2 py-0.5 rounded-md font-bold ${
+                      isCheapest
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                        : 'text-slate-800 dark:text-slate-200'
+                    }">
+                      $${cell.price.toFixed(2)}/hr
+                    </span>
+                    <span class="text-[10px] font-sans text-slate-500 mt-0.5">${cell.gpu}</span>
+                  </div>
+                </td>
+              `;
+            }).join('')}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Render Provider Security & Billing Profile Cards
+    function renderProviderProfiles() {
+      const grid = document.getElementById('providers-grid');
+      grid.innerHTML = Object.values(PROVIDERS).map(prov => {
+        const cardCount = GPU_OFFERINGS.filter(o => o.provider === prov.id).length;
+        const minCardPrice = Math.min(...GPU_OFFERINGS.filter(o => o.provider === prov.id).map(o => o.price));
+
+        return `
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border ${prov.isBaseline ? 'border-emerald-500/50 ring-1 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800'} p-5 flex flex-col justify-between gap-4 shadow-sm">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white">${prov.name}</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${prov.infrastructure}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                  ${prov.badge}
+                </span>
+              </div>
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-950/70 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                ${prov.highlight}
+              </p>
+
+              <!-- Key Metrics Grid -->
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400">Min Deposit</span>
+                  <span class="font-mono font-bold text-slate-900 dark:text-white">
+                    ${prov.minDeposit === 0 ? '$0 Upfront' : `$${prov.minDeposit} Prepaid`}
+                  </span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400">GPUs Start At</span>
+                  <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">$${minCardPrice.toFixed(2)}/hr</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400">Billing</span>
+                  <span class="font-medium text-slate-800 dark:text-slate-200">${prov.billingGranularity}</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/80">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400">Overdraft Risk</span>
+                  <span class="font-medium ${prov.prepaidCap ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                    ${prov.prepaidCap ? 'Zero (Auto-stops)' : 'Post-paid Card'}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Compliance Badges -->
+              <div>
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Security & Compliance</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${prov.compliance.map(c => `
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      ${c}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>${prov.storageNote}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Bottom Pinned Comparison Drawer
+    function renderPinDrawer() {
+      const mainEl = document.getElementById('main-content');
+      const drawer = document.getElementById('pin-drawer');
+      const countSpan = document.getElementById('pin-count');
+      const chipsContainer = document.getElementById('pinned-chips');
+
+      countSpan.textContent = state.pinnedIds.size;
+
+      if (state.pinnedIds.size === 0) {
+        drawer.classList.add('translate-y-full');
+        if (mainEl) mainEl.style.paddingBottom = '2.5rem';
+        return;
+      }
+
+      drawer.classList.remove('translate-y-full');
+
+      chipsContainer.innerHTML = Array.from(state.pinnedIds).map(id => {
+        const item = GPU_OFFERINGS.find(o => o.id === id);
+        if (!item) return '';
+        const prov = PROVIDERS[item.provider];
+        return `
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs shrink-0">
+            <span class="font-semibold">${prov.shortName}:</span>
+            <span>${item.gpu}</span>
+            <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">$${item.price.toFixed(2)}/hr</span>
+            <button data-unpin="${item.id}" class="text-slate-400 hover:text-rose-500 font-bold ml-1" aria-label="Remove">×</button>
+          </div>
+        `;
+      }).join('');
+
+      // Ensure main content always clears the fixed bottom bar across mobile & desktop heights
+      requestAnimationFrame(() => {
+        if (mainEl && drawer) {
+          mainEl.style.paddingBottom = `${drawer.offsetHeight + 32}px`;
+        }
+      });
+    }
+
+    // Master Render Orchestrator
+// ... existing code ... -->
+      // Initial render
+      renderAll();
+      window.addEventListener('resize', renderPinDrawer);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+  "prm_version": "1.0",
+  "manifest_id": "urn:prs1:example:wquguru-fable52-fps-repro-04:2026-11-16",
+  "title": "SUBLEVEL 07 - independent replication of the Saltline prompt (experiment 04). Third-party assessment: R0, five gaps short of R1",
+  "claimed_level": "R0",
+  "assessed_by": "third-party",
+  "deployment_class": "hosted",
+  "temporal": {
+    "run_started_utc": "2026-11-10T00:00:00Z",
+    "run_ended_utc": "2026-11-10T23:59:59Z",
+    "manifest_created_utc": "2026-11-16T23:00:00Z",
+    "model_availability_window": "Author reports all runs executed 2026-11-10; exact start time not published (bounded to that date here)."
+  },
+  "model": {
+    "models": [
+      {
+        "role": "primary",
+        "provider_or_hub": "anthropic (via Claude Code, subscription)",
+        "identifier": "claude-fable-5-2"
+      }
+    ]
+  },
+  "inference": {
+    "calls_share_configuration": true,
+    "default_configuration": {
+      "reasoning": {
+        "effort_source": "harness-default"
+      },
+      "unset_parameters_are": "harness-default"
+    },
+    "engine": {
+      "name": "hosted-opaque"
+    }
+  },
+  "context": {
+    "system_prompts": [
+      {
+        "label": "Claude Code built-in system prompt",
+        "disclosed": false,
+        "note": "Determined by Claude Code 2.1.322; not reproduced by the author."
+      },
+      {
+        "label": "--append-system-prompt (builder_system_04.md)",
+        "url": "https://github.com/wquguru/fable52-fps-repro/blob/a7e1df3ce32eb2bb05e23ae457fe5fe2bffab961/prompts/builder_system_04.md",
+        "digest": "sha256:a2bdd1e42943bb43e7467d5e88fd70cb806a3df0201c1d7db9a82e8247bb4d41",
+        "bytes": 777
+      }
+    ],
+    "product_injected_context_known": false,
+    "instruction_files": [
+      {
+        "label": "none (empty working directory, no CLAUDE.md or AGENTS.md)",
+        "inline": "",
+        "note": "Per README FAQ."
+      }
+    ],
+    "attachments": [
+      {
+        "label": "user prompt (04-fps.md)",
+        "url": "https://github.com/wquguru/fable52-fps-repro/blob/a7e1df3ce32eb2bb05e23ae457fe5fe2bffab961/prompts/04-fps.md",
+        "digest": "sha256:e7a51d8324e35bd0eee7b76ff63986f772b91ddf32b90d74346286e2faf35613",
+        "bytes": 378
+      }
+    ],
+    "tools_offered": [
+      {
+        "name": "Claude Code built-in tools",
+        "kind": "builtin",
+        "version": "2.1.322",
+        "used": true
+      },
+      {
+        "name": "agent-browser",
+        "kind": "custom",
+        "used": true,
+        "source": "open / screenshot / eval / console; isolated session --session game04"
+      }
+    ],
+    "prompt_caching": {
+      "enabled": true,
+      "ttl": "1h"
+    }
+  },
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.322",
+    "surface": "headless",
+    "invocation": "claude -p \"$(cat prompts/04-fps.md)\" --model claude-fable-5-2 --permission-mode auto --append-system-prompt \"$(cat prompts/builder_system_04.md)\" --settings '{\"promptCacheTtl\":\"1h\"}' --max-budget-usd <budget> --output-format json",
+    "settings": [
+      {
+        "label": "scripts/run.sh",
+        "url": "https://github.com/wquguru/fable52-fps-repro/blob/a7e1df3ce32eb2bb05e23ae457fe5fe2bffab961/scripts/run.sh",
+        "digest": "sha256:69201c8e7f31140c33078f64351f99d310389101d2e4ecae1bdbc0599711e04e",
+        "bytes": 708
+      }
+    ],
+    "permission_mode": "auto",
+    "orchestration": {
+      "mode": "single-agent"
+    },
+    "stop_condition": "Model ends turn, or --max-budget-usd reached",
+    "budget_limits": "--max-budget-usd (value for run 04 not stated in README)"
+  },
+  "environment": {
+    "os": "macOS (Apple M2 Pro reported for a viewer benchmark; build host not stated)",
+    "browser": "Chrome via agent-browser",
+    "graphics_renderer": "Not stated; system prompt instructs the model to report SwiftShader if detected",
+    "working_directory": "empty directory"
+  },
+  "interaction": {
+    "transcript": {
+      "label": "per-run JSON (runs/04-fps.json)",
+      "disclosed": false,
+      "note": "Token metrics published in data/metrics.tsv; full transcript not published."
+    },
+    "transcript_completeness": "human-turns-only",
+    "human_turn_count": 1,
+    "session_prior_turns": 0,
+    "human_interventions": [],
+    "permission_approvals": 0
+  },
+  "tool_io": {
+    "recorded": false,
+    "replay_supported": false
+  },
+  "attempts": {
+    "total_attempts": 1,
+    "selection_method": "only-attempt",
+    "selection_criteria": "'Each experiment was run once.'"
+  },
+  "post_processing": {
+    "human_edits": false
+  },
+  "outputs": [
+    {
+      "name": "demos/04-fps/index.html",
+      "content": {
+        "url": "https://wquguru.github.io/fable52-fps-repro/demos/04-fps/",
+        "digest": "sha256:155918cef3cfb1860c441725b35d90893822d1e20c75cd4c79f06f3251b8f0de",
+        "bytes": 130777,
+        "media_type": "text/html",
+        "note": "Digest computed by assessor on 2026-11-16 from the GitHub Pages copy."
+      },
+      "published_url": "https://wquguru.github.io/fable52-fps-repro/demos/04-fps/",
+      "is_raw_model_output": true,
+      "readable_source_available": true
+    }
+  ],
+  "accounting": {
+    "model_calls": 73,
+    "input_tokens": 6606366,
+    "cache_write_tokens": 279077,
+    "cache_read_tokens": 6003260,
+    "output_tokens": 192947,
+    "wall_clock_seconds": 2446,
+    "cost": {
+      "amount": 15.96,
+      "currency": "USD",
+      "basis": "api-list-price-equivalent",
+      "price_table_date": "2026-11-10",
+      "subsidised": true
+    }
+  },
+  "evaluation": {
+    "acceptance_criteria": "Playable; three waves clearable; zero console errors",
+    "method": "Model-authored scripted playthrough plus author screenshots",
+    "independent": false
+  },
+  "operator": {
+    "name": "wquguru",
+    "affiliation": "independent",
+    "conflict_of_interest": "none stated",
+    "access_tier": "Claude subscription quota"
+  },
+  "disclosure_gaps": [
+    {
+      "field": "interaction.transcript (full)",
+      "reason": "Not published."
+    },
+    {
+      "field": "tool_io",
+      "reason": "Not recorded/published."
+    },
+    {
+      "field": "inference.default_configuration.reasoning.effort (value)",
+      "reason": "Harness default used; value not stated."
+    },
+    {
+      "field": "environment (versions of Chrome, agent-browser, OS)",
+      "reason": "Not stated."
+    },
+    {
+      "field": "temporal (exact times)",
+      "reason": "Only date stated."
+    },
+    {
+      "field": "inference.default_configuration.fast_mode",
+      "reason": "Not stated."
+    },
+    {
+      "field": "environment.network_policy",
+      "reason": "Not stated."
+    },
+    {
+      "field": "environment.graphics_renderer",
+      "reason": "Not stated in README; the system prompt asked the model to report it, but the report is not published."
+    }
+  ]
+}

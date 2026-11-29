@@ -1,0 +1,3 @@
+Same seed, same weights,
+same bytes fall from the machine:
+proof, not a story.

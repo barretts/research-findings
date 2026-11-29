@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krea 2 Facial Trait Prompting & Control Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+        .tab-active {
+            border-bottom: 2px solid #0d9488;
+            color: #0f766e;
+            font-weight: 600;
+        }
+        .pill-active {
+            background-color: #0d9488;
+            color: #ffffff;
+            border-color: #0d9488;
+        }
+        body {
+            background-color: #faf9f6;
+            color: #292524;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+<!-- Chosen Palette: Warm Stone & Alabaster (#faf9f6 background, #ffffff cards, #292524 charcoal text) with Deep Teal (#0d9488) primary accent and Warm Amber (#d97706) secondary highlight. -->
+
+<!-- Application Structure Plan: 
+The application is organized into a task-oriented, four-part interactive dashboard designed to solve the user's core problem ("Why do my physical trait prompts fail in Krea 2, and how do I fix them?"):
+1. Hero & Quick Verdict: Immediately answers the user's question directly and lets them select their environment (Local ComfyUI vs. Hosted Krea.ai Web App), which dynamically filters recommendations across the app.
+2. Interactive Prompt & Weight Builder (The Core Utility): Translates the report's 5 Prompting Rules and Trait-by-Trait Cheat Sheet into a hands-on generator. Users toggle specific facial features (nose, eyes, lips, ears, jaw/chin), adjust attention weight sliders, and immediately get properly front-loaded, anatomically detailed prompts formatted for either Hosted Krea.ai or Local ComfyUI (Krea2PromptWeight / Realistic Custom Face LoRA), complete with real-time warnings (e.g., hair covering ears, eyebrow bug, forced close-up trap).
+3. Why Vanilla Krea 2 Fails (Diagnostic Visualizer): Uses an interactive Chart.js radar/bar comparison and pipeline breakdown to explain the 4 architectural bottlenecks (RL/TDM Beauty Bias, Safety Layer Suppression, CFG 1.0 Lockout, Long-Caption Priors) vs. unlocked stacks.
+4. Unlock Methods & Step-by-Step Playbooks: A filterable comparison matrix of the 5 unlock methods and an interactive checklist for both the Local ComfyUI Stack (Workflow A) and Custom LoRA Training (Workflow B).
+Why this structure? Users struggling with prompts want an immediate diagnostic answer followed by an actionable tool they can copy-paste from right away, supported by deeper workflow checklists when they are ready to configure their environment.
+-->
+
+<!-- Visualization & Content Choices:
+1. Bottleneck & Stack Effectiveness Comparison (Chart.js Grouped Bar / Radar Chart): Compares Vanilla Krea 2 Turbo against Krea 2 RAW + Turbo LoRA + Refusal Bypass and Attention Weighting / Trait LoRA across 4 key metrics from the report (Anatomical Adherence, Facial Diversity, Speed/Efficiency, Setup Ease). Interaction: Toggle between Bar and Radar views or highlight specific bottlenecks. Justification: Visually demonstrates *why* vanilla Turbo collapses (~85% same-face convergence) and how stacking fixes restores control. Library: Chart.js (Canvas).
+2. Interactive Prompt & Weight Synthesizer (Custom HTML/JS Tool): Maps the Trait Cheat Sheet table and 5 Prompting Rules into clickable trait chips, intensity sliders, and live rule-validation alerts. Justification: Far more usable than a static markdown table; prevents user mistakes like forgetting short hair when prompting big ears or triggering the forced close-up trap. Library: Vanilla JS + Tailwind.
+3. Pipeline Suppression Diagram (Structured HTML/CSS Flexbox Flow): Visualizes how a text prompt passes through Qwen3-VL -> Safety/Refusal Layer -> DiT Attention -> TDM Turbo Distillation, highlighting where traits get flattened and where community fixes intervene. Justification: Replaces static diagrams without using SVG or Mermaid.
+4. Workflow & LoRA Parameter Explorer (Interactive Tabs & Checklists): Organizes Workflow A (ComfyUI nodes/settings) and Workflow B (AI Toolkit / Cloud training specs) into interactive step cards with copyable node/parameter values.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="sticky top-0 z-30 bg-[#faf9f6]/95 backdrop-blur border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-700 text-white font-bold text-sm">K2</span>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight">Krea 2 Facial Trait Studio</h1>
+                        <p class="text-xs text-stone-500">Overcoming Same-Face Bias &amp; Unlocking Distinct Anatomy</p>
+                    </div>
+                </div>
+                <nav class="flex items-center gap-1 sm:gap-4 text-xs sm:text-sm overflow-x-auto pb-1 sm:pb-0" aria-label="Main Navigation">
+                    <button onclick="scrollToSection('builder-section')" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 font-medium whitespace-nowrap transition">Prompt Builder</button>
+                    <button onclick="scrollToSection('diagnosis-section')" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 font-medium whitespace-nowrap transition">Why Prompts Fail</button>
+                    <button onclick="scrollToSection('methods-section')" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 font-medium whitespace-nowrap transition">5 Unlock Methods</button>
+                    <button onclick="scrollToSection('workflows-section')" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 font-medium whitespace-nowrap transition">Setup Checklists</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Hero & Environment Selector -->
+        <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
+                        <span>&#9888;</span> Confirmed Bottleneck: Vanilla Krea 2 Turbo "House-Style" Convergence
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
+                        Yes, you can generate large noses, big eyes, wide lips, and protruding ears—just not with plain text on stock Turbo.
+                    </h2>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        If typing <code class="px-1.5 py-0.5 bg-stone-100 rounded text-stone-800 text-xs">"large nose"</code> or <code class="px-1.5 py-0.5 bg-stone-100 rounded text-stone-800 text-xs">"big ears"</code> seems to do nothing, your phrasing isn't the problem. Stock Krea 2 combines RL beauty-standard alignment, 8-step distillation at <code class="px-1.5 py-0.5 bg-stone-100 rounded text-stone-800 text-xs">CFG 1.0</code>, and aggressive open-weight safety filtering that flattens unconventional facial geometry back toward a narrow editorial default.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 bg-stone-50 rounded-xl border border-stone-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Step 1: Select Your Environment</span>
+                        <span class="text-xs text-teal-700 font-medium" id="env-badge">Local ComfyUI / InvokeAI</span>
+                    </div>
+                    <p class="text-xs text-stone-600">
+                        What works depends on where you run Krea 2. Choose your setup below to tailor the prompt builder and unlock guides:
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5" role="group" aria-label="Environment Selector">
+                        <button id="btn-env-local" onclick="setEnvironment('local')" class="p-3 rounded-lg border text-left transition cursor-pointer border-teal-600 bg-teal-50/70 ring-1 ring-teal-600">
+                            <div class="font-bold text-sm text-stone-900">&#128187; Local Weights</div>
+                            <div class="text-xs text-stone-600 mt-0.5">ComfyUI / InvokeAI (Attention nodes + LoRAs)</div>
+                        </button>
+                        <button id="btn-env-hosted" onclick="setEnvironment('hosted')" class="p-3 rounded-lg border border-stone-200 bg-white text-left hover:border-stone-300 transition cursor-pointer">
+                            <div class="font-bold text-sm text-stone-900">&#9729; Hosted Krea.ai</div>
+                            <div class="text-xs text-stone-600 mt-0.5">Web App (Canvas sketch, Cloud LoRA, Krea 3)</div>
+                        </button>
+                    </div>
+                    <div id="env-summary-box" class="text-xs bg-white p-3 rounded-lg border border-stone-200 text-stone-700 leading-relaxed">
+                        <strong>Local Advantage:</strong> You can unlock full anatomical control by pairing <strong>Krea 2 RAW + Turbo LoRA</strong> with a <strong>Refusal-Reduction LoRA</strong>, <strong>Attention Weighting</strong> (<code class="text-teal-700">Krea2PromptWeight</code>), and the <strong>Realistic Custom Face</strong> LoRA.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Interactive Prompt & Weight Builder -->
+        <section id="builder-section" class="space-y-4">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">1. Interactive Facial Trait Prompt Builder</h2>
+                <p class="text-sm text-stone-600 mt-1">
+                    Build a Krea 2-optimized portrait prompt using the report's <strong>5 Operational Rules</strong> and <strong>Trait-by-Trait Cheat Sheet</strong>. Select your desired anatomical features below—the builder automatically front-loads traits, attaches concrete anatomical landmarks, adds hair/clothing anchors so priors don't overwrite your subject, and formats attention weights or LoRA tags for your environment.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Controls -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 space-y-6 shadow-sm">
+                    
+                    <!-- Subject Anchor -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="subject-age-gender" class="block text-xs font-semibold text-stone-700 mb-1">Subject &amp; Age</label>
+                            <select id="subject-age-gender" onchange="updatePromptOutput()" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-stone-800 focus:border-teal-600 focus:outline-none">
+                                <option value="a 32-year-old man">32-year-old man</option>
+                                <option value="a 28-year-old woman">28-year-old woman</option>
+                                <option value="a 55-year-old weathered man">55-year-old weathered man</option>
+                                <option value="a 48-year-old woman">48-year-old woman</option>
+                                <option value="a young adult person">Young adult person</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="subject-hair" class="block text-xs font-semibold text-stone-700 mb-1">Hair Placement (Crucial for Ears)</label>
+                            <select id="subject-hair" onchange="updatePromptOutput()" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-stone-800 focus:border-teal-600 focus:outline-none">
+                                <option value="short cropped dark hair">Short cropped hair (exposes ears)</option>
+                                <option value="hair pulled tightly back into a bun">Hair pulled tightly back (exposes ears)</option>
+                                <option value="buzzcut hair">Buzzcut / shaved head (max ear visibility)</option>
+                                <option value="shoulder-length wavy hair">Shoulder-length wavy hair</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="subject-framing" class="block text-xs font-semibold text-stone-700 mb-1">Camera Framing</label>
+                            <select id="subject-framing" onchange="updatePromptOutput()" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-stone-800 focus:border-teal-600 focus:outline-none">
+                                <option value="natural candid portrait">Candid head-and-shoulders portrait</option>
+                                <option value="medium shot from the waist up">Medium shot (waist up - avoids close-up trap)</option>
+                                <option value="three-quarter profile portrait">Three-quarter profile view</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Trait Toggles -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Select Target Facial Traits (Stackable)</span>
+                            <button onclick="resetTraits()" class="text-xs text-teal-700 hover:underline font-medium">Reset Traits</button>
+                        </div>
+                        <div id="trait-cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Local Options -->
+                    <div id="local-builder-controls" class="pt-4 border-t border-stone-200 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <label for="weight-slider" class="text-xs font-semibold text-stone-800">Attention Weight Intensity (<code class="text-teal-700">Krea2PromptWeight</code> / <code class="text-teal-700">Krea2T</code>)</label>
+                                <p class="text-[11px] text-stone-500">Start around 1.8–2.2; push to 2.5+ if default face resists.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input id="weight-slider" type="range" min="1.2" max="3.0" step="0.1" value="2.1" oninput="updatePromptOutput()" class="w-28 accent-teal-600 cursor-pointer">
+                                <span id="weight-display" class="text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded w-12 text-center">2.1</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 text-xs">
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input id="toggle-neg-weights" type="checkbox" checked onchange="updatePromptOutput()" class="rounded text-teal-600 focus:ring-teal-500">
+                                <span class="text-stone-700">Include Negative Counter-Weights (<code class="text-stone-600">Krea2PromptWeight</code> only)</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input id="toggle-lora-tags" type="checkbox" checked onchange="updatePromptOutput()" class="rounded text-teal-600 focus:ring-teal-500">
+                                <span class="text-stone-700">Append <em>Realistic Custom Face</em> LoRA tags</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Output Panel -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-stone-900 text-stone-100 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-400" id="output-mode-label">Local ComfyUI Weighted Prompt</span>
+                            <button onclick="copyPrompt()" id="copy-btn" class="px-3 py-1 rounded-md bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">
+                                Copy Prompt
+                            </button>
+                        </div>
+
+                        <div id="generated-prompt-box" class="bg-stone-800/90 border border-stone-700 rounded-xl p-4 text-sm font-mono text-stone-100 leading-relaxed min-h-[140px] select-all">
+                            <!-- Generated Prompt -->
+                        </div>
+
+                        <!-- Dynamic Context & Warnings -->
+                        <div id="prompt-alerts" class="space-y-2">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-stone-800 space-y-2 text-xs text-stone-400">
+                        <div class="font-semibold text-stone-200">Why this prompt is structured this way:</div>
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li><strong>Front-Loaded Anatomy:</strong> Qwen3-VL gives highest priority to opening tokens.</li>
+                            <li><strong>Concrete Landmarks:</strong> Replaces weak words like "big" with <em>flared nostrils</em>, <em>bumpy bridge</em>, and <em>protruding outward</em>.</li>
+                            <li><strong>Explicit Garment &amp; Skin Anchor:</strong> Prevents sparse-prompt leakage and accidental nudity/default hair overrides.</li>
+                            <li><strong>Concise Span:</strong> Avoids writing a long anatomical essay that triggers Krea 2's "Forced Close-Up" camera lock.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Why Vanilla Krea 2 Fails (Data & Architecture Diagnosis) -->
+        <section id="diagnosis-section" class="space-y-4">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">2. Why Vanilla Krea 2 Ignores Physical Trait Prompts</h2>
+                <p class="text-sm text-stone-600 mt-1">
+                    Although Krea 2's pretraining avoided aesthetic-score filtering, four downstream post-training and architectural choices compress facial variety. Explore the quantitative performance gap across model stacks and inspect where traits get flattened inside the pipeline.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Chart Card -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-bold text-stone-900">Facial Trait Control Across Krea 2 Stacks</h3>
+                            <p class="text-xs text-stone-500">Synthesized capability index based on report benchmarks &amp; community tests</p>
+                        </div>
+                        <div class="inline-flex rounded-lg border border-stone-200 p-0.5 bg-stone-50 text-xs">
+                            <button id="chart-btn-bar" onclick="switchChartType('bar')" class="px-2.5 py-1 rounded-md bg-white shadow-sm font-semibold text-stone-800">Bar</button>
+                            <button id="chart-btn-radar" onclick="switchChartType('radar')" class="px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900">Radar</button>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="stackComparisonChart"></canvas>
+                    </div>
+
+                    <div class="bg-stone-50 rounded-lg p-3 border border-stone-200 text-xs text-stone-600 leading-relaxed">
+                        <strong>Key Data Point:</strong> In community stress tests, vanilla Krea 2 Turbo converged on a single "house" face in <strong>~85% of 1,500+ images</strong> (and collapsed 45 European nationalities into ~2 faces on a fixed seed). Switching to <strong>RAW + Turbo LoRA</strong> with refusal bypass and attention weighting breaks this attractor basin.
+                    </div>
+                </div>
+
+                <!-- 4 Bottlenecks Interactive Accordion/Cards -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+                    <h3 class="text-base font-bold text-stone-900">The 4 Architectural Bottlenecks (Click to Inspect Fix)</h3>
+                    <div id="bottlenecks-container" class="space-y-2.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The 5 Unlock Methods Matrix -->
+        <section id="methods-section" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="max-w-3xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-stone-900">3. Five Proven Methods to Unlock Facial Variety</h2>
+                    <p class="text-sm text-stone-600 mt-1">
+                        Compare the five community-validated techniques from the report. Filter by your setup or goal to see exact node names, LoRA strengths, caveats, and when to use visual editing over text.
+                    </p>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs">
+                    <button onclick="filterMethods('all')" id="filter-all" class="px-3 py-1.5 rounded-full border pill-active font-medium cursor-pointer transition">All Methods (5)</button>
+                    <button onclick="filterMethods('local')" id="filter-local" class="px-3 py-1.5 rounded-full border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 font-medium cursor-pointer transition">Local ComfyUI</button>
+                    <button onclick="filterMethods('hosted')" id="filter-hosted" class="px-3 py-1.5 rounded-full border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 font-medium cursor-pointer transition">Hosted / Visual</button>
+                </div>
+            </div>
+
+            <div id="methods-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Section 4: Step-by-Step Starter Workflows -->
+        <section id="workflows-section" class="space-y-4">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">4. Step-by-Step Implementation Checklists</h2>
+                <p class="text-sm text-stone-600 mt-1">
+                    Follow these reproducible configurations to assemble the recommended local ComfyUI pipeline or train your own custom trait LoRA for extreme features and broader demographics.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="flex border-b border-stone-200 bg-stone-50 px-4 sm:px-6 overflow-x-auto">
+                    <button id="tab-wf-a" onclick="switchWorkflowTab('a')" class="py-3.5 px-4 text-xs sm:text-sm tab-active whitespace-nowrap cursor-pointer">
+                        Workflow A: Local ComfyUI Stack (Inference)
+                    </button>
+                    <button id="tab-wf-b" onclick="switchWorkflowTab('b')" class="py-3.5 px-4 text-xs sm:text-sm text-stone-600 hover:text-stone-900 font-medium whitespace-nowrap cursor-pointer">
+                        Workflow B: Custom Trait LoRA Training (Local &amp; Cloud)
+                    </button>
+                    <button id="tab-wf-c" onclick="switchWorkflowTab('c')" class="py-3.5 px-4 text-xs sm:text-sm text-stone-600 hover:text-stone-900 font-medium whitespace-nowrap cursor-pointer">
+                        Workflow C: Hosted Krea.ai Web Playbook
+                    </button>
+                </div>
+
+                <div id="workflow-content-panel" class="p-5 sm:p-8">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+            <div>Synthesized from Krea 2 Architectural Documentation &amp; Community Workflows (ComfyUI, InvokeAI, Hugging Face, r/StableDiffusion).</div>
+            <div>Single-Page Interactive Reference &bull; No External Tracking</div>
+        </div>
+    </footer>
+
+    <script>
+        const appState = {
+            environment: 'local',
+            selectedTraits: ['large_nose', 'big_ears'],
+            weightValue: 2.1,
+            includeNegWeights: true,
+            includeLoraTags: true,
+            chartType: 'bar',
+            methodFilter: 'all',
+            activeWorkflow: 'a',
+            activeBottleneck: 0,
+            completedSteps: {}
+        };
+
+        const traitCatalog = [
+            {
+                id: 'large_nose',
+                label: 'Large / Hooked Nose',
+                naturalPhrase: 'a prominent large hooked roman nose with a long bumpy bridge and fleshy tip',
+                weightedPhrase: 'large prominent fleshy nose',
+                negCounter: 'small delicate nose',
+                loraTags: 'long fleshy nose, bumpy roman nose',
+                note: 'Responds well to both attention weighting and Realistic Custom Face LoRA (1.3–1.5).'
+            },
+            {
+                id: 'wide_nose',
+                label: 'Wide / Broad Nose',
+                naturalPhrase: 'a broad wide flat nose with wide flared nostrils and a thick nasal bridge',
+                weightedPhrase: 'broad wide nose with flared nostrils',
+                negCounter: 'narrow thin nose',
+                loraTags: 'big wide fleshy nose',
+                note: 'Pair with Refusal-Reduction LoRA so safety layers do not soften facial structure.'
+            },
+            {
+                id: 'big_eyes',
+                label: 'Big / Oversized Eyes',
+                naturalPhrase: 'unusually large, oversized wide-set round eyes with prominent eyelids',
+                weightedPhrase: 'unusually large oversized round eyes',
+                negCounter: 'small narrow eyes',
+                loraTags: 'hooded wide-set eyes',
+                note: 'For extreme anime/caricature scale, combine weight >2.4 with Realtime Sketch or Identity Edit.'
+            },
+            {
+                id: 'wide_lips',
+                label: 'Wide / Full Lips',
+                naturalPhrase: 'a very wide full mouth with broad thick lips and a heavy lower lip',
+                weightedPhrase: 'very wide broad full lips',
+                negCounter: 'thin narrow lips',
+                loraTags: 'big wide lips, heavy lower lip',
+                note: 'Realistic Custom Face v1 has strong dedicated lip controls (wide, bow-shaped, down-turned).'
+            },
+            {
+                id: 'big_ears',
+                label: 'Big / Protruding Ears',
+                naturalPhrase: 'unusually large, oversized ears protruding outward from the sides of the head',
+                weightedPhrase: 'oversized ears protruding outward',
+                negCounter: 'hair covering ears',
+                loraTags: '',
+                note: 'Realistic Custom Face v1 lacks an ear tag! Rely on Attention Weighting (2.4+), short hair, or Inpainting.'
+            },
+            {
+                id: 'strong_jaw',
+                label: 'Sharp Jaw & Hollow Cheeks',
+                naturalPhrase: 'a sharp wide square jaw, hollow sunken cheeks with high prominent cheekbones, and a protruding chin',
+                weightedPhrase: 'wide heavy square jawline and protruding chin',
+                negCounter: 'soft narrow jaw',
+                loraTags: 'wide sharp jaw, hollow cheeks, high cheekbones, protruding chin',
+                note: 'Avoid prompting eyebrows if using Realistic Custom Face v1 (known eyebrow rendering bug).'
+            }
+        ];
+
+        const bottlenecksData = [
+            {
+                title: '1. Post-Training Beauty Bias & Turbo Distillation Collapse',
+                impact: 'Critical (~85% Same-Face Convergence)',
+                summary: 'Krea 2 underwent SFT on a small hand-curated set, STPO, multi-reward GRPO reinforcement learning, and 8-step Trajectory Distribution Matching (TDM) distillation. Universal aesthetic reward models penalize unconventional facial geometry, pulling outputs toward a single conventionally attractive "house" face.',
+                fix: 'Switch from standalone Krea 2 Turbo to Krea 2 RAW paired with krea2_turbo_lora (0.3–0.6 strength) or the Kroma fine-tune, and render at 1.5–2.5 MP with SeedVarianceEnhancer.'
+            },
+            {
+                title: '2. Collateral Suppression from Open-Weight Safety Layers',
+                impact: 'High (Dampens Benign Expressions & Structure)',
+                summary: 'Prior to open-weight release, Krea AI partnered with Cinder to push NSFW rates below 1%. Community testers found the safety/refusal layers in Krea 2’s text-fusion path inadvertently suppress benign portrait traits—flattening expressions, body types, and non-default noses/ears.',
+                fix: 'Load a lightweight (~28 MB) text-fusion bypass LoRA such as Krea2_TextFusion_Refusal_Reduction or Fedor filter bypass (avoid older skc3vo which distorts skin).'
+            },
+            {
+                title: '3. CFG 1.0 Lockout & Missing Native Prompt Weighting',
+                impact: 'High (Ignores Parentheses & Negative Prompts)',
+                summary: 'Distilled Krea 2 Turbo runs at CFG = 1.0, where standard negative prompts are mathematically disabled. Additionally, Krea 2’s official pipeline does not parse Stable Diffusion emphasis syntax like (large nose:1.8)—parentheses are treated as plain text.',
+                fix: 'Insert Krea2PromptWeight (ComfyUI-KJNodes) or Krea2T-Enhancer to patch DiT image-to-text attention blocks at runtime, enabling positive (and negative) phrase weights at CFG 1.0.'
+            },
+            {
+                title: '4. Long-Caption Priors & Sparse-Prompt Leakage',
+                impact: 'Moderate-High (House Defaults Overwrite Short Prompts)',
+                summary: 'Krea 2 was trained on dense VLM-generated long captions. When given a short prompt like "man with big ears", the model fills every omitted detail (hair pulled back, smooth studio skin, average nose) from its strongest training priors, while burying mid-prompt adjectives.',
+                fix: 'Front-load anatomical traits in the first clause, specify concrete landmarks, and explicitly name hair placement, skin texture, and actual clothing.'
+            }
+        ];
+
+        const methodsData = [
+            {
+                id: 'm1',
+                category: 'local',
+                badge: 'Fastest Local Fix',
+                title: 'Method 1: Phrase-Level Attention Weighting',
+                tools: 'Krea2PromptWeight (KJNodes) / Krea2T-Enhancer',
+                bestFor: 'Pushing specific traits (large nose, protruding ears) strongly on Krea 2 Turbo at CFG 1.0.',
+                details: 'Patches Krea 2’s shared DiT image-to-text attention blocks so image queries attend more strongly to specific Qwen3-VL tokens. Krea2PromptWeight also supports negative weights like (small nose:-2) at CFG 1.0.',
+                gotcha: 'Critical wiring trap: You MUST connect BOTH the patched MODEL and CONDITIONING outputs from Krea2PromptWeight to your sampler, or weights silently do nothing.'
+            },
+            {
+                id: 'm2',
+                category: 'local',
+                badge: 'Best Natural Diversity',
+                title: 'Method 2: Multi-Parameter Facial LoRA',
+                tools: 'Realistic Custom Face LoRA (Civitai)',
+                bestFor: 'Realistic, unpolished everyday faces with stackable nose, lip, cheek, jaw, and chin traits.',
+                details: 'Trained on 356 real portraits (Rank 32/16) to map structured anatomical tags directly onto Krea 2. Run at 1.0–1.5 strength (or ~0.85 on RAW + Turbo LoRA for higher inter-seed variety).',
+                gotcha: 'v1 covers European subjects aged 20–40, lacks a dedicated ear-size parameter, and has a documented bug where prompting eyebrows makes them overly thick or disappear.'
+            },
+            {
+                id: 'm3',
+                category: 'local',
+                badge: 'Foundation Upgrade',
+                title: 'Method 3: RAW + Turbo LoRA, Refusal Bypass & Kroma',
+                tools: 'Krea 2 RAW, krea2_turbo_lora, Refusal Reduction, Kroma',
+                bestFor: 'Eliminating glossy same-face bias across every generation before adding trait prompts.',
+                details: 'Load undistilled Krea 2 RAW + krea2_turbo_lora (0.3–0.6) at 12–15 steps + Krea2_TextFusion_Refusal_Reduction. Alternatively, test the Kroma v0.3.1 fine-tune (or Kroma LoRA at 0.4–0.6) at 1.5–2.5 MP.',
+                gotcha: 'Avoid ConditioningZeroOut for empty negatives (introduces grain); use an empty text prompt. Avoid the older skc3vo bypass LoRA.'
+            },
+            {
+                id: 'm4',
+                category: 'hosted',
+                badge: 'Extreme Precision',
+                title: 'Method 4: Visual & Hybrid Editing Workflows',
+                tools: 'ComfyUI-Krea2Edit, AnyPaint Inpainting, Qwen-Image 2.1 Edit',
+                bestFor: 'Unmistakable protruding ears, exact nasal profiles, or localized feature reshaping.',
+                details: 'Use Krea 2 Identity Edit LoRA (v2) with a reference portrait or spatial text labels (grounding_px ~512 for stronger edits), mask features with AnyPaint, or pass Krea 2 latents directly into Qwen-Image 2.1 Edit (shared VAE).',
+                gotcha: 'Identity Edit is 2–3× slower and can smooth skin—disconnect the reference after steps 3–4 or use v2 to preserve skin texture.'
+            },
+            {
+                id: 'm5',
+                category: 'hosted',
+                badge: 'Krea.ai Web App',
+                title: 'Method 5: Hosted Canvas Sketch, Cloud LoRA & Krea 3',
+                tools: 'Realtime Canvas, Krea Cloud Trainer, Krea 3',
+                bestFor: 'Users strictly on Krea.ai without local 12–24 GB VRAM hardware.',
+                details: 'Block out oversized noses/ears visually in Realtime Canvas / Sketch-to-Image, push literalness toward "raw" at 2K resolution, train a fast 450–1,000 step Cloud LoRA, or use Krea 3 (up to 6 reference images).',
+                gotcha: 'Do NOT use Krea 2 Style Reference or Moodboards for facial traits—they transfer lighting/palette/medium, not facial anatomy.'
+            }
+        ];
+
+        const workflowsData = {
+            a: {
+                title: 'Recommended Local ComfyUI Pipeline (Maximum Anatomical Control)',
+                subtitle: 'Addresses all four convergence bottlenecks while keeping generation fast (12–15 steps).',
+                steps: [
+                    {
+                        step: 'Step 1: Base Checkpoint & VAE',
+                        desc: 'Load Krea 2 RAW (FP8 on 24 GB VRAM; GGUF Q4_K on ~12 GB VRAM) with standalone Qwen3-VL text encoder and Qwen Image VAE (or swap in WAN photo VAE via ComfyUI-VAE-Utils to avoid subtle halftone grid artifacts).'
+                    },
+                    {
+                        step: 'Step 2: Stack Speed, Bypass & Variety LoRAs',
+                        desc: 'Chain krea2_turbo_lora (strength 0.3–0.6, sweet spot 0.5) + Krea2_TextFusion_Refusal_Reduction (27.7 MB) + optional Realistic Custom Face (1.0–1.5, or 0.85 for subtle variety) or Kroma LoRA (0.4–0.6).'
+                    },
+                    {
+                        step: 'Step 3: Wire Attention Weighting Correctly',
+                        desc: 'Insert Krea2PromptWeight (ComfyUI-KJNodes) or Attention-Weighted Phrases (Krea2T-Enhancer). Double-check that BOTH patched MODEL and CONDITIONING outputs connect to your KSampler.'
+                    },
+                    {
+                        step: 'Step 4: Sampler, Resolution & Seed Variance',
+                        desc: 'Set 12–15 steps, CFG 1.0–2.0, euler sampler, beta or beta57 scheduler. Use an empty text prompt for negative (never ConditioningZeroOut). Add ModelSamplingAuraFlow (shift 1.15) + SeedVarianceEnhancer, and render at 1024×1536 (1.5+ MP).'
+                    },
+                    {
+                        step: 'Step 5: Progressive Weight Testing Across Seeds',
+                        desc: 'Always vary the seed on every batch. Start trait weights at 1.8–2.1 and escalate to 2.5–3.0 (with negative counter-weights like (small nose:-2)) if default anatomy persists.'
+                    }
+                ]
+            },
+            b: {
+                title: 'Training a Custom Trait LoRA (For Non-European Demographics or Big Ears)',
+                subtitle: 'Krea 2’s 12B base trains rapidly locally (AI Toolkit / Kohya) or in 450–1,000 steps on Krea.ai Cloud.',
+                steps: [
+                    {
+                        step: 'Step 1: Target Krea 2 RAW as Base Model',
+                        desc: 'Always train on Krea 2 RAW rather than Turbo. RAW LoRAs transfer cleanly onto Krea 2 Turbo for 8-step inference and also express vividly on Kroma Base.'
+                    },
+                    {
+                        step: 'Step 2: Curate 20+ Distinct Examples Per Trait',
+                        desc: 'Because Krea 2 has strong built-in face priors, gather at least 20+ different people per specific trait trigger (e.g., 20+ distinct subjects with protruding ears) so it doesn’t memorize one identity. For broad multi-ethnic diversity, group 75–100+ high-res images per demographic cluster.'
+                    },
+                    {
+                        step: 'Step 3: Disentangle Captions',
+                        desc: 'Caption your target facial geometry consistently across all training images while varying clothing, hair, lighting, and backgrounds (and describing them in captions) so outfits don’t bake into the trait.'
+                    },
+                    {
+                        step: 'Step 4: Proven Hyperparameters (AI Toolkit / Cloud)',
+                        desc: 'Local baseline (Realistic Custom Face): Rank 32 linear / 16 conv, bf16, batch size 1, AdamW8bit at 1e-4 for ~2,000 steps (or ~4,000 steps with AdamW 3e-4–7e-4 / Prodigy for stronger concept variety). Hosted Krea.ai Trainer: ~450–1,000 steps.'
+                    }
+                ]
+            },
+            c: {
+                title: 'Hosted Krea.ai Web App Playbook (Zero Local GPU Required)',
+                subtitle: 'Workarounds when you cannot load custom ComfyUI attention nodes or Civitai LoRAs.',
+                steps: [
+                    {
+                        step: 'Step 1: Block Proportions in Realtime Canvas / Sketch-to-Image',
+                        desc: 'Use Krea’s Realtime Canvas or Sketch-to-Image to draw rough exaggerated shapes (large nose bridge, wide lips, protruding ears). Spatial strokes override text-encoder beauty priors far better than adjectives alone.'
+                    },
+                    {
+                        step: 'Step 2: Push Literalness & Resolution',
+                        desc: 'Lower style/creativity enhancement toward raw prompt adherence and generate at maximum native resolution (2K) to prevent low-res facial averaging.'
+                    },
+                    {
+                        step: 'Step 3: Skip Style Reference for Facial Structure',
+                        desc: 'Do not upload portraits into Style Reference or Moodboards expecting nose/ear transfer—those tools only copy color palette, lighting, and artistic medium.'
+                    },
+                    {
+                        step: 'Step 4: Train a Cloud LoRA or Use Krea 3',
+                        desc: 'Upload 20+ varied portraits of your target facial trait into Krea’s built-in LoRA trainer (450–1,000 steps), or switch to Krea 3 (supports up to 6 reference images and native 2K targeted editing).'
+                    }
+                ]
+            }
+        };
+
+        let comparisonChart = null;
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function setEnvironment(env) {
+            appState.environment = env;
+            const btnLocal = document.getElementById('btn-env-local');
+            const btnHosted = document.getElementById('btn-env-hosted');
+            const badge = document.getElementById('env-badge');
+            const summary = document.getElementById('env-summary-box');
+            const localControls = document.getElementById('local-builder-controls');
+
+            if (env === 'local') {
+                btnLocal.className = 'p-3 rounded-lg border text-left transition cursor-pointer border-teal-600 bg-teal-50/70 ring-1 ring-teal-600';
+                btnHosted.className = 'p-3 rounded-lg border border-stone-200 bg-white text-left hover:border-stone-300 transition cursor-pointer';
+                badge.textContent = 'Local ComfyUI / InvokeAI';
+                summary.innerHTML = '<strong>Local Advantage:</strong> You can unlock full anatomical control by pairing <strong>Krea 2 RAW + Turbo LoRA</strong> with a <strong>Refusal-Reduction LoRA</strong>, <strong>Attention Weighting</strong> (<code class="text-teal-700">Krea2PromptWeight</code>), and the <strong>Realistic Custom Face</strong> LoRA.';
+                localControls.classList.remove('hidden');
+            } else {
+                btnHosted.className = 'p-3 rounded-lg border text-left transition cursor-pointer border-teal-600 bg-teal-50/70 ring-1 ring-teal-600';
+                btnLocal.className = 'p-3 rounded-lg border border-stone-200 bg-white text-left hover:border-stone-300 transition cursor-pointer';
+                badge.textContent = 'Hosted Krea.ai Web App';
+                summary.innerHTML = '<strong>Hosted Strategy:</strong> Custom attention nodes and Civitai LoRAs aren’t available in the web box. Use front-loaded landmark prompts at 2K, block shapes visually in <strong>Realtime Canvas</strong>, train a <strong>Cloud LoRA</strong>, or use <strong>Krea 3</strong> multi-reference editing.';
+                localControls.classList.add('hidden');
+            }
+            updatePromptOutput();
+        }
+
+        function renderTraitCards() {
+            const container = document.getElementById('trait-cards-container');
+            container.innerHTML = traitCatalog.map(trait => {
+                const isSelected = appState.selectedTraits.includes(trait.id);
+                return `
+                    <div onclick="toggleTrait('${trait.id}')" class="p-3 rounded-xl border transition cursor-pointer select-none ${isSelected ? 'border-teal-600 bg-teal-50/60 ring-1 ring-teal-600' : 'border-stone-200 bg-stone-50/60 hover:bg-stone-100/80'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-xs text-stone-900">${trait.label}</span>
+                            <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold ${isSelected ? 'bg-teal-600 text-white' : 'bg-white border border-stone-300 text-transparent'}">&#10003;</span>
+                        </div>
+                        <p class="text-[11px] text-stone-600 mt-1 line-clamp-2">${trait.note}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleTrait(id) {
+            const idx = appState.selectedTraits.indexOf(id);
+            if (idx > -1) {
+                appState.selectedTraits.splice(idx, 1);
+            } else {
+                appState.selectedTraits.push(id);
+            }
+            renderTraitCards();
+            updatePromptOutput();
+        }
+
+        function resetTraits() {
+            appState.selectedTraits = [];
+            renderTraitCards();
+            updatePromptOutput();
+        }
+
+        function updatePromptOutput() {
+            const subject = document.getElementById('subject-age-gender').value;
+            const hair = document.getElementById('subject-hair').value;
+            const framing = document.getElementById('subject-framing').value;
+            const weight = parseFloat(document.getElementById('weight-slider').value).toFixed(1);
+            const useNeg = document.getElementById('toggle-neg-weights').checked;
+            const useLora = document.getElementById('toggle-lora-tags').checked;
+
+            appState.weightValue = weight;
+            appState.includeNegWeights = useNeg;
+            appState.includeLoraTags = useLora;
+            document.getElementById('weight-display').textContent = weight;
+
+            const activeObjects = traitCatalog.filter(t => appState.selectedTraits.includes(t.id));
+            const outputBox = document.getElementById('generated-prompt-box');
+            const modeLabel = document.getElementById('output-mode-label');
+            const alertsBox = document.getElementById('prompt-alerts');
+
+            let promptText = '';
+
+            if (appState.environment === 'local') {
+                modeLabel.textContent = 'Local ComfyUI Weighted Prompt';
+                const weightedParts = activeObjects.map(t => `(${t.weightedPhrase}:${weight})`);
+                const negParts = useNeg ? activeObjects.map(t => `(${t.negCounter}:-2.0)`) : [];
+                const loraParts = useLora ? activeObjects.map(t => t.loraTags).filter(Boolean) : [];
+
+                const openingClause = weightedParts.length > 0
+                    ? `${subject} with ${weightedParts.join(', ')}`
+                    : `${subject}`;
+
+                const framingPart = framing === 'medium shot from the waist up'
+                    ? `(${framing}:1.6)`
+                    : framing;
+
+                promptText = `${openingClause}, ${hair}, wearing a textured olive cotton overshirt, natural skin pores and uneven skin texture, ${framingPart}, soft overcast daylight, 85mm candid photography`;
+
+                if (loraParts.length > 0) {
+                    promptText += `, ${loraParts.join(', ')}`;
+                }
+                if (negParts.length > 0) {
+                    promptText += `, ${negParts.join(', ')}`;
+                }
+            } else {
+                modeLabel.textContent = 'Hosted Krea.ai Natural-Language Prompt';
+                const naturalParts = activeObjects.map(t => t.naturalPhrase);
+                const openingClause = naturalParts.length > 0
+                    ? `Candid unretouched photograph of ${subject} with ${naturalParts.join(', and ')}`
+                    : `Candid unretouched photograph of ${subject}`;
+
+                promptText = `${openingClause}. The subject has ${hair} and is wearing a textured olive cotton overshirt. Natural skin texture with visible pores, asymmetry, and fine lines, ${framing}, soft natural window lighting, shot on 35mm lens.`;
+            }
+
+            outputBox.textContent = promptText;
+
+            // Build contextual warnings
+            const alerts = [];
+            if (activeObjects.length === 0) {
+                alerts.push({
+                    type: 'info',
+                    text: 'Select one or more facial traits on the left to inject front-loaded anatomical descriptors.'
+                });
+            }
+            if (appState.selectedTraits.includes('big_ears') && hair.includes('wavy')) {
+                alerts.push({
+                    type: 'warn',
+                    text: 'Warning: Wavy shoulder-length hair often covers ears in Krea 2. Switch Hair Placement to "Short cropped" or "Pulled tightly back".'
+                });
+            }
+            if (appState.environment === 'local' && useLora && activeObjects.length > 0) {
+                alerts.push({
+                    type: 'tip',
+                    text: 'LoRA Reminder: Using Realistic Custom Face tags—do NOT add eyebrow descriptors (known v1 bug).'
+                });
+            }
+            if (appState.environment === 'hosted' && appState.selectedTraits.includes('big_ears')) {
+                alerts.push({
+                    type: 'tip',
+                    text: 'Hosted Tip: Protruding ears are the hardest trait for plain text on Krea.ai. Use Realtime Canvas / Sketch-to-Image to draw the ear silhouette first.'
+                });
+            }
+            if (activeObjects.length >= 4) {
+                alerts.push({
+                    type: 'warn',
+                    text: 'Forced Close-Up Guard: Stacking 4+ anatomical phrases increases token weight on the face; keep framing anchored if you want torso visibility.'
+                });
+            }
+
+            alertsBox.innerHTML = alerts.map(a => {
+                const styles = a.type === 'warn'
+                    ? 'bg-amber-950/70 border-amber-700/70 text-amber-200'
+                    : 'bg-teal-950/60 border-teal-800/70 text-teal-200';
+                return `<div class="text-xs px-3 py-2 rounded-lg border ${styles}">${a.text}</div>`;
+            }).join('');
+        }
+
+        function copyPrompt() {
+            const text = document.getElementById('generated-prompt-box').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.classList.replace('bg-teal-600', 'bg-emerald-600');
+                setTimeout(() => {
+                    btn.textContent = orig;
+                    btn.classList.replace('bg-emerald-600', 'bg-teal-600');
+                }, 1600);
+            });
+        }
+
+        function renderBottlenecks() {
+            const container = document.getElementById('bottlenecks-container');
+            container.innerHTML = bottlenecksData.map((b, idx) => {
+                const isOpen = appState.activeBottleneck === idx;
+                return `
+                    <div class="border rounded-xl overflow-hidden transition ${isOpen ? 'border-teal-600 bg-teal-50/30' : 'border-stone-200 bg-stone-50/50'}">
+                        <button onclick="toggleBottleneck(${idx})" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <div class="font-bold text-xs sm:text-sm text-stone-900">${b.title}</div>
+                                <div class="text-[11px] font-medium text-amber-700 mt-0.5">Impact: ${b.impact}</div>
+                            </div>
+                            <span class="text-stone-500 font-bold text-sm">${isOpen ? '&#8722;' : '&#43;'}</span>
+                        </button>
+                        ${isOpen ? `
+                            <div class="px-4 pb-3.5 pt-1 text-xs text-stone-700 space-y-2 border-t border-stone-200/70">
+                                <p class="leading-relaxed">${b.summary}</p>
+                                <div class="bg-white p-2.5 rounded-lg border border-teal-200 text-teal-900">
+                                    <strong>How to Counter:</strong> ${b.fix}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleBottleneck(idx) {
+            appState.activeBottleneck = appState.activeBottleneck === idx ? -1 : idx;
+            renderBottlenecks();
+        }
+
+        function renderMethods() {
+            const grid = document.getElementById('methods-grid');
+            const filtered = appState.methodFilter === 'all'
+                ? methodsData
+                : methodsData.filter(m => m.category === appState.methodFilter);
+
+            grid.innerHTML = filtered.map(m => `
+                <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${m.category === 'local' ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                                ${m.badge}
+                            </span>
+                            <span class="text-[11px] text-stone-400 font-medium uppercase">${m.category}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-stone-900 leading-snug">${m.title}</h3>
+                        <div class="text-xs font-mono text-teal-700 bg-stone-50 px-2.5 py-1.5 rounded border border-stone-200">
+                            ${m.tools}
+                        </div>
+                        <p class="text-xs text-stone-600 leading-relaxed">${m.details}</p>
+                    </div>
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-lg p-3 text-[11px] text-amber-950 leading-relaxed">
+                        <strong>Watch Out:</strong> ${m.gotcha}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMethods(cat) {
+            appState.methodFilter = cat;
+            ['all', 'local', 'hosted'].forEach(c => {
+                const btn = document.getElementById(`filter-${c}`);
+                if (c === cat) {
+                    btn.className = 'px-3 py-1.5 rounded-full border pill-active font-medium cursor-pointer transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-full border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 font-medium cursor-pointer transition';
+                }
+            });
+            renderMethods();
+        }
+
+        function switchWorkflowTab(tabKey) {
+            appState.activeWorkflow = tabKey;
+            ['a', 'b', 'c'].forEach(k => {
+                const tab = document.getElementById(`tab-wf-${k}`);
+                if (k === tabKey) {
+                    tab.className = 'py-3.5 px-4 text-xs sm:text-sm tab-active whitespace-nowrap cursor-pointer';
+                } else {
+                    tab.className = 'py-3.5 px-4 text-xs sm:text-sm text-stone-600 hover:text-stone-900 font-medium whitespace-nowrap cursor-pointer';
+                }
+            });
+            renderWorkflowPanel();
+        }
+
+        function toggleStepComplete(wfKey, idx) {
+            const key = `${wfKey}_${idx}`;
+            appState.completedSteps[key] = !appState.completedSteps[key];
+            renderWorkflowPanel();
+        }
+
+        function renderWorkflowPanel() {
+            const wf = workflowsData[appState.activeWorkflow];
+            const panel = document.getElementById('workflow-content-panel');
+
+            panel.innerHTML = `
+                <div class="space-y-5">
+                    <div>
+                        <h3 class="text-lg font-bold text-stone-900">${wf.title}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">${wf.subtitle}</p>
+                    </div>
+                    <div class="space-y-3">
+                        ${wf.steps.map((s, idx) => {
+                            const done = !!appState.completedSteps[`${appState.activeWorkflow}_${idx}`];
+                            return `
+                                <div onclick="toggleStepComplete('${appState.activeWorkflow}', ${idx})" class="p-4 rounded-xl border transition cursor-pointer flex items-start gap-3.5 ${done ? 'bg-stone-50 border-stone-200 opacity-75' : 'bg-white border-stone-200 hover:border-teal-500'}">
+                                    <div class="mt-0.5 w-5 h-5 rounded-md flex-shrink-0 flex items-center justify-center text-xs font-bold border ${done ? 'bg-teal-600 border-teal-600 text-white' : 'border-stone-300 text-transparent'}">
+                                        &#10003;
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="font-bold text-sm text-stone-900 ${done ? 'line-through text-stone-500' : ''}">${s.step}</div>
+                                        <p class="text-xs text-stone-600 leading-relaxed">${s.desc}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('stackComparisonChart').getContext('2d');
+            const labels = [
+                ['Anatomical', 'Trait Control'],
+                ['Inter-Seed', 'Facial Diversity'],
+                ['Natural Skin', '& Realism'],
+                ['Generation', 'Speed']
+            ];
+
+            const datasets = [
+                {
+                    label: 'Vanilla Krea 2 Turbo (CFG 1.0)',
+                    data: [20, 15, 55, 95],
+                    backgroundColor: 'rgba(168, 162, 158, 0.75)',
+                    borderColor: 'rgb(120, 113, 108)',
+                    borderWidth: 1.5
+                },
+                {
+                    label: 'RAW + Turbo LoRA + Refusal Bypass',
+                    data: [65, 78, 82, 80],
+                    backgroundColor: 'rgba(217, 119, 6, 0.72)',
+                    borderColor: 'rgb(180, 83, 9)',
+                    borderWidth: 1.5
+                },
+                {
+                    label: 'Full Stack (+ Attention Weight / Trait LoRA)',
+                    data: [92, 88, 85, 75],
+                    backgroundColor: 'rgba(13, 148, 136, 0.78)',
+                    borderColor: 'rgb(15, 118, 110)',
+                    borderWidth: 1.5
+                }
+            ];
+
+            if (comparisonChart) {
+                comparisonChart.destroy();
+            }
+
+            const isRadar = appState.chartType === 'radar';
+
+            comparisonChart = new Chart(ctx, {
+                type: appState.chartType,
+                data: { labels, datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                font: { size: 11 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.formattedValue}/100`;
+                                }
+                            }
+                        }
+                    },
+                    scales: isRadar ? {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { display: false, stepSize: 25 },
+                            pointLabels: { font: { size: 11 } }
+                        }
+                    } : {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { font: { size: 11 } },
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        },
+                        x: {
+                            ticks: { font: { size: 11 } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function switchChartType(type) {
+            appState.chartType = type;
+            const btnBar = document.getElementById('chart-btn-bar');
+            const btnRadar = document.getElementById('chart-btn-radar');
+            if (type === 'bar') {
+                btnBar.className = 'px-2.5 py-1 rounded-md bg-white shadow-sm font-semibold text-stone-800';
+                btnRadar.className = 'px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900';
+            } else {
+                btnRadar.className = 'px-2.5 py-1 rounded-md bg-white shadow-sm font-semibold text-stone-800';
+                btnBar.className = 'px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900';
+            }
+            initChart();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTraitCards();
+            updatePromptOutput();
+            renderBottlenecks();
+            renderMethods();
+            renderWorkflowPanel();
+            initChart();
+        });
+    </script>
+</body>
+</html>

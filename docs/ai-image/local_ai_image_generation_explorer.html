@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI Image Generation Landscape (Late 2026) — Interactive Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .tab-active {
+      background-color: #1c1917;
+      color: #fafaf9;
+      border-color: #1c1917;
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #44403c;
+      border-color: #d6d3d1;
+    }
+    .tab-inactive:hover {
+      background-color: #f5f5f4;
+    }
+    .pipeline-node {
+      transition: all 0.2s ease;
+    }
+    .pipeline-node:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-amber-200 selection:text-stone-900">
+  <!-- Chosen Palette: Warm Studio Neutral (Stone-50 background, White/Stone-100 cards, Stone-900 ink, Terracotta/Amber-700 and Slate-700 restrained accents) -->
+  <!-- Application Structure Plan: Designed as an interactive Studio Workbench & Model Decision Dashboard rather than a linear essay. Divided into 5 task-oriented sections accessible via sticky top navigation: (1) Executive Thesis & The 4-Axis Fracture (why single-model consensus ended), (2) Interactive Model Matrix & Explorer (filterable/searchable catalog of 9 key local models with deep-dive modal/drawer cards), (3) Quantitative Trade-offs: Elo vs. Footprint & VLM Memory Tax (dual Chart.js visualizations exposing leaderboard illusions and encoder VRAM overhead), (4) Head-to-Head Showdown: Mature SDXL vs. FLUX 3 Image Klein & Legacy Evolution (interactive comparison across 6 craft dimensions), and (5) Hybrid ComfyUI Workflow Builder & Hardware/Job Playbook (interactive workflow stepper + personalized GPU/License/Task recommender). This structure directly answers the user's core dilemma—choosing the right local medium for a specific job without getting misled by raw Elo leaderboards. -->
+  <!-- Visualization & Content Choices:
+    1. Benchmark Elo & Licensing Reality -> Goal: Compare & Expose Trade-offs -> Interactive Grouped Horizontal Bar Chart (Chart.js Canvas) -> Filter by License/Capability -> Shows why #1 MiniMax H3-Image is territorially banned and why Qwen-2.1, FLUX 3 Klein, and Fibo 2.0 sit in a statistical tie.
+    2. VLM Text Encoder vs. DiT Backbone Footprint -> Goal: Inform & Explain Hardware Bottleneck -> Stacked Bar Chart (Chart.js Canvas) -> Toggle BF16 vs. Quantized/Offload -> Visually proves why modern text encoders (Qwen3-VL, Mistral 24B) match or exceed generator weights, keeping 8GB SDXL viable.
+    3. Model Catalog & Spec Explorer -> Goal: Organize & Filter -> Interactive HTML Grid + Filter Pills + Detail Inspector -> Filter by VRAM, Commercial Safety, Editing Support -> Replaces static spec tables with fast task lookup.
+    4. SDXL vs. FLUX 3 Klein Interactive Matrix -> Goal: Compare -> Interactive Dimension Selector + Visual Meter Bars -> Click dimension to inspect nuanced community findings vs. vendor claims.
+    5. Hybrid ComfyUI Pipeline Visualizer -> Goal: Organize Process -> Interactive HTML/CSS/Tailwind Node Graph -> Select Use Case (Photography, Anime, Commercial Product) -> Highlights multi-model chaining without SVG/Mermaid.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-stone-50/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-stone-900 text-amber-400 font-bold text-lg select-none">◈</span>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-900">The Fragmented Frontier <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-100 text-amber-900 ml-1">Nov 2026</span></h1>
+            <p class="text-xs text-stone-500">Local Open-Weight Image Generation &amp; Studio Architecture Guide</p>
+          </div>
+        </div>
+        <nav class="flex flex-wrap gap-1.5 text-xs sm:text-sm" aria-label="Primary Navigation">
+          <button onclick="scrollToSection('overview')" class="px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-200/70 transition">1. Why Consensus Broke</button>
+          <button onclick="scrollToSection('benchmarks')" class="px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-200/70 transition">2. Elo &amp; VRAM Reality</button>
+          <button onclick="scrollToSection('explorer')" class="px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-200/70 transition">3. Model Matrix</button>
+          <button onclick="scrollToSection('showdown')" class="px-3 py-1.5 rounded-md font-medium text-stone-700 hover:bg-stone-200/70 transition">4. SDXL vs. FLUX 3 Klein</button>
+          <button onclick="scrollToSection('playbook')" class="px-3 py-1.5 rounded-md font-medium bg-stone-900 text-stone-50 hover:bg-stone-800 transition">5. Job &amp; GPU Playbook</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <!-- SECTION 1: EXECUTIVE THESIS & WHY CONSENSUS BROKE -->
+    <section id="overview" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+            <span>State of the Art • Local Open-Weight Only</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight leading-tight">
+            Why There Is No Single "Best" Local Image Model Anymore
+          </h2>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            Between 2022 and late 2024, local image generation followed a clean linear ladder: SD 1.5 gave way to SDXL, and SDXL met a clear leap in photorealism with FLUX.1 [dev]. By late 2026, that single-track progression fractured into an ecosystem resembling <strong>traditional art mediums</strong>—where you choose charcoal, oil, or a studio camera depending on the job. This section introduces the four competing pressures that allow three-year-old SDXL derivatives to stand toe-to-toe with late-2026 Diffusion Transformers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Axis 01</span>
+              <span class="text-base">⚖️</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-sm">Leaderboard vs. Usability</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Top blind-arena models like <strong>MiniMax H3-Image</strong> exclude the US, EU, UK, and South Korea, while consumer leaders (<strong>Qwen-2.1, FLUX 3 Klein, Fibo 2.0</strong>) sit in a statistical Elo tie.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Axis 02</span>
+              <span class="text-base">🧠</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-sm">The VLM Encoder Tax</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Modern DiTs replaced tiny CLIP encoders with 4B–24B Vision-Language Models (Qwen3-VL, Mistral Small 3.1). The text encoder now often outweighs the image generator itself.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Axis 03</span>
+              <span class="text-base">🎨</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-sm">Ecosystem Compounding</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              <strong>Illustrious XL</strong> and <strong>NoobAI-XL</strong> pack tens of thousands of character LoRAs, fluid artist-tag blending, uncensored weights, and fast 8 GB FP16 iteration that compact DiTs still trail in 2D art.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Axis 04</span>
+              <span class="text-base">🔗</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-sm">Specialist Chaining</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Many top T2I models (<strong>Krea 2, MOSS-Image, Anima</strong>) cannot edit images natively. Local artists now chain specialists in ComfyUI rather than hunting for one universal checkpoint.
+            </p>
+          </div>
+        </div>
+
+        <!-- FLUX Lineage Decoder Strip -->
+        <div class="mt-6 pt-6 border-t border-stone-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-stone-900">Decoding the Confusing FLUX Family Tree (Local vs. Closed)</h3>
+            <span class="text-xs text-stone-500">Click any FLUX variant to inspect why it persisted or stalled</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5" id="flux-lineage-cards"></div>
+          <div id="flux-lineage-detail" class="mt-3 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-stone-800"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: QUANTITATIVE REALITY — ELO LEADERBOARD VS. VLM HARDWARE TAX -->
+    <section id="benchmarks" class="space-y-6">
+      <div class="max-w-4xl space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Quantitative Reality: Blind Arena Elo vs. Local Hardware Footprint</h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Review sites disagree because blind human preference scores (Artificial Analysis AA-Image v2.1, Nov 2026) omit critical local constraints: territorial bans, non-commercial licenses, and massive VLM text-encoder RAM/VRAM footprints. Use the interactive charts below to compare open-weight leaderboard rankings against actual model parameter splits.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart 1: AA-Image Elo Rankings -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-stone-900 text-base">Open-Weight Arena Elo (AA-Image v2.1)</h3>
+              <div class="flex gap-1.5 text-xs">
+                <button onclick="updateEloChart('all')" id="elo-btn-all" class="px-2.5 py-1 rounded border tab-active font-medium">All Ranked</button>
+                <button onclick="updateEloChart('commercial')" id="elo-btn-commercial" class="px-2.5 py-1 rounded border tab-inactive font-medium">Unrestricted Commercial</button>
+              </div>
+            </div>
+            <p class="text-xs text-stone-500">
+              Note how <strong>Qwen-Image-2.1 (1048)</strong>, <strong>FLUX 3 Klein (1040)</strong>, and <strong>Fibo 2.0 (1037)</strong> overlap within ±12 Elo confidence intervals—a statistical tie—while daily drivers like Krea 2, MOSS-Image, and Illustrious XL are absent from the board.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="eloChart"></canvas>
+          </div>
+          <div class="text-xs text-stone-500 bg-stone-50 p-3 rounded-lg border border-stone-200/70">
+            <strong>Key Takeaway:</strong> Filtering out territorial bans (MiniMax H3) and research-only licenses drops the top consumer-runnable commercial score to <strong>HiDream-O1 (978)</strong> and <strong>Z-Image Turbo (937)</strong>, making off-board <strong>MOSS-Image (Apache 2.0)</strong> critical for commercial studios.
+          </div>
+        </div>
+
+        <!-- Chart 2: DiT Generator vs VLM Encoder Parameter Split -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-stone-900 text-base">The Hidden Tax: Generator vs. Text Encoder Size</h3>
+              <div class="flex gap-1.5 text-xs">
+                <button onclick="updateArchChart('params')" id="arch-btn-params" class="px-2.5 py-1 rounded border tab-active font-medium">Parameters (Billions)</button>
+                <button onclick="updateArchChart('vram')" id="arch-btn-vram" class="px-2.5 py-1 rounded border tab-inactive font-medium">Realistic Local VRAM (GB)</button>
+              </div>
+            </div>
+            <p class="text-xs text-stone-500">
+              Compare legacy SDXL (3.5B UNet + tiny CLIP) against 2026 architectures where Vision-Language encoders (Qwen3-VL, Qwen3.5-9B, Mistral 24B) match or exceed the image transformer.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="archChart"></canvas>
+          </div>
+          <div class="text-xs text-stone-500 bg-stone-50 p-3 rounded-lg border border-stone-200/70">
+            <strong>Key Takeaway:</strong> On 12–16 GB GPUs, ComfyUI swaps heavy VLM encoders out to system RAM between steps—making <strong>32–64 GB of system RAM</strong> and INT8/FP8/GGUF quants mandatory for modern pipelines.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE MODEL MATRIX & EXPLORER -->
+    <section id="explorer" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-3xl space-y-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Late-2026 Local Model Matrix &amp; Capability Explorer</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Black Forest Labs no longer holds a monopoly on local workflows. Filter the nine defining open-weight models below by VRAM budget, commercial licensing safety, or native image-editing support, then click any model card to inspect its architectural superpowers, caveats, and optimal role.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">● Commercial Safe</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium">◐ Capped / Conditional</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-medium">✕ Non-Commercial / Restricted</span>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-stone-200">
+          <div>
+            <label for="filter-vram" class="block text-xs font-semibold text-stone-700 mb-1">Max GPU VRAM Available</label>
+            <select id="filter-vram" onchange="renderModelGrid()" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900">
+              <option value="all">Any VRAM Tier (8 GB – 48 GB+)</option>
+              <option value="8">8 GB Entry GPU (Quantized / FP16 SDXL)</option>
+              <option value="16">12–16 GB Consumer Sweet Spot</option>
+              <option value="24">24–32 GB Enthusiast (RTX 3090/4090/5090)</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-license" class="block text-xs font-semibold text-stone-700 mb-1">License &amp; Commercial Rights</label>
+            <select id="filter-license" onchange="renderModelGrid()" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900">
+              <option value="all">All Licenses</option>
+              <option value="commercial">Unrestricted Commercial (Apache 2.0 / MIT / OpenRAIL)</option>
+              <option value="capped">Revenue-Capped Commercial (&lt;$1M–$5M)</option>
+              <option value="noncommercial">Research / Non-Commercial / Territorial Ban</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-capability" class="block text-xs font-semibold text-stone-700 mb-1">Core Capability</label>
+            <select id="filter-capability" onchange="renderModelGrid()" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900">
+              <option value="all">All Capabilities (T2I &amp; Editing)</option>
+              <option value="edit">Unified Multi-Reference Image Editing</option>
+              <option value="t2i">Dedicated Text-to-Image Specialist</option>
+              <option value="anime">Anime / 2D Illustration &amp; LoRA Ecosystem</option>
+              <option value="text">Typography, Layouts &amp; RGBA Transparency</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-search" class="block text-xs font-semibold text-stone-700 mb-1">Search Model or Feature</label>
+            <input id="filter-search" type="text" oninput="renderModelGrid()" placeholder="e.g., RGBA, Qwen, uncensored, 4K..." class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900" />
+          </div>
+        </div>
+
+        <!-- Model Cards Grid + Selected Detail Drawer -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="model-cards-container" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+          <div id="model-detail-panel" class="lg:col-span-5 bg-stone-50 rounded-xl border border-stone-200 p-5 sm:p-6 sticky top-20 space-y-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HEAD-TO-HEAD — MATURE SDXL WORKFLOW VS. FLUX 3 IMAGE KLEIN -->
+    <section id="showdown" class="space-y-6">
+      <div class="max-w-4xl space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Head-to-Head: Mature SDXL Pipeline vs. FLUX 3 Image Klein</h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Does a heavily customized SDXL workflow (Illustrious XL / NoobAI-XL + ControlNets + LoRAs) beat Black Forest Labs' October 2026 release, <strong>FLUX 3 Image Klein (5.6B)</strong>? Independent community benchmarks show a sharp domain split rather than a blanket victory. Select any craft dimension below to examine where each architecture wins and why.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="showdown-tabs"></div>
+
+        <div id="showdown-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Anime Ecosystem Evolution Strip -->
+        <div class="pt-6 border-t border-stone-200">
+          <h3 class="text-sm font-bold text-stone-900 mb-3">Why SDXL Endures in 2D &amp; Stylized Art: The Specialized Lineage</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-stone-900 mb-1">Pony V6 XL (2024) → V7 Fade</div>
+              <p class="text-stone-600 leading-relaxed">Pioneered quality-tag steering, now retained mainly for furry/anthro niches and legacy LoRAs after Pony V7 failed to meet expectations.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-stone-900 mb-1">Illustrious XL (v0.1 – v2.0)</div>
+              <p class="text-stone-600 leading-relaxed">Current 2D community backbone supporting native resolutions up to 1536×1536, thousands of character LoRAs, and effortless artist-style blending.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-stone-900 mb-1">NoobAI-XL (v-prediction)</div>
+              <p class="text-stone-600 leading-relaxed">Trained on ~13M Danbooru/e621 works using v-prediction for deeper contrast, richer dynamic lighting, and crisp painterly edges.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-stone-900 mb-1">Anima v1.0 &amp; MOSS-Image</div>
+              <p class="text-stone-600 leading-relaxed">Anima (2B Cosmos DiT) excels at multi-character natural-language staging, while MOSS-Image (5B) leads next-gen 2D backgrounds &amp; Japanese text.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HYBRID WORKFLOW BUILDER & PRACTICAL PLAYBOOK -->
+    <section id="playbook" class="space-y-6">
+      <div class="max-w-4xl space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Modern ComfyUI Hybrid Pipelines &amp; Personal Kit Builder</h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Experienced local creators in late 2026 rarely rely on a single checkpoint. Instead, they chain complementary models in ComfyUI—pairing creative text-to-image generators with surgical editors—and match Base/Distilled pairs for custom LoRAs. Explore proven hybrid recipes below or generate a tailored checkpoint shortlist for your GPU and license needs.
+        </p>
+      </div>
+
+      <!-- Part A: Interactive Hybrid Workflow Visualizer -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">ComfyUI Multi-Model Architecture</span>
+            <h3 class="text-lg font-bold text-stone-900">Proven Cross-Model Chaining Recipes</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="selectPipeline('photo')" id="pipe-btn-photo" class="px-3 py-1.5 rounded-lg border tab-active font-semibold">📸 Editorial Photography</button>
+            <button onclick="selectPipeline('anime')" id="pipe-btn-anime" class="px-3 py-1.5 rounded-lg border tab-inactive font-semibold">🎌 Stylized / Anime + Type</button>
+            <button onclick="selectPipeline('commercial')" id="pipe-btn-commercial" class="px-3 py-1.5 rounded-lg border tab-inactive font-semibold">🏢 100% Apache 2.0 Studio</button>
+          </div>
+        </div>
+
+        <div id="pipeline-diagram" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="pipeline-rationale" class="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed"></div>
+      </div>
+
+      <!-- Part B: Interactive Personal Model Kit Recommender -->
+      <div class="bg-stone-900 text-stone-100 rounded-2xl p-6 sm:p-8 shadow-md space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Interactive Decision Tool</span>
+          <h3 class="text-xl font-bold text-white">Build Your Local Checkpoint Kit</h3>
+          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+            Select your GPU VRAM tier, primary creative goal, and commercial licensing requirement to get an exact, bloat-free recommendation of models and quantization formats.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label for="rec-vram" class="block text-xs font-semibold text-stone-300">1. Your Local GPU VRAM</label>
+            <select id="rec-vram" onchange="updateRecommender()" class="w-full rounded-lg bg-stone-800 border border-stone-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="8">8 GB VRAM (RTX 3070 / 4060 / 5060)</option>
+              <option value="16" selected>12–16 GB VRAM (RTX 4060 Ti 16G / 4070 / 5070)</option>
+              <option value="24">24–32 GB VRAM (RTX 3090 / 4090 / 5090)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="rec-job" class="block text-xs font-semibold text-stone-300">2. Primary Creative Job</label>
+            <select id="rec-job" onchange="updateRecommender()" class="w-full rounded-lg bg-stone-800 border border-stone-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="photo">Photorealism &amp; Cinematic Concept Art</option>
+              <option value="edit">High-Res Photo Editing &amp; Identity Consistency</option>
+              <option value="anime">Anime, Illustration &amp; Character LoRAs</option>
+              <option value="design">Typography, Posters, Layouts &amp; Transparent PNGs</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="rec-license" class="block text-xs font-semibold text-stone-300">3. Licensing &amp; Content Stance</label>
+            <select id="rec-license" onchange="updateRecommender()" class="w-full rounded-lg bg-stone-800 border border-stone-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="personal">Personal / Hobbyist / Research</option>
+              <option value="indie">Small Studio (&lt;$1M–$5M Revenue)</option>
+              <option value="enterprise">Unrestricted Commercial (Apache 2.0 / MIT / OpenRAIL Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="recommender-output" class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <p>Synthesized from late-2026 open-weight benchmarks (Artificial Analysis AA-Image v2.1, ComfyUI hardware telemetry, and community evaluations).</p>
+      <p>Focused strictly on locally installable weights • Zero API dependencies</p>
+    </div>
+  </footer>
+
+  <script>
+    const fluxLineageData = [
+      {
+        id: 'flux1',
+        name: 'FLUX.1 [dev] & Krea',
+        year: 'Aug 2024 / Jul 2025',
+        status: 'Community Workhorse',
+        badgeClass: 'bg-emerald-100 text-emerald-900',
+        summary: '12B rectified flow transformer with >40,000 LoRAs, mature Flux Tools (Fill, Canny, Depth, Redux), and no runtime filter built into weights. FLUX.1 Krea [dev] reduced plastic AI skin; Chroma1-HD (8.9B) delivered an uncensored Apache 2.0 fork.'
+      },
+      {
+        id: 'flux2dev',
+        name: 'FLUX.2 [dev]',
+        year: 'Nov 2025',
+        status: 'Stalled Locally (Too Heavy)',
+        badgeClass: 'bg-rose-100 text-rose-900',
+        summary: '32B dense DiT + 24B Mistral Small 3.1 encoder (>80 GB BF16 / 53.5 GB FP8). Unified 10-ref editing, 4 MP output, and hex color prompts, but spilled off 32 GB RTX 5090 cards (68–145s/image) and killed community LoRA training.'
+      },
+      {
+        id: 'flux2klein',
+        name: 'FLUX.2 [klein] 4B & 9B',
+        year: 'Jan 2026',
+        status: 'Apache 2.0 Edit Niche (4B)',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        summary: '4-step distilled checkpoints (+50-step Base). FLUX.2 [klein] 4B remains BFL’s only modern Apache 2.0 unified generation + editing model (~8–9 GB FP8 w/ offload), whereas 9B switched to non-commercial.'
+      },
+      {
+        id: 'flux3klein',
+        name: 'FLUX 3 Image Klein',
+        year: 'Oct 15, 2026',
+        status: 'Current Open 3rd-Gen Release',
+        badgeClass: 'bg-sky-100 text-sky-900',
+        summary: '5.6B DiT + Qwen3-VL-4B (+ optional 9B prompt upsampler). 4K native res, 10 ref images, 0–1000 JSON bounding boxes, 5.83 GB INT8 ConvRot. Excels at high-res photo editing; trails peers in raw T2I & anime. Kommunity License (<$5M cap).'
+      },
+      {
+        id: 'flux3closed',
+        name: 'FLUX 3 / FLUX 3 Image / Dev',
+        year: 'Late 2026',
+        status: 'Closed / Unreleased',
+        badgeClass: 'bg-stone-200 text-stone-700',
+        summary: '"FLUX 3" alone is BFL’s closed video model; "FLUX 3 Image" is API/enterprise-only. A promised open "FLUX 3 Dev" backbone still had no release date, license, or weights as of mid-November 2026.'
+      }
+    ];
+
+    const modelsData = [
+      {
+        id: 'minimax-h3',
+        name: 'MiniMax H3-Image',
+        release: 'Nov 2026',
+        arch: '33.1B DiT + Qwen3-VL',
+        vramTier: 24,
+        vramLabel: '24 GB (pruned quant) / 48–135 GB BF16',
+        licenseType: 'noncommercial',
+        licenseLabel: 'Excludes US, EU, UK, SK (<$1M)',
+        capabilities: ['edit', 't2i', 'text'],
+        eloT2I: 1065,
+        eloEdit: 1136,
+        nativeRes: 'Up to 16 MP (4K), 16 ref images, 6 steps',
+        superpower: '#1 open-weight Elo in both T2I (1065) and Editing (1136); native 4K in 6 distilled steps.',
+        caveat: '135 GB unpruned BF16 footprint; license explicitly bans US, EU, UK, and South Korea without written authorization.',
+        bestFor: 'Users in eligible regions with 24–48 GB+ VRAM seeking the highest raw single-pass benchmark ceiling.'
+      },
+      {
+        id: 'qwen-21',
+        name: 'Qwen-Image-2.1 (+ Turbo)',
+        release: 'Sep / Oct 2026',
+        arch: '7B DiT + Qwen3-VL-8B',
+        vramTier: 16,
+        vramLabel: '16 GB (BF16 w/ offload; ~19.7 GB peak)',
+        licenseType: 'noncommercial',
+        licenseLabel: 'Qwen Research (Non-Commercial)',
+        capabilities: ['edit', 't2i', 'text'],
+        eloT2I: 1048,
+        eloEdit: 1094,
+        nativeRes: 'Up to ~4 MP (2K), 10 refs, native RGBA',
+        superpower: 'Native 64-channel RGBA transparency (generate/edit/extract transparent PNGs), photo restoration, and 8-control Fun ControlNet Union.',
+        caveat: 'Strictly non-commercial research license; Qwen VAE can leave faint 2px/16px grid stripes (requires VAE DeGrid node).',
+        bestFor: 'Non-commercial compositing, transparent asset extraction, damaged photo restoration, and multi-control editing.'
+      },
+      {
+        id: 'flux-3-klein',
+        name: 'FLUX 3 Image Klein',
+        release: 'Oct 2026',
+        arch: '5.6B DiT + Qwen3-VL-4B (+9B PUP)',
+        vramTier: 8,
+        vramLabel: '8–12 GB (INT8) / 24–32 GB (BF16)',
+        licenseType: 'capped',
+        licenseLabel: 'FLUX Kommunity (<$5M rev + filter)',
+        capabilities: ['edit', 'text'],
+        eloT2I: 1040,
+        eloEdit: 1068,
+        nativeRes: 'Up to 16 MP (4K), 10 refs, 0–1000 JSON boxes',
+        superpower: 'Surgical high-res photo editing preserving skin pores, tattoos, and identity without LoRAs; crisp English/Japanese text & JSON layout boxes.',
+        caveat: '5.6B ceiling hurts raw T2I and 2D anime; INT8 quant softens fine detail vs. BF16; requires 9B prompt upsampler for rich T2I.',
+        bestFor: 'Photographic retouching, outfit/background swaps, layout-guided edits, and crisp signage on 12–24 GB GPUs.'
+      },
+      {
+        id: 'krea-2',
+        name: 'Krea 2 (Raw & Turbo)',
+        release: 'Jun 2026',
+        arch: '12–12.9B DiT + Qwen3-VL-4B',
+        vramTier: 16,
+        vramLabel: '16 GB (FP8) / 24 GB+ (BF16)',
+        licenseType: 'capped',
+        licenseLabel: 'Krea 2 Community (<$1M rev & <50 seats)',
+        capabilities: ['t2i'],
+        eloT2I: null,
+        eloEdit: null,
+        nativeRes: 'Up to 4 MP (2K), T2I only (8 steps Turbo)',
+        superpower: 'Unmatched cinematic photorealism, moody studio lighting, and artistic range in 8 steps without heavy prompt engineering.',
+        caveat: 'No native image editing (Krea 3 remained closed); 512-token prompt cap; rigid CFG=1/8-step Turbo; censored base weights.',
+        bestFor: 'First-pass photorealistic concept generation and moody editorial photography before refining in an edit model.'
+      },
+      {
+        id: 'moss-image',
+        name: 'MOSS-Image (Base & SFT)',
+        release: 'Oct 2026',
+        arch: '5B DiT + Qwen3.5-9B + FLUX.2 VAE',
+        vramTier: 16,
+        vramLabel: '12 GB (INT8) / 16–24 GB (BF16 w/ offload)',
+        licenseType: 'commercial',
+        licenseLabel: 'Apache 2.0 (Unrestricted Commercial)',
+        capabilities: ['t2i', 'anime', 'text'],
+        eloT2I: null,
+        eloEdit: null,
+        nativeRes: '1–2 MP native (up to 4 MP), 4,096-token prompt',
+        superpower: 'Fully Apache 2.0 & uncensored; 96.3% long-text accuracy; JSON layouts; natural candid photography without AI sheen; strong 2D/anime.',
+        caveat: 'Currently T2I-only (editing coming later); base takes 50 steps (4/8-step LoRAs emerging); occasional extra-finger glitches.',
+        bestFor: 'Commercial-safe foundation, uncensored creative freedom, long bilingual prompts, posters, and next-gen 2D art.'
+      },
+      {
+        id: 'z-image',
+        name: 'Z-Image (Turbo & Base)',
+        release: 'Nov 2025 / Jan 2026',
+        arch: '6B DiT + Qwen3-4B',
+        vramTier: 8,
+        vramLabel: '6–8 GB (FP8/GGUF/NVFP4) / 16 GB (BF16)',
+        licenseType: 'commercial',
+        licenseLabel: 'Apache 2.0 (Unrestricted Commercial)',
+        capabilities: ['t2i'],
+        eloT2I: 937,
+        eloEdit: null,
+        nativeRes: '1–2 MP, 8 steps Turbo / 28–50 steps Base',
+        superpower: 'Blazing-fast 8-step commercial inference on 6–8 GB VRAM with zero runtime safety filter and full Apache 2.0 rights.',
+        caveat: 'Turbo (CFG 1) has lower seed diversity; raw aesthetic ceiling trails Krea 2 and Qwen-Image-2.1.',
+        bestFor: 'High-volume commercial product drafts, colorway variations, and low-VRAM (6–8 GB) studio workstations.'
+      },
+      {
+        id: 'qwen-2512',
+        name: 'Qwen-Image-2512 + Edit-2511',
+        release: 'Dec 2025',
+        arch: '20B MMDiT + Qwen-VL',
+        vramTier: 16,
+        vramLabel: '12–16 GB (GGUF Q4) / 32 GB (FP8)',
+        licenseType: 'commercial',
+        licenseLabel: 'Apache 2.0 (Unrestricted Commercial)',
+        capabilities: ['edit', 't2i', 'text'],
+        eloT2I: 960,
+        eloEdit: 1015,
+        nativeRes: 'Up to 2K, paired with QIE-2511 Edit',
+        superpower: 'Retains Apache 2.0 commercial freedom (unlike Qwen 2.1) with reliable typography and a mature QIE-2511 editing LoRA ecosystem.',
+        caveat: '20B parameter weight makes it noticeably slower and heavier than 5B–7B late-2026 DiTs.',
+        bestFor: 'Enterprise and commercial product-placement pipelines requiring Apache 2.0 editing rights.'
+      },
+      {
+        id: 'sdxl-illustrious',
+        name: 'SDXL / Illustrious / NoobAI-XL',
+        release: '2023 – 2025',
+        arch: '3.5B UNet + Dual CLIP',
+        vramTier: 8,
+        vramLabel: '8 GB (Native FP16) / 12–16 GB w/ ControlNet',
+        licenseType: 'commercial',
+        licenseLabel: 'OpenRAIL++-M (Commercial Friendly)',
+        capabilities: ['anime'],
+        eloT2I: null,
+        eloEdit: null,
+        nativeRes: '1 MP base (up to 1536×1536 on Illustrious)',
+        superpower: 'Unmatched ecosystem of tens of thousands of character LoRAs, ControlNets, fluid artist-style mixing, uncensored control, and rapid batch speed.',
+        caveat: 'Weak native typography; relies on tag-based CLIP prompting and hires-fix/detailer passes for crisp hands/faces.',
+        bestFor: 'Anime, stylized illustration, specific character consistency via LoRAs, and rapid 20-image compositional exploration.'
+      },
+      {
+        id: 'anima-v1',
+        name: 'Anima v1.0',
+        release: 'May 2026',
+        arch: '2B Cosmos DiT + Qwen3-0.6B',
+        vramTier: 8,
+        vramLabel: '8–12 GB (BF16)',
+        licenseType: 'capped',
+        licenseLabel: 'CircleStone NC (Weights NC; outputs commercial)',
+        capabilities: ['anime'],
+        eloT2I: null,
+        eloEdit: null,
+        nativeRes: '1 MP+, T2I only (Anime / 2D)',
+        superpower: 'Lightweight 2B DiT trained without synthetic data; accepts natural language + Danbooru tags for cleaner multi-character staging than SDXL.',
+        caveat: 'Tiny 0.6B text encoder yields weak typography; LoRAs overbake easily; smaller asset library than Illustrious XL.',
+        bestFor: 'Multi-character anime scenes on 8–12 GB GPUs where Illustrious tag bleeding causes attribute mix-ups.'
+      }
+    ];
+
+    const showdownDimensions = [
+      {
+        id: 'anime',
+        title: 'Anime & Stylized Art',
+        winner: 'SDXL / Illustrious',
+        sdxlScore: 95,
+        kleinScore: 52,
+        sdxlDetail: 'Clear winner. Three years of compounding community training (Illustrious v2.0, NoobAI v-pred) provide encyclopedic character knowledge, fluid multi-artist tag blending, and thousands of plug-and-play LoRAs.',
+        kleinDetail: 'Trails peers. Independent testers find its 5.6B parameter ceiling produces generic anime character geometry, flatter shading contrast, and limited stylized LoRA depth.'
+      },
+      {
+        id: 'editing',
+        title: 'Photo Editing & Consistency',
+        winner: 'FLUX 3 Image Klein',
+        sdxlScore: 48,
+        kleinScore: 92,
+        sdxlDetail: 'Requires manual masking, ControlNets (Depth/Canny/OpenPose), IP-Adapters, and careful denoise tuning. Subject faces, tattoos, and lighting drift easily across edits.',
+        kleinDetail: 'Clear winner. Ingests up to 10 reference images natively, preserving fine skin pores, freckles, tattoos, eyes, and scene lighting across outfit or background swaps without LoRAs (best in BF16).'
+      },
+      {
+        id: 'prompting',
+        title: 'Multi-Subject & Layouts',
+        winner: 'FLUX 3 Image Klein',
+        sdxlScore: 42,
+        kleinScore: 86,
+        sdxlDetail: 'Dual CLIP encoders struggle with long prose and bleed attributes (hair color, clothing) across multiple characters unless you configure regional prompting masks.',
+        kleinDetail: 'Qwen3-VL-4B understands dense natural-language captions (especially with BFL’s 9B prompt upsampler) and supports 0–1000 JSON bounding boxes to place or recolor objects.'
+      },
+      {
+        id: 'typography',
+        title: 'In-Image Typography',
+        winner: 'FLUX 3 Image Klein',
+        sdxlScore: 30,
+        kleinScore: 88,
+        sdxlDetail: 'Notoriously weak at multi-word signage, posters, or product labels, typically requiring external vector overlays or post-processing.',
+        kleinDetail: 'Renders clean, legible English and Japanese text directly inside quotation marks on signs, packaging, and posters.'
+      },
+      {
+        id: 'hardware',
+        title: 'Hardware & Iteration Speed',
+        winner: 'SDXL (8 GB) / Tie (24 GB)',
+        sdxlScore: 94,
+        kleinScore: 74,
+        sdxlDetail: 'Runs natively at full FP16 inside 8 GB VRAM (~3.8s per 1024×1024 image on RTX 5090), enabling rapid 20-image batch exploration.',
+        kleinDetail: 'INT8 ConvRot (5.83 GB) runs in <9s on an RTX 4070, but testers note visible softening vs. BF16—which wants 24 GB+ VRAM for crisp skin micro-texture.'
+      },
+      {
+        id: 'license',
+        title: 'Licensing & Censorship',
+        winner: 'SDXL / Illustrious',
+        sdxlScore: 96,
+        kleinScore: 55,
+        sdxlDetail: 'OpenRAIL++-M grants unrestricted commercial rights with zero revenue caps, no mandatory runtime filters, and completely uncensored community checkpoints.',
+        kleinDetail: 'FLUX Kommunity License v1.0 caps free commercial output use at <$5M annual revenue, mandates content filtering or manual output review, and includes safety alignment.'
+      }
+    ];
+
+    const pipelinesData = {
+      photo: {
+        rationale: '<strong>Why chain them?</strong> Krea 2 delivers unmatched cinematic lighting and dramatic composition in 8 steps, but cannot edit images and occasionally softens fine skin/eye details. Passing Krea 2’s output into FLUX 3 Image Klein (at BF16) or Qwen-Image-2.1 for a low-denoise refinement pass locks in realistic pores, hands, and surgical wardrobe swaps.',
+        steps: [
+          {
+            step: 'Stage 1 • Base Composition',
+            model: 'Krea 2 Turbo (FP8 / BF16)',
+            vram: '16–24 GB VRAM • 8 Steps',
+            desc: 'Generate bold cinematic lighting, natural framing, and dynamic poses in 8 steps without complex prompt scaffolding.'
+          },
+          {
+            step: 'Stage 2 • Texture & Hand Fix',
+            model: 'FLUX 3 Klein or Qwen-Image-2.1',
+            vram: 'Low-Denoise Img2Img / Ref Pass',
+            desc: 'Restore crisp iris reflections, natural skin micro-texture, and clean anatomy while preserving Krea 2’s lighting.'
+          },
+          {
+            step: 'Stage 3 • Surgical Retouch / Swap',
+            model: 'FLUX 3 Image Klein (10-Ref)',
+            vram: 'Crop-and-Stitch Node',
+            desc: 'Swap outfits, adjust props, or insert legible signage using bounding-box prompts while keeping identity 100% locked.'
+          }
+        ]
+      },
+      anime: {
+        rationale: '<strong>Why chain them?</strong> Late-2026 DiTs still trail Illustrious XL and NoobAI-XL in niche character LoRAs and painterly tag mixing, whereas SDXL struggles with perspective backgrounds and typography. Composing characters in Illustrious and handing the canvas to Qwen-Image-2.1 or MOSS-Image solves both weaknesses.',
+        steps: [
+          {
+            step: 'Stage 1 • Character & Style',
+            model: 'Illustrious XL / NoobAI-XL',
+            vram: '8–12 GB VRAM • Full FP16',
+            desc: 'Rapidly iterate 15–20 compositions using Danbooru tags, artist style blends, and specific character LoRAs.'
+          },
+          {
+            step: 'Stage 2 • Scene & Relighting',
+            model: 'Qwen-Image-2.1 (+ Fun ControlNet)',
+            vram: '16 GB VRAM w/ Offload',
+            desc: 'Swap complex architectural backgrounds, relight the scene, or extract clean RGBA character cutouts on transparent layers.'
+          },
+          {
+            step: 'Stage 3 • Title & Cover Typography',
+            model: 'FLUX 3 Klein or MOSS-Image',
+            vram: '2K–4K Final Output',
+            desc: 'Add crisp Japanese or English cover logos, manga sound effects, or poster layouts cleanly integrated into the artwork.'
+          }
+        ]
+      },
+      commercial: {
+        rationale: '<strong>Why chain them?</strong> Enterprise and agency studios cannot risk non-commercial research weights (Qwen-2.1), territorial bans (MiniMax H3), or revenue-capped licenses (FLUX 3 Klein / Krea 2). Combining Apache 2.0 checkpoints builds a legally bulletproof, self-hosted studio pipeline.',
+        steps: [
+          {
+            step: 'Stage 1 • Real Product Placement',
+            model: 'Qwen-Image-Edit-2511 (Apache 2.0)',
+            vram: '16–32 GB VRAM (GGUF / FP8)',
+            desc: 'Place real studio product photography into lifestyle environments while keeping brand logos and packaging intact.'
+          },
+          {
+            step: 'Stage 2 • Rapid Seasonal Variations',
+            model: 'Z-Image Turbo (Apache 2.0)',
+            vram: '6–8 GB VRAM • 8 Steps',
+            desc: 'Generate dozens of rapid colorway, lighting, and campaign backdrop variations at high throughput.'
+          },
+          {
+            step: 'Stage 3 • Ad Copy & JSON Layouts',
+            model: 'MOSS-Image SFT (Apache 2.0)',
+            vram: '12–16 GB VRAM',
+            desc: 'Render long-form ad headlines, multi-box layouts, and clean editorial photography with zero license restrictions.'
+          }
+        ]
+      }
+    };
+
+    let selectedModelId = 'flux-3-klein';
+    let selectedShowdownId = 'anime';
+    let eloChartInstance = null;
+    let archChartInstance = null;
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function initFluxLineage() {
+      const container = document.getElementById('flux-lineage-cards');
+      container.innerHTML = fluxLineageData.map((item, idx) => `
+        <button onclick="selectFluxVariant('${item.id}')" id="flux-card-${item.id}" class="text-left p-3 rounded-xl border transition ${idx === 3 ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-900'}">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] opacity-75">${item.year}</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${item.badgeClass}">${item.status.split(' ')[0]}</span>
+          </div>
+          <div class="font-bold text-xs sm:text-sm leading-snug">${item.name}</div>
+        </button>
+      `).join('');
+      selectFluxVariant('flux3klein');
+    }
+
+    function selectFluxVariant(id) {
+      fluxLineageData.forEach(item => {
+        const card = document.getElementById(`flux-card-${item.id}`);
+        if (item.id === id) {
+          card.className = 'text-left p-3 rounded-xl border transition border-stone-900 bg-stone-900 text-white shadow-sm';
+        } else {
+          card.className = 'text-left p-3 rounded-xl border transition border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-900';
+        }
+      });
+      const active = fluxLineageData.find(x => x.id === id);
+      document.getElementById('flux-lineage-detail').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="font-bold text-stone-900">${active.name} (${active.year})</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded ${active.badgeClass}">${active.status}</span>
+        </div>
+        <p class="text-stone-700 leading-relaxed">${active.summary}</p>
+      `;
+    }
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function initCharts() {
+      const eloCtx = document.getElementById('eloChart').getContext('2d');
+      eloChartInstance = new Chart(eloCtx, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: 'Text-to-Image Elo',
+              data: [],
+              backgroundColor: '#292524',
+              borderRadius: 4
+            },
+            {
+              label: 'Image Editing Elo',
+              data: [],
+              backgroundColor: '#d97706',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const meta = items[0]?.rawNote;
+                  return meta ? `\nNote: ${meta}` : '';
+                }
+              }
+            }
+          },
+          scales: {
+            x: { min: 880, max: 1160, grid: { color: '#f5f5f4' }, ticks: { font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+      updateEloChart('all');
+
+      const archCtx = document.getElementById('archChart').getContext('2d');
+      archChartInstance = new Chart(archCtx, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: []
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { stacked: true, grid: { color: '#f5f5f4' }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+      updateArchChart('params');
+    }
+
+    function updateEloChart(mode) {
+      document.getElementById('elo-btn-all').className = `px-2.5 py-1 rounded border font-medium ${mode === 'all' ? 'tab-active' : 'tab-inactive'}`;
+      document.getElementById('elo-btn-commercial').className = `px-2.5 py-1 rounded border font-medium ${mode === 'commercial' ? 'tab-active' : 'tab-inactive'}`;
+
+      const raw = [
+        { name: 'MiniMax H3-Image (33B)', t2i: 1065, edit: 1136, commercial: false, note: 'Excludes US, EU, UK, South Korea' },
+        { name: 'Qwen-Image-2.1 (7B)', t2i: 1048, edit: 1094, commercial: false, note: 'Non-commercial Qwen Research License' },
+        { name: 'FLUX 3 Image Klein (5.6B)', t2i: 1040, edit: 1068, commercial: false, note: '<$5M revenue cap + mandatory filter' },
+        { name: 'Bria Fibo 2.0 (8B)', t2i: 1037, edit: 1055, commercial: false, note: 'Non-commercial research license' },
+        { name: 'HiDream-O1-Image (8B)', t2i: 978, edit: null, commercial: true, note: 'MIT License — Unrestricted Commercial' },
+        { name: 'Qwen-Image-2512 (20B)', t2i: 960, edit: 1015, commercial: true, note: 'Apache 2.0 — Unrestricted Commercial' },
+        { name: 'Z-Image Turbo (6B)', t2i: 937, edit: null, commercial: true, note: 'Apache 2.0 — Unrestricted Commercial' }
+      ];
+
+      const filtered = mode === 'commercial' ? raw.filter(d => d.commercial) : raw;
+      eloChartInstance.data.labels = filtered.map(d => wrapLabel(d.name, 18));
+      eloChartInstance.data.datasets[0].data = filtered.map(d => d.t2i);
+      eloChartInstance.data.datasets[1].data = filtered.map(d => d.edit);
+      eloChartInstance.update();
+    }
+
+    function updateArchChart(mode) {
+      document.getElementById('arch-btn-params').className = `px-2.5 py-1 rounded border font-medium ${mode === 'params' ? 'tab-active' : 'tab-inactive'}`;
+      document.getElementById('arch-btn-vram').className = `px-2.5 py-1 rounded border font-medium ${mode === 'vram' ? 'tab-active' : 'tab-inactive'}`;
+
+      const models = ['SDXL / Illustrious', 'FLUX 3 Klein', 'MOSS-Image', 'Qwen-Image-2.1', 'Krea 2', 'FLUX.2 [dev]', 'MiniMax H3'];
+      archChartInstance.data.labels = models.map(m => wrapLabel(m, 14));
+
+      if (mode === 'params') {
+        archChartInstance.data.datasets = [
+          {
+            label: 'Image Generator (DiT/UNet B)',
+            data: [3.5, 5.6, 5.0, 7.0, 12.5, 32.0, 33.1],
+            backgroundColor: '#292524',
+            borderRadius: 3
+          },
+          {
+            label: 'Text / VLM Encoder (B)',
+            data: [0.8, 4.0, 9.0, 8.0, 4.0, 24.0, 8.0],
+            backgroundColor: '#d97706',
+            borderRadius: 3
+          }
+        ];
+      } else {
+        archChartInstance.data.datasets = [
+          {
+            label: 'Quantized / Offloaded Sweet Spot (GB)',
+            data: [8, 10, 12, 16, 16, 24, 24],
+            backgroundColor: '#059669',
+            borderRadius: 3
+          },
+          {
+            label: 'Additional VRAM for Full BF16 (GB)',
+            data: [0, 14, 8, 4, 8, 56, 24],
+            backgroundColor: '#a8a29e',
+            borderRadius: 3
+          }
+        ];
+      }
+      archChartInstance.update();
+    }
+
+    function getLicenseBadge(type) {
+      if (type === 'commercial') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">● Commercial Safe</span>';
+      if (type === 'capped') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">◐ Capped / Conditional</span>';
+      return '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-800 border border-rose-200">✕ Restricted / NC</span>';
+    }
+
+    function renderModelGrid() {
+      const vramFilter = document.getElementById('filter-vram').value;
+      const licFilter = document.getElementById('filter-license').value;
+      const capFilter = document.getElementById('filter-capability').value;
+      const search = document.getElementById('filter-search').value.trim().toLowerCase();
+
+      const filtered = modelsData.filter(m => {
+        if (vramFilter !== 'all' && m.vramTier > parseInt(vramFilter, 10)) return false;
+        if (licFilter !== 'all' && m.licenseType !== licFilter) return false;
+        if (capFilter !== 'all' && !m.capabilities.includes(capFilter)) return false;
+        if (search) {
+          const hay = `${m.name} ${m.arch} ${m.superpower} ${m.caveat} ${m.licenseLabel}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('model-cards-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-8 text-center rounded-xl border border-dashed border-stone-300 text-sm text-stone-500">No models match those exact filter criteria. Try broadening your VRAM or license filter.</div>`;
+        return;
+      }
+
+      if (!filtered.some(m => m.id === selectedModelId)) {
+        selectedModelId = filtered[0].id;
+      }
+
+      container.innerHTML = filtered.map(m => {
+        const isSelected = m.id === selectedModelId;
+        return `
+          <button onclick="selectModel('${m.id}')" class="text-left p-4 rounded-xl border transition flex flex-col justify-between gap-2.5 ${isSelected ? 'border-stone-900 bg-stone-900 text-white shadow-sm' : 'border-stone-200 bg-white hover:border-stone-400 text-stone-900'}">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium ${isSelected ? 'text-stone-400' : 'text-stone-500'}">${m.release}</span>
+                ${getLicenseBadge(m.licenseType)}
+              </div>
+              <h3 class="font-bold text-sm sm:text-base leading-snug">${m.name}</h3>
+              <p class="text-xs ${isSelected ? 'text-stone-300' : 'text-stone-600'} line-clamp-2">${m.superpower}</p>
+            </div>
+            <div class="pt-2 border-t ${isSelected ? 'border-stone-700 text-stone-300' : 'border-stone-100 text-stone-500'} flex items-center justify-between text-[11px]">
+              <span>Min VRAM: <strong>${m.vramTier} GB</strong></span>
+              <span>${m.capabilities.includes('edit') ? 'T2I + Edit' : 'T2I Only'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      renderModelDetail();
+    }
+
+    function selectModel(id) {
+      selectedModelId = id;
+      renderModelGrid();
+    }
+
+    function renderModelDetail() {
+      const m = modelsData.find(x => x.id === selectedModelId);
+      if (!m) return;
+      document.getElementById('model-detail-panel').innerHTML = `
+        <div class="space-y-2 border-b border-stone-200 pb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">${m.release}</span>
+            ${getLicenseBadge(m.licenseType)}
+          </div>
+          <h3 class="text-xl font-bold text-stone-900">${m.name}</h3>
+          <p class="text-xs font-medium text-stone-600">${m.arch}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-white border border-stone-200">
+            <div class="text-stone-500 mb-0.5">Realistic Local VRAM</div>
+            <div class="font-semibold text-stone-900">${m.vramLabel}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-stone-200">
+            <div class="text-stone-500 mb-0.5">License Terms</div>
+            <div class="font-semibold text-stone-900">${m.licenseLabel}</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-lg bg-emerald-50/70 border border-emerald-200/80">
+            <div class="font-bold text-emerald-950 text-xs uppercase tracking-wider mb-1">Core Superpower</div>
+            <p class="text-emerald-900 leading-relaxed">${m.superpower}</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-rose-50/70 border border-rose-200/80">
+            <div class="font-bold text-rose-950 text-xs uppercase tracking-wider mb-1">Key Caveat &amp; Friction</div>
+            <p class="text-rose-900 leading-relaxed">${m.caveat}</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-white border border-stone-200">
+            <div class="font-bold text-stone-900 text-xs uppercase tracking-wider mb-1">Optimal Studio Role</div>
+            <p class="text-stone-700 leading-relaxed">${m.bestFor}</p>
+            <p class="text-xs text-stone-500 mt-1.5"><strong>Specs:</strong> ${m.nativeRes}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShowdown() {
+      const tabs = document.getElementById('showdown-tabs');
+      tabs.innerHTML = showdownDimensions.map(d => `
+        <button onclick="selectShowdown('${d.id}')" class="px-3 py-2 rounded-lg border text-xs font-semibold transition ${d.id === selectedShowdownId ? 'tab-active' : 'tab-inactive'}">
+          ${d.title}
+        </button>
+      `).join('');
+
+      const active = showdownDimensions.find(d => d.id === selectedShowdownId);
+      document.getElementById('showdown-content').innerHTML = `
+        <div class="lg:col-span-6 p-5 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Legacy UNet + CLIP Ecosystem</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-stone-200 text-stone-800">3.5B Params</span>
+            </div>
+            <h3 class="text-lg font-bold text-stone-900">Mature SDXL / Illustrious / NoobAI</h3>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${active.sdxlDetail}</p>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Domain Capability Rating</span>
+              <span>${active.sdxlScore} / 100</span>
+            </div>
+            <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+              <div class="h-full bg-stone-800 rounded-full transition-all duration-300" style="width: ${active.sdxlScore}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 p-5 rounded-xl bg-amber-50/50 border border-amber-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Late-2026 DiT + Qwen3-VL-4B</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-200/80 text-amber-950">5.6B Params</span>
+            </div>
+            <h3 class="text-lg font-bold text-stone-900">FLUX 3 Image Klein (Open Weights)</h3>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${active.kleinDetail}</p>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold text-amber-950">
+              <span>Domain Capability Rating</span>
+              <span>${active.kleinScore} / 100</span>
+            </div>
+            <div class="w-full h-2.5 bg-amber-200/70 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-600 rounded-full transition-all duration-300" style="width: ${active.kleinScore}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectShowdown(id) {
+      selectedShowdownId = id;
+      renderShowdown();
+    }
+
+    function selectPipeline(key) {
+      ['photo', 'anime', 'commercial'].forEach(k => {
+        document.getElementById(`pipe-btn-${k}`).className = `px-3 py-1.5 rounded-lg border font-semibold ${k === key ? 'tab-active' : 'tab-inactive'}`;
+      });
+      const pipe = pipelinesData[key];
+      document.getElementById('pipeline-diagram').innerHTML = pipe.steps.map((s, i) => `
+        <div class="pipeline-node p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between space-y-2 relative">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">${s.step}</span>
+              <span class="text-xs font-bold text-stone-400">${i < 2 ? '→' : '✓'}</span>
+            </div>
+            <h4 class="font-bold text-stone-900 text-sm sm:text-base">${s.model}</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="pt-2 border-t border-stone-200/80 text-[11px] font-medium text-stone-500">
+            ${s.vram}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('pipeline-rationale').innerHTML = pipe.rationale;
+    }
+
+    function updateRecommender() {
+      const vram = document.getElementById('rec-vram').value;
+      const job = document.getElementById('rec-job').value;
+      const lic = document.getElementById('rec-license').value;
+
+      let primary = {};
+      let secondary = {};
+      let hardwareNote = '';
+
+      if (vram === '8') {
+        hardwareNote = 'With 8 GB VRAM, ensure you have at least 32 GB of system RAM for ComfyUI CPU encoder offloading and stick to INT8/FP8/GGUF Q4 quants for DiT models.';
+      } else if (vram === '16') {
+        hardwareNote = '12–16 GB VRAM is the late-2026 sweet spot. Pair 32–64 GB system RAM so Qwen3-VL encoders swap cleanly without OOM errors.';
+      } else {
+        hardwareNote = '24–32 GB VRAM lets you run 5B–12B models at full BF16—avoiding INT8 skin softening—and chain two-stage hybrid workflows effortlessly.';
+      }
+
+      if (job === 'anime') {
+        primary = {
+          role: 'Primary Generator',
+          model: 'Illustrious XL v2.0 / NoobAI-XL',
+          format: 'Full FP16 (Fits 8 GB+ natively)',
+          why: 'Unrivaled character LoRA library, fluid artist-tag blending, fast batch iteration, and OpenRAIL++-M commercial rights.'
+        };
+        secondary = {
+          role: 'Modern DiT Companion',
+          model: lic === 'enterprise' ? 'MOSS-Image SFT (Apache 2.0)' : 'Anima v1.0 or MOSS-Image SFT',
+          format: vram === '8' ? 'INT8 / BF16 (Anima 2B)' : 'BF16 w/ Offload',
+          why: 'Use Anima for natural-language multi-character staging, or MOSS-Image for richer backgrounds and Japanese signage.'
+        };
+      } else if (job === 'photo') {
+        if (lic === 'enterprise') {
+          primary = {
+            role: 'Primary Commercial T2I',
+            model: 'MOSS-Image SFT (Apache 2.0)',
+            format: vram === '8' ? 'INT8 Quant' : 'BF16 (16 GB+)',
+            why: 'Unrestricted Apache 2.0 license, natural candid photography without plastic AI sheen, and uncensored creative control.'
+          };
+          secondary = {
+            role: 'Fast Batch / Draft Engine',
+            model: 'Z-Image Turbo (Apache 2.0)',
+            format: 'FP8 / NVFP4 (6–8 GB)',
+            why: 'Generates rapid 8-step commercial variations and colorway explorations on any GPU tier.'
+          };
+        } else {
+          primary = {
+            role: 'Primary Aesthetic T2I',
+            model: vram === '8' ? 'Z-Image Turbo or MOSS-Image INT8' : 'Krea 2 Turbo',
+            format: vram === '24' ? 'BF16' : 'FP8 / INT8',
+            why: 'Krea 2 delivers the punchiest cinematic lighting and photorealistic range in 8 steps (free commercially under $1M rev / 50 seats).'
+          };
+          secondary = {
+            role: 'Natural / Uncensored Alt',
+            model: 'MOSS-Image SFT (Apache 2.0)',
+            format: vram === '8' ? 'INT8 Quant' : 'BF16',
+            why: 'Eliminates Krea 2’s safety filter and 512-token cap while offering raw candid realism.'
+          };
+        }
+      } else if (job === 'edit') {
+        if (lic === 'enterprise') {
+          primary = {
+            role: 'Primary Commercial Editor',
+            model: vram === '8' ? 'FLUX.2 [klein] 4B (Apache 2.0)' : 'Qwen-Image-Edit-2511 (Apache 2.0)',
+            format: vram === '24' ? 'FP8 / BF16' : 'GGUF Q4 / FP8',
+            why: 'Strictly avoids Qwen-2.1 (NC) and FLUX 3 Klein ($5M cap) while supporting commercial multi-reference editing.'
+          };
+          secondary = {
+            role: 'Inpainting / ControlNet Suite',
+            model: 'Chroma1-HD / FLUX.1 Schnell Tools',
+            format: 'FP8 / GGUF Q4',
+            why: 'Apache 2.0 Flux-lineage base with mature Canny/Depth/Inpaint control.'
+          };
+        } else {
+          primary = {
+            role: 'Primary Photo Editor',
+            model: 'FLUX 3 Image Klein (5.6B)',
+            format: vram === '24' ? 'BF16 (Best skin texture)' : 'INT8 ConvRot / FP8',
+            why: 'Preserves skin pores, tattoos, eyes, and lighting across 10 reference images and outfit swaps (<$5M revenue cap).'
+          };
+          secondary = {
+            role: 'Restoration & ControlNet Alt',
+            model: lic === 'personal' ? 'Qwen-Image-2.1 (+ Fun ControlNet)' : 'FLUX.2 [klein] 4B (Apache 2.0)',
+            format: 'BF16 w/ Offload / FP8',
+            why: lic === 'personal' ? 'Adds 8-in-1 structural ControlNet Union and damaged photo restoration for personal projects.' : 'Apache 2.0 fallback if you exceed FLUX Kommunity terms.'
+          };
+        }
+      } else {
+        primary = {
+          role: 'Primary Typography & Layout',
+          model: lic === 'personal' ? 'Qwen-Image-2.1' : 'MOSS-Image SFT (Apache 2.0)',
+          format: vram === '8' ? 'INT8 / GGUF' : 'BF16 w/ Offload',
+          why: lic === 'personal' ? 'Native RGBA transparent PNG generation/extraction plus crisp typography for non-commercial design.' : '96.3% long-text benchmark accuracy, 4,096-token prompts, and JSON bounding-box layouts under Apache 2.0.'
+        };
+        secondary = {
+          role: 'Bounding-Box Precision Alt',
+          model: lic === 'enterprise' ? 'Qwen-Image-2512 (Apache 2.0)' : 'FLUX 3 Image Klein',
+          format: vram === '24' ? 'BF16' : 'INT8 / GGUF Q4',
+          why: 'Reliable multilingual typography and spatial object placement.'
+        };
+      }
+
+      document.getElementById('recommender-output').innerHTML = `
+        <div class="p-4 rounded-xl bg-stone-800 border border-amber-500/40 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">${primary.role}</div>
+          <div class="text-base font-bold text-white">${primary.model}</div>
+          <div class="text-xs text-amber-200/90 font-medium">Format: ${primary.format}</div>
+          <p class="text-xs text-stone-300 leading-relaxed pt-1">${primary.why}</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-800 border border-stone-700 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-stone-400">${secondary.role}</div>
+          <div class="text-base font-bold text-white">${secondary.model}</div>
+          <div class="text-xs text-stone-300 font-medium">Format: ${secondary.format}</div>
+          <p class="text-xs text-stone-300 leading-relaxed pt-1">${secondary.why}</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-800/60 border border-stone-700 flex flex-col justify-between space-y-2">
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">System &amp; ComfyUI Guidance</div>
+            <p class="text-xs text-stone-300 leading-relaxed">${hardwareNote}</p>
+          </div>
+          <div class="text-[11px] text-stone-400 pt-2 border-t border-stone-700">
+            Tip: Train custom LoRAs on the 50-step <strong>Base/Raw</strong> checkpoint, then load them into the 8–16 step <strong>Distilled/Turbo</strong> model at inference.
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initFluxLineage();
+      initCharts();
+      renderModelGrid();
+      renderShowdown();
+      selectPipeline('photo');
+      updateRecommender();
+    });
+  </script>
+</body>
+</html>

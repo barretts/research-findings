@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9:16 Vertical Music Video Playbook — RTX 4060 Ti 16GB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 310px;
+            max-height: 390px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card-lift {
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(28, 25, 23, 0.08);
+        }
+    </style>
+    <!-- Chosen Palette: Warm Alabaster & Studio Slate/Emerald/Amber (Background: #fafaf9 Stone-50, Surface: #ffffff White, Primary Accent: #0f766e Teal-700, Secondary Accent: #d97706 Amber-600, Alert: #be123c Rose-700, Text: #1c1917 Stone-900) -->
+    <!-- Application Structure Plan: Designed as a task-driven "9:16 Music Video Production Studio & Hardware Advisor" tailored specifically for an RTX 4060 Ti 16GB (Ada Lovelace) + 128GB DDR4 workstation in the US. Because the report solves a concrete creative bottleneck (no single US-legal local model does both singing lip-sync and full-body dance without a driving video), the SPA organizes the technical findings into 5 interactive modules:
+         1. Core Architectural Reality & US Guardrails (Immediate synthesis of the multi-shot stem-separated thesis + MiniMax H3 US exclusion & Wan closed-weight boundaries).
+         2. Interactive US-Legal Model Matrix & Capability Radar (Filterable 9-model explorer comparing LongCat 1.6, LTX-2.5, LTX-2.3, Wan 2.1 InfiniteTalk, Wan 2.2 S2V, Wan-Dancer-14B, EchoMimicV3-Flash, Kandinsky 6.0, and HuMo with live audio/gap behavior details).
+         3. Interactive 22-Second 9:16 Shot-Sheet & Render Time Budgeter (Interactive timeline builder + Chart.js time budget visualizer letting the user toggle LongCat vs. LTX-2.5 vocal engines and toggle the Wan-Dancer drop to see exact frame math, stem routing, and RTX 4060 Ti wall-clock time).
+         4. Ada Lovelace 16GB VRAM + 128GB DDR4 Engineering Lab (Interactive quant advisor, LowVRAM 15.95 GB cliff chart showing the 226s vs. 464s penalty, and interactive 9:16 frame-rounding calculator for 8n+1 and 4n+1 rules).
+         5. 6-Stage Production Pipeline & File Directory Checklist (Interactive step-by-step workflow checklist with exact .safetensors/.gguf filenames and launch flags). -->
+    <!-- Visualization & Content Choices:
+         1. Model Capability Radar Chart (Chart.js Canvas) -> Goal: Compare -> Multi-axis comparison across Lip-Sync Accuracy, Body/Dance Motion, Duration Endurance, 16GB Ada Speed/Fit, and Uncensored/License Freedom -> Interactive pills toggle models on/off.
+         2. Normalized Render Benchmark & LowVRAM Cliff Chart (Chart.js Bar Chart) -> Goal: Compare/Inform -> Displays actual community 16GB render benchmarks normalized to render-seconds per 1s of video plus the LTX-2.3 clean vs. lowvram-patch cliff (226.3s vs 464.1s).
+         3. Dynamic Shot-Sheet Time Allocation Chart (Chart.js Stacked Horizontal Bar) -> Goal: Organize/Plan -> Dynamically updates shot durations and estimated GPU minutes as users switch between LongCat 1.6 and LTX-2.5/2.3 or toggle Wan-Dancer-14B.
+         4. Interactive 9:16 Frame & Resolution Calculator (Vanilla JS + HTML/Tailwind) -> Goal: Task Tool -> Calculates exact valid 8n+1 (LTX 24fps) and 4n+1 (Wan 16fps / LongCat 25fps) frame counts for any target clip duration in seconds.
+         5. NO SVG graphics used. NO Mermaid JS used. All charts rendered on HTML5 Canvas via Chart.js with 16-char label wrapping and rich tooltips. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-700 text-white font-extrabold text-xs tracking-tight">9:16</span>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-stone-900 tracking-tight">Local Vertical Music Video Playbook <span class="text-teal-700">Late-2026</span></h1>
+                    <p class="text-xs text-stone-500">US-Legal ComfyUI Pipeline • <strong class="text-stone-700">RTX 4060 Ti 16GB (Ada)</strong> • <strong class="text-stone-700">128GB DDR4</strong> • Zero Driving Video</p>
+                </div>
+            </div>
+            <nav class="flex flex-wrap gap-1 sm:gap-2 text-xs font-medium" aria-label="Primary Navigation">
+                <button onclick="scrollToId('thesis')" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-800 hover:bg-stone-100 transition">1. Architecture</button>
+                <button onclick="scrollToId('models')" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-800 hover:bg-stone-100 transition">2. Model Matrix</button>
+                <button onclick="scrollToId('shotsheet')" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-800 hover:bg-stone-100 transition">3. Shot &amp; Time Planner</button>
+                <button onclick="scrollToId('hardware')" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-800 hover:bg-stone-100 transition">4. 4060 Ti Lab</button>
+                <button onclick="scrollToId('pipeline')" class="px-2.5 py-1.5 rounded-md bg-teal-700 text-white hover:bg-teal-800 transition">5. 6-Stage Build</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+        <!-- SECTION 1: CORE ARCHITECTURAL REALITY & US GUARDRAILS -->
+        <section id="thesis" class="scroll-mt-20 space-y-6">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Executive Synthesis</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Why Singing + Dancing Requires a Stem-Separated Hybrid</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    As of November 2026, <strong>no single US-legal local ComfyUI model</strong> can generate both phoneme-accurate singing lip-sync and rhythmic full-body dance choreography from one character image and a mixed song without a driving video. Speech-driven avatar models fail when percussion bleeds into Whisper/Wav2Vec2 encoders, while music-to-dance models ignore lyrics and soften distant faces. The solution is a <strong>downbeat-cut, stem-separated 4-role pipeline</strong> tailored to your RTX 4060 Ti 16GB.
+                </p>
+            </div>
+
+            <!-- 4-Role Pipeline Architecture Diagram (Pure HTML/Tailwind) -->
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-100">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-stone-800">The 4-Pillar Zero-Driving-Video Architecture</h3>
+                        <p class="text-xs text-stone-500 mt-0.5">Split the master song into two stems, generate a lighting-matched 9:16 Keyframe Pack, and route each shot type to its specialist model.</p>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Target: 1080×1920 Vertical Master</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
+                    <div class="rounded-lg bg-stone-50 border border-stone-200 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-teal-700">
+                                <span>PILLAR 1 • AUDIO PREP</span>
+                                <span>🎛️</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-stone-900 mt-1.5">Mel-Band RoFormer / UVR</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                                Separates dry <strong>Vocals Stem</strong> (mono WAV for LongCat/InfiniteTalk; stereo 48kHz for LTX) while keeping the untouched <strong>Master Mix</strong> for dance drops and final DAW remuxing.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-stone-200 text-[11px] text-stone-500">Prevents 1-second lip-sync breakdown</div>
+                    </div>
+
+                    <div class="rounded-lg bg-teal-50/60 border border-teal-200 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-teal-800">
+                                <span>PILLAR 2 • VOCAL CLOSE-UPS</span>
+                                <span>🎤</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-stone-900 mt-1.5">LongCat 1.6 / LTX-2.5</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                                <strong>LongCat-Video-Avatar 1.6</strong> handles 10–30+s expressive singing with natural pause acting. <strong>LTX-2.5 / 2.3</strong> (frozen audio latent) delivers crisp 5–12s 1088×1920 close-ups.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-teal-200 text-[11px] text-teal-800 font-medium">Driven by dry vocal stem only</div>
+                    </div>
+
+                    <div class="rounded-lg bg-amber-50/60 border border-amber-200 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-amber-800">
+                                <span>PILLAR 3 • ACTING &amp; DANCE</span>
+                                <span>💃</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-stone-900 mt-1.5">Wan 2.2 + Wan-Dancer</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                                <strong>Wan 2.2 I2V / Fun Camera / Fun Inp</strong> generates playful lean-ins and camera orbits on downbeats; <strong>Wan-Dancer-14B</strong> adds 4–5s beat-synced full-body chorus drops.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-amber-200 text-[11px] text-amber-800 font-medium">Zero driving video required</div>
+                    </div>
+
+                    <div class="rounded-lg bg-stone-50 border border-stone-200 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-indigo-700">
+                                <span>PILLAR 4 • FINISHING</span>
+                                <span>🎞️</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-stone-900 mt-1.5">SeedVR2-3B + RIFE + DAW</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                                Native <strong>SeedVR2-3B FP8</strong> upscales 480p/512p shots to 1080×1920, <strong>RIFE</strong> conforms 16fps Wan clips to 24/25/48fps, and DaVinci Resolve locks untouched master audio.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-stone-200 text-[11px] text-stone-500">Mute all AI scratch audio tracks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two US Guardrails -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-rose-50/80 border border-rose-200 rounded-xl p-4 flex gap-3 items-start">
+                    <span class="text-lg mt-0.5" aria-hidden="true">🚫</span>
+                    <div class="text-xs sm:text-sm">
+                        <h4 class="font-bold text-rose-900">US Legal Boundary: MiniMax H3 (Hailuo 3.0) Excluded Locally</h4>
+                        <p class="text-rose-800 mt-1 leading-relaxed">
+                            MiniMax's August 2, 2026 Community License designates the <strong>United States, EU, UK, and South Korea</strong> as Excluded Territories—even for personal or non-commercial local weight execution. All models featured in this playbook are verified US-legal for local RTX 4060 Ti execution.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 flex gap-3 items-start">
+                    <span class="text-lg mt-0.5" aria-hidden="true">🔒</span>
+                    <div class="text-xs sm:text-sm">
+                        <h4 class="font-bold text-amber-900">Weight Verification: Wan 2.5 / 2.6 / 3.0 Remain Closed APIs</h4>
+                        <p class="text-amber-800 mt-1 leading-relaxed">
+                            Alibaba's official Hugging Face organization confirms <strong>Wan 2.2</strong> and July 2026's <strong>Wan-Dancer-14B</strong> as the latest official open-weight Wan releases. Treat any third-party "Wan 3.0" checkpoint downloads as unofficial and unsafe.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: US-LEGAL MODEL MATRIX & CAPABILITY RADAR -->
+        <section id="models" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Model Selection &amp; Audio Behavior</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">US-Legal Local Models: Lip-Sync vs. Dance Matrix</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Filter the 9 local ComfyUI models below by production role, toggle checkpoints on the <strong>Capability Radar</strong> to compare lip-sync fidelity against body motion and 16GB Ada fit, and click any model card to inspect its exact <strong>vocal strength settings</strong>, <strong>silent/instrumental gap behavior</strong>, and <strong>quantized build</strong>.
+                </p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white rounded-xl border border-stone-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5" id="model-filter-bar">
+                    <span class="text-xs font-semibold text-stone-500 mr-1">Filter Role:</span>
+                    <button data-role="all" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white transition">All 9 Models</button>
+                    <button data-role="singing" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Primary Singing Lip-Sync</button>
+                    <button data-role="dance" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Full-Body Dance / Motion</button>
+                    <button data-role="long" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Long-Form (&gt;15s Continuous)</button>
+                </div>
+                <span class="text-xs text-stone-500">Click any card to view <strong>CFG, audio strength &amp; gap behavior</strong></span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Radar Chart Column -->
+                <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-base font-bold text-stone-900">Trade-Off Radar (1–10 Scale)</h3>
+                        <span class="text-xs text-stone-400">Toggle pills below</span>
+                    </div>
+                    <p class="text-xs text-stone-500 mb-3">
+                        Compare why pairing <strong>LongCat 1.6</strong> or <strong>LTX-2.5</strong> (high lip-sync) with <strong>Wan-Dancer-14B</strong> (high dance motion) covers every axis.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="modelRadar"></canvas>
+                    </div>
+                    <div id="radar-pills" class="mt-4 flex flex-wrap gap-1.5 justify-center"></div>
+                </div>
+
+                <!-- Cards + Detail Inspector Column -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div id="models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+                    <!-- Deep-Dive Inspector -->
+                    <div id="model-inspector" class="bg-stone-900 text-stone-100 rounded-xl p-5 shadow-md border border-stone-700">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE 9:16 SHOT-SHEET & RENDER TIME BUDGETER -->
+        <section id="shotsheet" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Interactive Production Planner</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">22-Second 9:16 Shot-Sheet &amp; RTX 4060 Ti Time Budgeter</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Instead of forcing one 22-second clip to do everything, cut on musical downbeats across five purposeful shots. Use the controls below to switch your vocal engine between <strong>LTX-2.5 / 2.3 (Frozen Audio)</strong> and <strong>LongCat-Video-Avatar 1.6</strong>, or toggle the <strong>Wan-Dancer-14B</strong> chorus drop to see how stem routing, keyframe anchors, and net RTX 4060 Ti render time adjust.
+                </p>
+            </div>
+
+            <!-- Interactive Planner Controls -->
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div>
+                            <label for="vocal-engine-select" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Vocal Close-Up Engine (Shots 1 &amp; 4)</label>
+                            <select id="vocal-engine-select" onchange="updateShotSheet()" class="mt-1 bg-stone-50 border border-stone-300 text-stone-900 text-xs sm:text-sm rounded-lg p-2 font-semibold focus:ring-teal-600 focus:border-teal-600">
+                                <option value="ltx" selected>LTX-2.5 / LTX-2.3 (Frozen Stereo Audio, 1088×1920)</option>
+                                <option value="longcat">LongCat-Video-Avatar 1.6 (INT8 ConvRot, Mono Vocal, 25fps)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="dance-toggle-select" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Chorus Drop Engine (Shot 3 • 4.5s)</label>
+                            <select id="dance-toggle-select" onchange="updateShotSheet()" class="mt-1 bg-stone-50 border border-stone-300 text-stone-900 text-xs sm:text-sm rounded-lg p-2 font-semibold focus:ring-teal-600 focus:border-teal-600">
+                                <option value="dancer" selected>Wan-Dancer-14B (Full-Body K-POP/Street Drop — ~17 min)</option>
+                                <option value="wanfun">Wan 2.2 Fun Camera Orbit + Gestures (~3 min — Fast Alt)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Live Budget Summary Pill -->
+                    <div class="bg-teal-50 border border-teal-200 rounded-xl px-4 py-3 text-right">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-teal-800">Estimated Net RTX 4060 Ti Time (22s Reel)</div>
+                        <div id="total-render-estimate" class="text-xl sm:text-2xl font-extrabold text-teal-950">~35 – 48 min</div>
+                        <div id="total-render-note" class="text-[11px] text-teal-700">Includes SeedVR2-3B 1080×1920 upscale + RIFE conform</div>
+                    </div>
+                </div>
+
+                <!-- 5-Shot Timeline Cards -->
+                <div id="shot-cards-container" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Visual Time Allocation Chart -->
+                <div class="pt-3 border-t border-stone-100 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-4 space-y-2">
+                        <h4 class="text-sm font-bold text-stone-900">Where Your GPU Minutes Go</h4>
+                        <p class="text-xs text-stone-600 leading-relaxed">
+                            Notice how <strong>Wan-Dancer-14B</strong> accounts for roughly 40–50% of total render time despite being a single 4.5-second shot (due to dual Global+Local stage handoffs). Reserving it strictly for one high-impact chorus drop keeps your workflow practical on 16GB VRAM.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-8">
+                        <div class="chart-container" style="height: 210px; max-height: 240px;">
+                            <canvas id="shotTimeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ADA LOVELACE 16GB VRAM + 128GB DDR4 ENGINEERING LAB -->
+        <section id="hardware" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Hardware Optimization &amp; Math Tools</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">RTX 4060 Ti 16GB + 128GB DDR4 Engineering Lab</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Your <strong>128GB DDR4</strong> absorbs 15–26 GB encoders (Gemma 4, UMT5-XXL, Whisper Large V3) via ComfyUI Dynamic VRAM with zero pagefile thrash. Your real speed limit is staying below the <strong>15.95 GB (15,947 MB) VRAM LowVRAM-patching cliff</strong> during active denoising and choosing Ada-native quantizations (<strong>FP8 Scaled</strong>, <strong>INT8 ConvRot</strong>, and <strong>GGUF Q4_K_M / Q5_K_M</strong>—never Blackwell NVFP4).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: Benchmark & LowVRAM Cliff Chart -->
+                <div class="lg:col-span-7 bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-base font-bold text-stone-900">Published 16GB Benchmarks (Render Secs / 1s Output)</h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800">Lower = Faster</span>
+                    </div>
+                    <p class="text-xs text-stone-500 mb-3">
+                        Normalized from direct RTX 4060 Ti 16GB, RTX 5060/5070 Ti 16GB, and RTX 4090 reference runs. Look at bars 2 vs. 3: spilling into <code>lowvram</code> patching doubled LTX-2.3 render time on an RTX 4060 Ti 16GB from <strong>22.6s/s (3.8 min)</strong> to <strong>46.4s/s (7.7 min)</strong>.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="benchmarkSpeedChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive 9:16 Frame & Resolution Calculator -->
+                <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 p-5 shadow-sm space-y-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Interactive Utility</span>
+                        <h3 class="text-base font-bold text-stone-900 mt-0.5">9:16 Frame-Rounding &amp; Geometry Calculator</h3>
+                        <p class="text-xs text-stone-500 mt-1">
+                            Enter your desired audio slice duration in seconds to calculate exact valid <code>8n + 1</code> (LTX) and <code>4n + 1</code> (Wan / LongCat) frame counts so lips stay locked to beats.
+                        </p>
+                    </div>
+
+                    <div class="bg-stone-50 p-3.5 rounded-lg border border-stone-200 space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="clip-seconds-input" class="text-xs font-bold text-stone-700">Target Audio Clip Duration (sec):</label>
+                            <input type="number" id="clip-seconds-input" value="5.0" min="1" max="30" step="0.25" oninput="calculateFrames()" class="w-24 bg-white border border-stone-300 rounded-md px-2.5 py-1.5 text-sm font-bold text-stone-900 text-right focus:ring-teal-600 focus:border-teal-600">
+                        </div>
+                        <input type="range" id="clip-seconds-slider" value="5.0" min="1" max="20" step="0.25" oninput="syncSliderToInput()" class="w-full accent-teal-700 cursor-pointer">
+                    </div>
+
+                    <div id="frame-calc-results" class="space-y-2.5 text-xs">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <div class="bg-stone-900 text-stone-200 rounded-lg p-3.5 text-xs space-y-1.5">
+                        <div class="font-bold text-teal-400">Optimal RTX 4060 Ti Launch Flags (CUDA 13.0):</div>
+                        <code class="block bg-stone-800 p-2 rounded text-[11px] text-amber-300 break-all select-all">
+                            --reserve-vram 1.5 --use-sage-attention --fast fp16_accumulation fp8_matrix_mult
+                        </code>
+                        <p class="text-[11px] text-stone-400">Swap <code>--use-sage-attention</code> for <code>--use-ck-attention</code> if LongCat 1.6 INT8 ConvRot requires Comfy Kitchen kernels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: 6-STAGE PRODUCTION PIPELINE & FILE DIRECTORY CHECKLIST -->
+        <section id="pipeline" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200 pb-12">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Step-by-Step Execution</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">6-Stage ComfyUI Production Checklist &amp; Model Paths</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Follow this sequential checklist from environment setup to final DaVinci Resolve mastering. Check off stages as you configure your workstation, and reference the exact file directory map below so every checkpoint, encoder, LoRA, and VAE lands in the right folder.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Interactive 6-Stage Checklist -->
+                <div class="lg:col-span-7 space-y-3" id="stage-checklist">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Exact Folder & Filename Reference Card -->
+                <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 p-5 shadow-sm space-y-4 sticky top-20">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-stone-900">Exact ComfyUI Folder &amp; File Map</h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-800">Ada 16GB Verified</span>
+                    </div>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+                            <div class="font-bold text-teal-800">ComfyUI/models/diffusion_models/</div>
+                            <ul class="mt-1.5 space-y-1 text-stone-700 list-disc list-inside">
+                                <li><code>longcat-avatar-1.6_int8_convrot.safetensors</code> (14.9 GiB)</li>
+                                <li><code>LTX-2.5-Distilled-Q4_K_M.gguf</code> (15.69 GB) or <code>Q3_K_M</code></li>
+                                <li><code>Wan2.2-I2V-A14B</code> High + Low <code>Q4_K_M.gguf</code> (9.65 GB ea)</li>
+                                <li><code>wan2.2_fun_inpaint</code> &amp; <code>fun_camera</code> <code>fp8_scaled</code></li>
+                                <li><code>Wan_Dancer</code> Global + Local <code>Q4_K_M.gguf</code></li>
+                                <li><code>seedvr2_ema_3b_fp8_e4m3fn.safetensors</code> + RoFormer</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+                            <div class="font-bold text-amber-800">text_encoders/ &amp; audio_encoders/</div>
+                            <ul class="mt-1.5 space-y-1 text-stone-700 list-disc list-inside">
+                                <li><code>umt5_xxl_fp8_e4m3fn_scaled.safetensors</code> (6.7 GB)</li>
+                                <li><code>Gemma 4 12B INT8/GGUF</code> (or Heretic uncensored)</li>
+                                <li><code>whisper_large_v3_encoder_fp16.safetensors</code></li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+                            <div class="font-bold text-indigo-800">vae/ &amp; loras/</div>
+                            <ul class="mt-1.5 space-y-1 text-stone-700 list-disc list-inside">
+                                <li><code>wan_2.1_vae.safetensors</code> <em>(Never mix w/ wan2.2_vae!)</em></li>
+                                <li><code>ltx-2.5-video-vae-bf16</code> + <code>audio-vae-bf16</code></li>
+                                <li><code>seedvr2_ema_vae_fp16.safetensors</code> (501 MB)</li>
+                                <li><code>longcat-avatar-1.6_dmd</code> + <code>opsd</code> LoRAs</li>
+                                <li><code>LightX2V Wan2.2 v1022</code> + <code>Slow-Mo Fix LoRA</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div><strong class="text-stone-200">9:16 Vertical Music Video Playbook (Late-2026)</strong> • RTX 4060 Ti 16GB + 128GB DDR4 Workstation Reference</div>
+            <div>US-Legal Local Models Only • Always remux untouched master song in final NLE edit</div>
+        </div>
+    </footer>
+
+    <script>
+        const models = [
+            {
+                id: 'longcat',
+                name: 'LongCat-Video-Avatar 1.6',
+                shortName: 'LongCat 1.6',
+                role: 'singing',
+                isLong: true,
+                license: 'MIT (Unrestricted)',
+                fps: '25 fps (93f chunks)',
+                duration: 'Multi-minute (>10 min demos)',
+                lipSync: 'Top Tier (Clean Vocal Stem)',
+                bodyMotion: 'Most expressive head/upper-body acting; no choreographed dance',
+                settings: '8 distilled steps (DMD steps 1–4, OPSD steps 5–8), moderate audio strength, mono WAV vocal stem.',
+                gapBehavior: 'Natural blinking, breathing, and subtle sway via Disentangled Unconditional Guidance.',
+                build4060: 'longcat-avatar-1.6_int8_convrot.safetensors (14.9 GiB, 1.4% error) or w4a8 (8.8 GiB) + Whisper Large V3 + UMT5-XXL FP8.',
+                scores: [10, 5, 10, 8, 10]
+            },
+            {
+                id: 'ltx25',
+                name: 'LTX-2.5 (22B Joint A/V)',
+                shortName: 'LTX-2.5',
+                role: 'singing',
+                isLong: false,
+                license: 'LTX-2.x (<$10M ARR)',
+                fps: '24 fps (8n + 1)',
+                duration: '5–10s (up to 20s max)',
+                lipSync: 'High via Frozen-Audio-Latent Graph',
+                bodyMotion: 'High camera energy, native multi-shot cuts, subtle sway; limited complex dance',
+                settings: 'Stage 1: 544×960 (121f/241f), 8 steps, Video CFG 1.0. Freeze stereo vocal latent in BOTH Stage 1 & Stage 2 LTXVConcatAVLatent.',
+                gapBehavior: 'Cut away on instrumental breaks; unmasked silent portraits risk hallucinated gibberish speech.',
+                build4060: 'LTX-2.5-Distilled-Q4_K_M.gguf (15.69 GB) or Q3_K_M (12.92 GB) + Gemma 4 12B (RAM-offloaded) + x2 Spatial Upscaler.',
+                scores: [9, 6, 6, 8, 8]
+            },
+            {
+                id: 'ltx23',
+                name: 'LTX-2.3 (22B Joint A/V)',
+                shortName: 'LTX-2.3',
+                role: 'singing',
+                isLong: false,
+                license: 'LTX-2 (<$10M ARR)',
+                fps: '24 fps (8n + 1)',
+                duration: '5–12s (281f validated)',
+                lipSync: 'High & Mature (Native A2V + Face-ID)',
+                bodyMotion: 'Strong camera adherence and close-ups; unseparated music causes jerky motion',
+                settings: '8 steps, CFG 1.0, stereo vocal stem, keep prompts brief and directive so it does not freeze.',
+                gapBehavior: 'Restrict to active vocal bars; cut to Wan 2.2 during instrumental drops.',
+                build4060: 'Kijai ltx-2.3-22b-distilled-1.1_transformer_only_fp8_scaled (226s/10s measured on RTX 4060 Ti 16GB).',
+                scores: [9, 5, 6, 9, 8]
+            },
+            {
+                id: 'wan22',
+                name: 'Wan 2.2 I2V / Fun Camera / Fun Inp',
+                shortName: 'Wan 2.2 I2V',
+                role: 'dance',
+                isLong: false,
+                license: 'Apache 2.0 (Unrestricted)',
+                fps: '16 fps (4n + 1)',
+                duration: '4–5s per beat shot (65–81f)',
+                lipSync: 'None (Silent Acting & Camera Engine)',
+                bodyMotion: 'Best zero-driving-video lean-ins (Fun Inp FLF2V), camera orbits (Fun Camera), and hand gestures',
+                settings: 'LightX2V 4-step LoRA (v1022) + Slow-Mo Fix LoRA (strength 1.0), ModelSamplingSD3 shift 5.0, CFG 1.0, 480×832.',
+                gapBehavior: 'Ideal cutaway engine for instrumental drops, chorus builds, and camera push-ins.',
+                build4060: 'Wan2.2-I2V-A14B High + Low Q4_K_M.gguf (9.65 GB/expert) or Fun Inp / Fun Camera fp8_scaled + wan_2.1_vae.',
+                scores: [2, 8, 5, 10, 10]
+            },
+            {
+                id: 'wandancer',
+                name: 'Wan-Dancer-14B (Jul 2026)',
+                shortName: 'Wan-Dancer',
+                role: 'dance',
+                isLong: false,
+                license: 'Apache 2.0 (Unrestricted)',
+                fps: '16 fps (4n + 1)',
+                duration: '4–5s practical drop window',
+                lipSync: 'None (Faces soften in full-body framing)',
+                bodyMotion: 'Best local model for original beat-synced K-POP, street & tap dance from full-mix music',
+                settings: 'Feed full-mix song drop (drums/bass intact), select K-POP or street dance preset, 504×896.',
+                gapBehavior: 'Responds directly to percussion and musical rhythm; use full-body still with wide floor/head margin.',
+                build4060: 'realrebelai/Wan_Dancer_GGUFs Global + Local Q4_K_M + LightX2V rank64 LoRA (~17–30 min/clip; reserve for 1 chorus drop).',
+                scores: [2, 10, 4, 4, 10]
+            },
+            {
+                id: 'infinitetalk',
+                name: 'Wan 2.1 InfiniteTalk',
+                shortName: 'InfiniteTalk',
+                role: 'singing',
+                isLong: true,
+                license: 'Apache 2.0 (Unrestricted)',
+                fps: '25 fps',
+                duration: 'Unlimited (best ≤60s before color shift)',
+                lipSync: 'High (Outperforms MultiTalk)',
+                bodyMotion: 'Good full-body sway, arm gestures & animated backgrounds; no choreographed dance',
+                settings: 'Base: Text CFG 5.0, Audio CFG 4.0 (3–5). With LoRA: Text CFG 1.0, Audio CFG 2.0 (up to 6.0 for multi-speaker singing).',
+                gapBehavior: 'Holds steady background motion; avoid FusionX LoRA past 60s to prevent color drift.',
+                build4060: 'FP8 Scaled or GGUF + Block Swap (~40) + chinese-wav2vec2-base; verified on RTX 4060 Ti 16GB.',
+                scores: [8, 6, 9, 8, 10]
+            },
+            {
+                id: 'echomimic',
+                name: 'EchoMimicV3-Flash (1.3B)',
+                shortName: 'EchoMimicV3',
+                role: 'singing',
+                isLong: true,
+                license: 'Apache 2.0 (Unrestricted)',
+                fps: '25 fps',
+                duration: '65–81f windows (>138f Long Video CFG)',
+                lipSync: 'Good (No face mask required)',
+                bodyMotion: 'Moderate prompt-driven upper-body gestures; ultra-lightweight 1.3B backbone',
+                settings: 'Audio CFG 1.8–2.0, Text CFG 3.0–6.0, 8 steps (Flash) or 15–25 steps for talking body.',
+                gapBehavior: 'Stable when partial_video_length is set to 65–81 frames.',
+                build4060: '3.13 GB transformer fits completely inside 16GB VRAM in 8 steps with huge headroom.',
+                scores: [7, 5, 7, 10, 10]
+            },
+            {
+                id: 'kandinsky6',
+                name: 'Kandinsky 6.0 Lite (3B)',
+                shortName: 'Kandinsky 6 Lite',
+                role: 'singing',
+                isLong: false,
+                license: 'MIT (Unrestricted)',
+                fps: '24 fps (+2.25× VSR to 1080p)',
+                duration: '5s fixed native clip',
+                lipSync: 'Moderate (Native external A2V added Oct 2026)',
+                bodyMotion: 'Moderate 5s performance motion; Lite tuned for 1–3 sound sources',
+                settings: '10 PiFlow distilled steps; skip optional 19.3 GB Qwen3.5-9B Beautifier.',
+                gapBehavior: 'Fixed 5-second window; best for short punchy vocal hooks under pure MIT license.',
+                build4060: 'k6_lite_distill_int8_convrot (7.48 GB); ~173s SD render on 16GB card.',
+                scores: [7, 5, 4, 9, 10]
+            },
+            {
+                id: 'wan22s2v',
+                name: 'Wan 2.2 S2V-14B',
+                shortName: 'Wan 2.2 S2V',
+                role: 'singing',
+                isLong: true,
+                license: 'Apache 2.0 (Unrestricted)',
+                fps: '16 fps (77f extend subgraphs)',
+                duration: 'Minute-level extension',
+                lipSync: 'Moderate–High (Clean vocal stem)',
+                bodyMotion: 'Restrained motion with rock-solid identity and background stability',
+                settings: 'Base 20 steps, CFG 6.0, wav2vec2_large_english_fp16. Avoid generic 4-step Lightning LoRAs.',
+                gapBehavior: 'Locks background and clothing stability across long extends.',
+                build4060: 'wan2.2_s2v_14B_fp8_scaled (20 steps; slower than LongCat 1.6 8-step).',
+                scores: [7, 4, 8, 7, 10]
+            }
+        ];
+
+        const stagesData = [
+            {
+                num: 'Stage 1',
+                title: 'Environment Setup & Ada Launch Flags',
+                detail: 'Update ComfyUI ≥ v0.44.0 on PyTorch CUDA 13.0 (cu130). Install ComfyUI-GGUF, KJNodes, VideoHelperSuite, MelBandRoFormer, LongCat-Avatar, WanVideoWrapper, Triton + SageAttention. Launch with --reserve-vram 1.5 --use-sage-attention --fast fp16_accumulation fp8_matrix_mult.',
+                done: true
+            },
+            {
+                num: 'Stage 2',
+                title: 'Stem Separation & Downbeat Shot Sheet',
+                detail: 'Run Mel-Band RoFormer (or BS-RoFormer in UVR) to isolate dry vocals_clean.wav while keeping master_song.wav untouched. Slice vocal segments at breath gaps (mono WAV for LongCat/InfiniteTalk; stereo 48kHz WAV for LTX-2.5) and pad 0.25–0.5s silence for 8n+1 / 4n+1 rounding.',
+                done: true
+            },
+            {
+                num: 'Stage 3',
+                title: 'Generate 9:16 Character Keyframe Pack (4–6 Stills)',
+                detail: 'Use FLUX Kontext, Qwen-Image-Edit, or IP-Adapter FaceID (LoRA weight 0.60–0.75 so facial muscles stay expressive) to generate lighting-matched 9:16 stills: Chest-Up Singing, Leaning-In Smirk, 3/4 Gesture Stance (hands below chin), and Full-Body Dance Frame (wide floor/head margin).',
+                done: false
+            },
+            {
+                num: 'Stage 4',
+                title: 'Render Expressive Singing Close-Ups (Shots 1 & 4)',
+                detail: 'Run LongCat 1.6 INT8 ConvRot (8 steps DMD/OPSD, 480×832 @ 25fps, max_segments=1 test first) OR LTX-2.5 Q4_K_M / LTX-2.3 FP8 (544×960 → 1088×1920, 8 steps, CFG 1.0, stereo vocal latent frozen in BOTH Stage 1 & Stage 2).',
+                done: false
+            },
+            {
+                num: 'Stage 5',
+                title: 'Render Lean-Ins, Camera Moves & Chorus Dance Drop (Shots 2, 3 & 5)',
+                detail: 'Use Wan 2.2 Fun Inp (FLF2V lean-in) or Fun Camera (Zoom/Orbit) with LightX2V 4-step + Slow-Mo Fix LoRA (shift 5.0, 480×832 @ 16fps). For Shot 3 chorus drop, run Wan-Dancer-14B Q4_K_M (504×896, K-POP/street preset) fed by the 4–5s full-mix music excerpt.',
+                done: false
+            },
+            {
+                num: 'Stage 6',
+                title: 'SeedVR2-3B Upscale, RIFE Conform & Master Remux',
+                detail: 'Upscale 480p/512p clips to 1080×1920 via native SeedVR2-3B FP8 (sageattn_2 + Tiled VAE; skip heavy 7B BlockSwap). Conform 16fps Wan clips via RIFE, transcode to ProRes 422, cut on downbeats in DaVinci Resolve, MUTE all AI scratch audio, and lock untouched master_song.wav.',
+                done: false
+            }
+        ];
+
+        let activeRole = 'all';
+        let selectedModelId = 'longcat';
+        let radarVisible = ['longcat', 'ltx25', 'wan22', 'wandancer'];
+        let radarChart = null;
+        let shotChart = null;
+
+        function wrapLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let line = '';
+            words.forEach(w => {
+                if ((line + ' ' + w).trim().length <= maxLen) {
+                    line = (line + ' ' + w).trim();
+                } else {
+                    if (line) lines.push(line);
+                    line = w;
+                }
+            });
+            if (line) lines.push(line);
+            return lines;
+        }
+
+        function scrollToId(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderModels() {
+            const grid = document.getElementById('models-grid');
+            const list = models.filter(m => {
+                if (activeRole === 'singing') return m.role === 'singing';
+                if (activeRole === 'dance') return m.role === 'dance';
+                if (activeRole === 'long') return m.isLong;
+                return true;
+            });
+
+            grid.innerHTML = list.map(m => {
+                const selected = m.id === selectedModelId;
+                return `
+                    <div onclick="selectModel('${m.id}')" class="cursor-pointer rounded-xl border p-3.5 transition card-lift ${selected ? 'bg-teal-50/70 border-teal-600 ring-2 ring-teal-600/20' : 'bg-white border-stone-200 hover:border-teal-400'}">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${m.role === 'dance' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">${m.role === 'dance' ? 'Motion / Dance' : 'Vocal Lip-Sync'}</span>
+                            <span class="text-[11px] font-semibold text-emerald-700">${m.license.split(' ')[0]}</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-stone-900 mt-2">${m.shortName}</h4>
+                        <p class="text-[11px] text-stone-500 mt-0.5">${m.fps} • ${m.duration.split(' (')[0]}</p>
+                    </div>
+                `;
+            }).join('');
+
+            renderInspector();
+        }
+
+        function selectModel(id) {
+            selectedModelId = id;
+            renderModels();
+        }
+
+        function renderInspector() {
+            const m = models.find(x => x.id === selectedModelId) || models[0];
+            document.getElementById('model-inspector').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-700">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Model Deep-Dive &amp; Audio Rules</span>
+                        <h4 class="text-lg font-bold text-white">${m.name}</h4>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-stone-800 border border-stone-600 text-emerald-300 font-semibold">${m.license}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3 text-xs leading-relaxed">
+                    <div class="space-y-2.5">
+                        <div>
+                            <span class="text-stone-400 font-bold uppercase text-[10px]">RTX 4060 Ti 16GB Build</span>
+                            <p class="text-teal-300 font-medium mt-0.5">${m.build4060}</p>
+                        </div>
+                        <div>
+                            <span class="text-stone-400 font-bold uppercase text-[10px]">Optimal Vocal / CFG Settings</span>
+                            <p class="text-stone-200 mt-0.5">${m.settings}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div>
+                            <span class="text-stone-400 font-bold uppercase text-[10px]">Lip-Sync vs. Body Motion</span>
+                            <p class="text-stone-200 mt-0.5"><strong>Lip-Sync:</strong> ${m.lipSync}<br><strong>Body:</strong> ${m.bodyMotion}</p>
+                        </div>
+                        <div>
+                            <span class="text-amber-400 font-bold uppercase text-[10px]">Silent / Instrumental Break Behavior</span>
+                            <p class="text-stone-300 mt-0.5">${m.gapBehavior}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRadar() {
+            const ctx = document.getElementById('modelRadar').getContext('2d');
+            const colors = {
+                longcat: { b: '#0f766e', bg: 'rgba(15, 118, 110, 0.16)' },
+                ltx25: { b: '#4f46e5', bg: 'rgba(79, 70, 229, 0.16)' },
+                ltx23: { b: '#0284c7', bg: 'rgba(2, 132, 199, 0.15)' },
+                wan22: { b: '#d97706', bg: 'rgba(217, 119, 6, 0.16)' },
+                wandancer: { b: '#be123c', bg: 'rgba(190, 18, 60, 0.15)' },
+                infinitetalk: { b: '#059669', bg: 'rgba(5, 150, 105, 0.15)' },
+                echomimic: { b: '#7c3aed', bg: 'rgba(124, 58, 237, 0.15)' },
+                kandinsky6: { b: '#475569', bg: 'rgba(71, 85, 105, 0.15)' },
+                wan22s2v: { b: '#b45309', bg: 'rgba(180, 83, 9, 0.15)' }
+            };
+
+            const datasets = models
+                .filter(m => radarVisible.includes(m.id))
+                .map(m => ({
+                    label: m.shortName,
+                    data: m.scores,
+                    borderColor: colors[m.id].b,
+                    backgroundColor: colors[m.id].bg,
+                    borderWidth: 2,
+                    pointRadius: 3
+                }));
+
+            if (radarChart) radarChart.destroy();
+
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        wrapLabel('Singing Lip-Sync'),
+                        wrapLabel('Body & Dance Motion'),
+                        wrapLabel('Duration Endurance'),
+                        wrapLabel('16GB Ada Speed/Fit'),
+                        wrapLabel('US License Freedom')
+                    ],
+                    datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            ticks: { stepSize: 2, display: false },
+                            pointLabels: { font: { size: 11, weight: '600' }, color: '#44403c' },
+                            grid: { color: '#e7e5e4' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } },
+                        tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw}/10` } }
+                    }
+                }
+            });
+
+            document.getElementById('radar-pills').innerHTML = models.map(m => {
+                const on = radarVisible.includes(m.id);
+                return `<button onclick="toggleRadar('${m.id}')" class="px-2 py-1 rounded-full text-[11px] font-semibold border transition ${on ? 'bg-stone-800 text-white border-stone-800' : 'bg-stone-100 text-stone-500 border-stone-200 hover:bg-stone-200'}">${m.shortName}</button>`;
+            }).join('');
+        }
+
+        function toggleRadar(id) {
+            if (radarVisible.includes(id)) {
+                if (radarVisible.length > 1) radarVisible = radarVisible.filter(x => x !== id);
+            } else {
+                radarVisible.push(id);
+            }
+            renderRadar();
+        }
+
+        function updateShotSheet() {
+            const vocalEngine = document.getElementById('vocal-engine-select').value;
+            const danceEngine = document.getElementById('dance-toggle-select').value;
+
+            const isLtx = vocalEngine === 'ltx';
+            const isDancer = danceEngine === 'dancer';
+
+            const shots = [
+                {
+                    num: 'Shot 1 (0.0–6.0s)',
+                    title: 'Verse Singing (Chest-Up)',
+                    model: isLtx ? 'LTX-2.5 / 2.3 Frozen Audio' : 'LongCat-Video-Avatar 1.6',
+                    stem: isLtx ? 'Stereo 48kHz Vocal' : 'Mono Vocal WAV',
+                    anchor: 'Keyframe #1 (Chest-Up Front)',
+                    mins: isLtx ? 2.5 : 4.5,
+                    color: 'border-teal-300 bg-teal-50/50'
+                },
+                {
+                    num: 'Shot 2 (6.0–9.5s)',
+                    title: 'Playful Camera Lean-In',
+                    model: 'Wan 2.2 Fun Inp (FLF2V)',
+                    stem: 'Silent (Beat Cut)',
+                    anchor: 'KF #3 → KF #2 (Smirk Lean-In)',
+                    mins: 2.5,
+                    color: 'border-amber-300 bg-amber-50/50'
+                },
+                {
+                    num: 'Shot 3 (9.5–14.0s)',
+                    title: 'Chorus Full-Body Drop',
+                    model: isDancer ? 'Wan-Dancer-14B (K-POP)' : 'Wan 2.2 Fun Camera Orbit',
+                    stem: isDancer ? 'Full-Mix Song Drop' : 'Silent (Beat Cut)',
+                    anchor: isDancer ? 'Keyframe #4 (Full-Body)' : 'Keyframe #3 (3/4 Gesture)',
+                    mins: isDancer ? 17.5 : 3.0,
+                    color: isDancer ? 'border-rose-300 bg-rose-50/50' : 'border-amber-300 bg-amber-50/50'
+                },
+                {
+                    num: 'Shot 4 (14.0–19.0s)',
+                    title: 'Chorus Belt Close-Up',
+                    model: isLtx ? 'LTX-2.5 / 2.3 Frozen Audio' : 'LongCat-Video-Avatar 1.6',
+                    stem: isLtx ? 'Stereo 48kHz Vocal' : 'Mono Vocal WAV',
+                    anchor: 'Keyframe #1 / #2 Close-Up',
+                    mins: isLtx ? 2.5 : 4.5,
+                    color: 'border-teal-300 bg-teal-50/50'
+                },
+                {
+                    num: 'Shot 5 (19.0–22.0s)',
+                    title: 'Outro Camera Pull-Out',
+                    model: 'Wan 2.2 Fun Camera (Zoom Out)',
+                    stem: 'Silent (Outro Beat)',
+                    anchor: 'Keyframe #3 (3/4 Stance)',
+                    mins: 2.5,
+                    color: 'border-amber-300 bg-amber-50/50'
+                }
+            ];
+
+            const finishMins = 9.0;
+            const totalLow = Math.round(shots.reduce((a, b) => a + b.mins, 0) + finishMins - 3);
+            const totalHigh = Math.round(totalLow + 13);
+
+            document.getElementById('total-render-estimate').textContent = `~${totalLow} – ${totalHigh} min`;
+
+            document.getElementById('shot-cards-container').innerHTML = shots.map(s => `
+                <div class="rounded-xl border ${s.color} p-3.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] font-bold text-stone-600">
+                            <span>${s.num}</span>
+                            <span>~${s.mins}m</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-stone-900 mt-1">${s.title}</h4>
+                        <div class="mt-2 space-y-1 text-[11px] text-stone-700">
+                            <div><strong>Engine:</strong> ${s.model}</div>
+                            <div><strong>Audio:</strong> ${s.stem}</div>
+                            <div><strong>Anchor:</strong> ${s.anchor}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            renderShotTimeChart(shots, finishMins);
+        }
+
+        function renderShotTimeChart(shots, finishMins) {
+            const ctx = document.getElementById('shotTimeChart').getContext('2d');
+            const vocalMins = shots[0].mins + shots[3].mins;
+            const wanMins = shots[1].mins + shots[4].mins + (shots[2].mins < 5 ? shots[2].mins : 0);
+            const dancerMins = shots[2].mins >= 5 ? shots[2].mins : 0;
+
+            if (shotChart) shotChart.destroy();
+
+            shotChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [wrapLabel('22s Reel Net GPU Budget (Minutes)')],
+                    datasets: [
+                        { label: 'Vocal Close-Ups (Shots 1 & 4)', data: [vocalMins], backgroundColor: '#0f766e' },
+                        { label: 'Wan 2.2 Acting & Camera Cuts', data: [wanMins], backgroundColor: '#d97706' },
+                        { label: 'Wan-Dancer-14B Drop (Shot 3)', data: [dancerMins], backgroundColor: '#be123c' },
+                        { label: 'SeedVR2-3B + RIFE Finishing', data: [finishMins], backgroundColor: '#4f46e5' }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            title: { display: true, text: 'Estimated Net RTX 4060 Ti Minutes (Excl. Retries)', font: { size: 11 } },
+                            grid: { color: '#f5f5f4' }
+                        },
+                        y: { stacked: true, ticks: { font: { size: 11, weight: '600' } } }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { callbacks: { label: c => `${c.dataset.label}: ~${c.raw.toFixed(1)} min` } }
+                    }
+                }
+            });
+        }
+
+        function initBenchmarkSpeedChart() {
+            const ctx = document.getElementById('benchmarkSpeedChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        wrapLabel('Wan 2.2 4-Step (5070 Ti 16GB, 480p)'),
+                        wrapLabel('LTX-2.3 Clean Fit (4060 Ti 16GB, 768×1280)'),
+                        wrapLabel('LTX-2.3 w/ LowVRAM Spill (4060 Ti 16GB)'),
+                        wrapLabel('LongCat 1.6 8-Step INT8 (4090 Ref, 512×768)'),
+                        wrapLabel('Wan 2.2 Unopt. (4060 Ti 16GB, 640×640)'),
+                        wrapLabel('Wan-Dancer-14B Q4_K_M (5060 Ti 16GB, 504×896)')
+                    ],
+                    datasets: [{
+                        label: 'Render Seconds per 1s of Output Video',
+                        data: [12.4, 22.6, 46.4, 29.7, 104.0, 180.0],
+                        backgroundColor: ['#0f766e', '#4f46e5', '#be123c', '#0284c7', '#d97706', '#9f1239'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Render Secs per 1s Video (Lower = Faster)', font: { size: 11 } },
+                            grid: { color: '#f5f5f4' }
+                        },
+                        x: { ticks: { font: { size: 10, weight: '600' } } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: c => `${c.raw.toFixed(1)}s render time per 1s of video`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function syncSliderToInput() {
+            const val = document.getElementById('clip-seconds-slider').value;
+            document.getElementById('clip-seconds-input').value = val;
+            calculateFrames();
+        }
+
+        function calculateFrames() {
+            let secs = parseFloat(document.getElementById('clip-seconds-input').value) || 5.0;
+            if (secs < 1) secs = 1;
+            if (secs > 30) secs = 30;
+            document.getElementById('clip-seconds-slider').value = Math.min(secs, 20);
+
+            const ltxRaw = Math.ceil(secs * 24);
+            const ltxN = Math.ceil((ltxRaw - 1) / 8);
+            const ltxFrames = Math.max(9, ltxN * 8 + 1);
+            const ltxExactSecs = (ltxFrames / 24).toFixed(2);
+
+            const wanRaw = Math.ceil(secs * 16);
+            const wanN = Math.ceil((wanRaw - 1) / 4);
+            const wanFrames = Math.max(5, wanN * 4 + 1);
+            const wanExactSecs = (wanFrames / 16).toFixed(2);
+
+            const lcFrames = Math.ceil(secs * 25);
+            const lcSegments = Math.ceil(lcFrames / 93);
+
+            document.getElementById('frame-calc-results').innerHTML = `
+                <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-indigo-950">LTX-2.5 / 2.3 (24 fps • <code>8n + 1</code>)</div>
+                        <div class="text-[11px] text-indigo-800">Stage 1: <strong>544×960</strong> → Stage 2 x2: <strong>1088×1920</strong></div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-base font-extrabold text-indigo-950">${ltxFrames} frames</div>
+                        <div class="text-[11px] text-indigo-700">Exact: ${ltxExactSecs}s</div>
+                    </div>
+                </div>
+                <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-amber-950">Wan 2.2 / Wan-Dancer (16 fps • <code>4n + 1</code>)</div>
+                        <div class="text-[11px] text-amber-800">Wan 2.2: <strong>480×832</strong> • Dancer: <strong>504×896</strong></div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-base font-extrabold text-amber-950">${wanFrames} frames</div>
+                        <div class="text-[11px] text-amber-700">Exact: ${wanExactSecs}s</div>
+                    </div>
+                </div>
+                <div class="p-3 rounded-lg bg-teal-50/70 border border-teal-200 flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-teal-950">LongCat-Video-Avatar 1.6 (25 fps)</div>
+                        <div class="text-[11px] text-teal-800">Draft: <strong>480×832</strong> or <strong>512×768</strong> (93f/chunk)</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-base font-extrabold text-teal-950">${lcFrames} frames</div>
+                        <div class="text-[11px] text-teal-700">${lcSegments} segment${lcSegments > 1 ? 's' : ''}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStages() {
+            document.getElementById('stage-checklist').innerHTML = stagesData.map((s, idx) => `
+                <label class="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-stone-200 shadow-sm cursor-pointer hover:border-teal-400 transition">
+                    <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStage(${idx})" class="mt-1 h-4 w-4 rounded border-stone-300 text-teal-700 focus:ring-teal-600">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-teal-50 text-teal-800">${s.num}</span>
+                            <span class="text-sm font-bold text-stone-900 ${s.done ? 'line-through text-stone-400' : ''}">${s.title}</span>
+                        </div>
+                        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${s.detail}</p>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        function toggleStage(idx) {
+            stagesData[idx].done = !stagesData[idx].done;
+            renderStages();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.role-btn').forEach(b => {
+                        b.className = 'role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+                    });
+                    btn.className = 'role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white transition';
+                    activeRole = btn.dataset.role;
+                    const first = models.find(m => {
+                        if (activeRole === 'singing') return m.role === 'singing';
+                        if (activeRole === 'dance') return m.role === 'dance';
+                        if (activeRole === 'long') return m.isLong;
+                        return true;
+                    });
+                    if (first) selectedModelId = first.id;
+                    renderModels();
+                });
+            });
+
+            renderModels();
+            renderRadar();
+            updateShotSheet();
+            initBenchmarkSpeedChart();
+            calculateFrames();
+            renderStages();
+        });
+    </script>
+</body>
+</html>

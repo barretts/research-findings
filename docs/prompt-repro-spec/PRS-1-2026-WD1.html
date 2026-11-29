@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PRS 1:2026 (WD 1) — Generative AI — Prompt reproduction — Run manifest, bundle and conformance levels</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 20mm 20mm; }
+* { box-sizing: border-box; }
+body { font-family: Cambria, "Times New Roman", Georgia, serif; font-size: 10.4pt; line-height: 1.42; color: #111; margin: 0; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+.cover .top { border-top: 4px solid #111; padding-top: 6pt; font-family: Arial, Helvetica, sans-serif; }
+.cover .docno { font-size: 22pt; font-weight: 700; letter-spacing: .01em; }
+.cover .stage { font-size: 10pt; margin-top: 4pt; }
+.cover h1 { font-family: Arial, Helvetica, sans-serif; font-size: 19pt; line-height: 1.25; margin: 30mm 0 6mm; font-weight: 700; }
+.cover .fr { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #333; }
+.cover .warn { border: 1.5px solid #111; padding: 8pt 10pt; font-family: Arial, Helvetica, sans-serif; font-size: 8.8pt; line-height: 1.4; }
+.cover .meta { font-family: Arial, Helvetica, sans-serif; font-size: 8.6pt; color: #333; border-top: 1px solid #999; padding-top: 6pt; }
+h2 { font-family: Arial, Helvetica, sans-serif; font-size: 12.5pt; margin: 18pt 0 6pt; break-after: avoid; }
+h3 { font-family: Arial, Helvetica, sans-serif; font-size: 10.6pt; margin: 12pt 0 4pt; break-after: avoid; }
+h4 { font-family: Arial, Helvetica, sans-serif; font-size: 9.8pt; margin: 9pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+.req { margin: 0 0 5pt 0; padding-left: 0; text-align: justify; }
+.rid { font-family: Arial, Helvetica, sans-serif; font-size: 7.6pt; font-weight: 700; color: #444; background: #eee; padding: 0 3pt; border-radius: 2px; margin-right: 4pt; white-space: nowrap; }
+.lvl { font-family: Arial, Helvetica, sans-serif; font-size: 7.4pt; font-weight: 700; color: #fff; background: #333; padding: 0 3pt; border-radius: 2px; margin-left: 3pt; white-space: nowrap; }
+.note, .example { font-size: 9.2pt; margin: 3pt 0 7pt 14pt; text-align: justify; }
+.note b, .example b { font-family: Arial, Helvetica, sans-serif; font-size: 8.4pt; }
+.term { margin: 0 0 8pt; break-inside: avoid; }
+.term .tn { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 9.4pt; }
+.term .tw { font-weight: 700; }
+.term .def { margin-left: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8.7pt; margin: 6pt 0 10pt; break-inside: auto; }
+th, td { border: 0.75pt solid #555; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #e9e9e9; font-family: Arial, Helvetica, sans-serif; font-size: 8.2pt; }
+caption { caption-side: top; font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 9pt; text-align: center; padding-bottom: 4pt; }
+td.c, th.c { text-align: center; }
+code, .mono { hyphens: manual; -webkit-hyphens: manual; word-break: keep-all; font-family: Menlo, Consolas, "Courier New", monospace; font-size: 8.4pt; }
+pre { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 7.6pt; line-height: 1.38; background: #f5f5f5; border: 0.75pt solid #bbb; padding: 6pt 8pt; white-space: pre-wrap; break-inside: avoid; margin: 4pt 0 8pt; }
+.toc { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; columns: 2; column-gap: 18pt; }
+.toc div { margin-bottom: 1.5pt; break-inside: avoid; }
+.toc .a { margin-top: 3pt; }
+.annex-title { text-align: center; font-family: Arial, Helvetica, sans-serif; margin: 0 0 10pt; }
+.annex-title .an { font-size: 12.5pt; font-weight: 700; }
+.annex-title .at { font-size: 8.8pt; }
+.annex-title .ah { font-size: 12pt; font-weight: 700; margin-top: 4pt; }
+.pb { break-before: page; }
+ul, ol { margin: 0 0 6pt 0; padding-left: 18pt; }
+li { margin-bottom: 2pt; }
+.small { font-size: 8.6pt; }
+.k { font-weight: 700; }
+</style></head><body>
+
+<!-- ============================== COVER ============================== -->
+<div class="cover">
+  <div class="top">
+    <div class="docno">PRS 1:2026</div>
+    <div class="stage">Working Draft 1 (WD) · 2026-11-16 · Edition 1</div>
+  </div>
+  <div>
+    <h1>Generative artificial intelligence — Prompt reproduction — Run manifest, run bundle and conformance levels</h1>
+    <div class="fr">Intelligence artificielle générative — Reproduction de requêtes — Manifeste d’exécution, paquet d’exécution et niveaux de conformité</div>
+  </div>
+  <div class="warn"><b>Warning.</b> This document is <b>not</b> an ISO or IEC International Standard and has not been through any standards-body consensus process. It is an independent working draft written to the drafting rules of the ISO/IEC Directives, Part 2, so that it could be used as a contribution to a standards project (for example within ISO/IEC JTC 1/SC 42, Artificial intelligence). It is distributed for review and comment, may change without notice, and shall not be referred to as an International Standard.<br><br>Recipients are invited to submit comments, together with notification of any relevant rights of which they are aware.</div>
+  <div class="meta">Companion files (normative): <span class="mono">prm-manifest.schema.json</span> (JSON Schema 2020-12). Companion files (informative): <span class="mono">examples/saltline-third-party-assessment.json</span>, <span class="mono">examples/wquguru-04-fps-repro.json</span>, <span class="mono">examples/open-weight-hf-vllm-r4.json</span>. All three examples validate against the schema. Reference tools (informative): <span class="mono">tools/prs_tools.py</span> (level checker, Annex A; bundle digest, Annex C) and the test bundle <span class="mono">examples/test-bundle/</span>.</div>
+</div>
+
+<!-- ============================== CONTENTS ============================== -->
+<h2>Contents</h2>
+<div class="toc">
+<div>Foreword</div><div>Introduction</div>
+<div>1 Scope</div><div>2 Normative references</div><div>3 Terms and definitions</div>
+<div>4 Verbal forms, notation and principles</div><div>5 Conformance levels</div>
+<div>6 Run bundle</div><div>7 Temporal anchoring</div><div>8 Model identification</div>
+<div>9 Inference engine and hardware</div><div>10 Generation parameters</div>
+<div>11 Context assembly</div><div>12 Agent harness and orchestration</div>
+<div>13 Execution environment</div><div>14 Interaction record</div>
+<div>15 Tool input/output and external dependencies</div><div>16 Attempts, selection and variance</div>
+<div>17 Post-processing and human edits</div><div>18 Outputs and provenance</div>
+<div>19 Accounting</div><div>20 Evaluation</div><div>21 Operator, access and conflicts of interest</div>
+<div>22 Redaction and privacy</div><div>23 Disclosure gaps</div>
+<div>24 Conformance claims and claim vocabulary</div><div>25 Reproduction reports</div>
+<div class="a">Annex A (normative) Conformance matrix</div>
+<div>Annex B (normative) Transcript record format</div>
+<div>Annex C (normative) Bundle digest computation</div>
+<div>Annex D (informative) Sources of non-determinism</div>
+<div>Annex E (informative) Worked assessment: a hosted agentic demo</div>
+<div>Annex F (informative) Worked example: pinned open-weight run</div>
+<div>Annex G (informative) Publisher checklist</div>
+<div>Annex H (informative) Relationship to other specifications</div>
+<div>Bibliography</div>
+</div>
+
+<!-- ============================== FOREWORD ============================== -->
+<h2>Foreword</h2>
+<p>This document was prepared as an independent working draft. It follows the structure and drafting conventions of the ISO/IEC Directives, Part 2, including the use of verbal forms defined in Clause 4.</p>
+<p>Attention is drawn to the possibility that some of the elements of this document may be the subject of patent rights. No such rights are known to the drafters.</p>
+<p>This first working draft was motivated by public demonstrations of generative-AI outputs, notably long-running agentic code generation, that were presented as the result of a single short prompt while the conditions needed to reproduce them were not published. Annex E records one such assessment.</p>
+<p>The companion JSON Schema (<span class="mono">prm-manifest.schema.json</span>) is an integral, normative part of this document. Where the schema and the text conflict, the text prevails and the conflict shall be reported as a defect.</p>
+
+<!-- ============================== INTRODUCTION ============================== -->
+<h2>Introduction</h2>
+<p>A generative model output is the product of far more than the text a user types. It also depends on which model was called and on what date; how the model was served and with what settings; what else was placed in the context window; which tools and sub-agents were available; what the tools returned; how many attempts were made and which one was shown; and what a human changed afterwards. When any of these is missing, a third party cannot tell whether a published result reflects the model, the prompt, the surrounding system, the selection, or the editing.</p>
+<p>This document defines:</p>
+<ul>
+<li>a <b>run manifest</b> (the PRM): a machine-readable record of every factor known to influence an output;</li>
+<li>a <b>run bundle</b>: the manifest together with the transcript, tool records, context files, environment descriptors and outputs it refers to;</li>
+<li>five <b>conformance levels</b>, R0 to R4, ranging from an anecdote to a deterministic re-execution, so that a publisher can state precisely how reproducible a claim is;</li>
+<li>a <b>claim vocabulary</b> (Clause 24) that ties phrases such as “one-shot” and “no human feedback” to verifiable conditions.</li>
+</ul>
+<p>The document treats two deployment classes differently because their reproducibility ceilings differ. For <b>hosted models</b>, accessed through a provider’s service, weights, serving stack and some injected context are outside the operator’s control and may change over time, so the date and the provider’s identifiers are essential and the attainable level is normally R2. For <b>open-weight models</b>, weights can be pinned by repository revision and file digest, and the engine, hardware and seeds can be fixed, so R3 and R4 are attainable.</p>
+
+<!-- ============================== 1 SCOPE ============================== -->
+<h2 class="pb">1 Scope</h2>
+<p>This document specifies requirements for recording, packaging and publishing the conditions under which an output was produced by one or more generative AI models, including multi-turn and agentic runs that involve tools, sub-agents and external resources, so that a third party can audit, re-execute or deterministically reproduce the output to a declared degree.</p>
+<p>This document specifies:</p>
+<ul>
+<li>the content of a run manifest and run bundle;</li>
+<li>conformance levels and the minimum content required for each;</li>
+<li>requirements for temporal anchoring, model identification for hosted and open-weight models, inference configuration, context assembly, agent harnesses, execution environments, interaction records, tool input/output, attempts and selection, post-processing, outputs, accounting, evaluation, operator disclosure, redaction and disclosure gaps;</li>
+<li>a vocabulary for public claims and requirements for reproduction reports.</li>
+</ul>
+<p>This document is applicable to text, code, image, audio and multimodal generation, and to any organization or individual who publishes a generative output together with a claim about how it was produced.</p>
+<p>This document does not specify model evaluation methods, quality thresholds, safety requirements, or the legal terms under which models or outputs may be redistributed.</p>
+
+<!-- ============================== 2 NORMATIVE REFERENCES ============================== -->
+<h2>2 Normative references</h2>
+<p>The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.</p>
+<ul class="small">
+<li>ISO 8601-1:2019, <i>Date and time — Representations for information interchange — Part 1: Basic rules</i></li>
+<li>IETF RFC 3339, <i>Date and Time on the Internet: Timestamps</i></li>
+<li>IETF RFC 8259, <i>The JavaScript Object Notation (JSON) Data Interchange Format</i></li>
+<li>IETF RFC 8785, <i>JSON Canonicalization Scheme (JCS)</i></li>
+<li>NIST FIPS 180-4, <i>Secure Hash Standard (SHS)</i> (SHA-256)</li>
+<li>JSON Schema, Draft 2020-12 (Core and Validation)</li>
+<li>Open Container Initiative, <i>Image Format Specification</i> (content-addressable image digests)</li>
+<li>IANA Time Zone Database</li>
+</ul>
+
+<!-- ============================== 3 TERMS ============================== -->
+<h2>3 Terms and definitions</h2>
+<p>For the purposes of this document, the following terms and definitions apply. Terms relating to AI generally follow ISO/IEC 22989.</p>
+
+<div class="term"><span class="tn">3.1</span><br><span class="tw">run</span><br><span class="def">bounded sequence of one or more model calls, tool calls and human inputs that together produce one or more outputs under claim</span></div>
+<div class="term"><span class="tn">3.2</span><br><span class="tw">model call</span><br><span class="def">single request to a generative model and its complete response</span></div>
+<div class="term"><span class="tn">3.3</span><br><span class="tw">operator</span><br><span class="def">person or organization that conducted the run</span></div>
+<div class="term"><span class="tn">3.4</span><br><span class="tw">publisher</span><br><span class="def">person or organization that publishes an output together with a claim about how it was produced</span><div class="note"><b>NOTE</b> The publisher and the operator are often the same.</div></div>
+<div class="term"><span class="tn">3.5</span><br><span class="tw">hosted model</span><br><span class="def">model whose weights and serving stack are controlled by a provider and accessed through a service interface</span></div>
+<div class="term"><span class="tn">3.6</span><br><span class="tw">open-weight model</span><br><span class="def">model whose weights are available to the operator as files that can be identified by content digest and executed on infrastructure the operator controls</span></div>
+<div class="term"><span class="tn">3.7</span><br><span class="tw">model alias</span><br><span class="def">identifier that a provider may resolve to different underlying model versions over time</span></div>
+<div class="term"><span class="tn">3.8</span><br><span class="tw">model snapshot</span><br><span class="def">identifier that a provider commits to resolve to a fixed model version for a stated period</span></div>
+<div class="term"><span class="tn">3.9</span><br><span class="tw">revision</span><br><span class="def">immutable commit identifier of a model repository on a model hub</span><div class="example"><b>EXAMPLE</b> A 40-hexadecimal-character commit SHA of a Hugging Face model repository.</div></div>
+<div class="term"><span class="tn">3.10</span><br><span class="tw">inference engine</span><br><span class="def">software that loads model weights and executes model calls</span><div class="example"><b>EXAMPLE</b> vLLM, SGLang, llama.cpp, TensorRT-LLM, Hugging Face Transformers.</div></div>
+<div class="term"><span class="tn">3.11</span><br><span class="tw">harness</span><br><span class="def">software that assembles context, presents tools, executes tool calls, manages multi-turn state and invokes the model on behalf of the operator</span><div class="example"><b>EXAMPLE</b> A coding agent CLI, a desktop assistant, a chat web application, an agent SDK program.</div></div>
+<div class="term"><span class="tn">3.12</span><br><span class="tw">context assembly</span><br><span class="def">process by which a harness constructs each model input from system prompts, instruction files, memory, retrieved content, attachments, tool definitions and conversation history</span></div>
+<div class="term"><span class="tn">3.13</span><br><span class="tw">product-injected context</span><br><span class="def">content added to the model input by a harness or service that the operator cannot inspect</span></div>
+<div class="term"><span class="tn">3.14</span><br><span class="tw">reasoning effort</span><br><span class="def">provider- or engine-defined setting that controls how much computation the model spends reasoning before or while producing a response</span><div class="note"><b>NOTE</b> Expressed variously as named tiers (for example low, medium, high, max), token budgets, or modes.</div></div>
+<div class="term"><span class="tn">3.15</span><br><span class="tw">orchestration mode</span><br><span class="def">harness configuration that determines whether and how work is delegated to multiple agents, loops or workflows</span></div>
+<div class="term"><span class="tn">3.16</span><br><span class="tw">human turn</span><br><span class="def">input authored by a human and delivered to the model, including messages, attachments and answers to model questions</span></div>
+<div class="term"><span class="tn">3.17</span><br><span class="tw">human intervention</span><br><span class="def">any human action during a run, other than the initial human turn, that can affect the output</span><div class="example"><b>EXAMPLE</b> Follow-up messages, interrupts, permission approvals or denials, manual file edits, configuration changes, restarts.</div></div>
+<div class="term"><span class="tn">3.18</span><br><span class="tw">session prior turns</span><br><span class="def">turns in the same conversation or session that precede the human turn presented as producing the output</span></div>
+<div class="term"><span class="tn">3.19</span><br><span class="tw">tool I/O record</span><br><span class="def">ordered record of every tool invocation, its arguments and its complete result</span></div>
+<div class="term"><span class="tn">3.20</span><br><span class="tw">attempt</span><br><span class="def">one complete run started from the same declared initial conditions</span></div>
+<div class="term"><span class="tn">3.21</span><br><span class="tw">selection</span><br><span class="def">process by which the published output was chosen from one or more attempts</span></div>
+<div class="term"><span class="tn">3.22</span><br><span class="tw">run manifest (PRM)</span><br><span class="def">JSON document, conforming to the companion schema, that records the conditions of a run</span></div>
+<div class="term"><span class="tn">3.23</span><br><span class="tw">run bundle</span><br><span class="def">directory or archive containing a run manifest and every file it references by path</span></div>
+<div class="term"><span class="tn">3.24</span><br><span class="tw">disclosure gap</span><br><span class="def">field that the operator knows to be relevant but does not disclose, together with the reason</span></div>
+<div class="term"><span class="tn">3.25</span><br><span class="tw">replay</span><br><span class="def">re-execution of a run in which recorded tool results are substituted for live tool execution</span></div>
+<div class="term"><span class="tn">3.26</span><br><span class="tw">re-execution</span><br><span class="def">independent run from the declared initial conditions using the declared model, configuration and environment</span></div>
+<div class="term"><span class="tn">3.27</span><br><span class="tw">statistical reproduction</span><br><span class="def">re-execution whose outputs fall within a declared tolerance of the original according to a declared comparison method</span></div>
+<div class="term"><span class="tn">3.28</span><br><span class="tw">deterministic reproduction</span><br><span class="def">re-execution whose outputs are byte-identical to the original</span></div>
+<div class="term"><span class="tn">3.29</span><br><span class="tw">digest</span><br><span class="def">SHA-256 hash of a byte sequence, written as <span class="mono">sha256:</span> followed by 64 lowercase hexadecimal characters</span></div>
+
+<!-- ============================== 4 VERBAL FORMS ============================== -->
+<h2 class="pb">4 Verbal forms, notation and principles</h2>
+<h3>4.1 Verbal forms</h3>
+<p>In this document, “shall” indicates a requirement, “should” a recommendation, “may” a permission and “can” a possibility or capability.</p>
+<h3>4.2 Requirement notation</h3>
+<p>Each requirement is identified as <span class="rid">PRS-n.m</span>, where n is the clause number. The lowest conformance level at which a requirement becomes mandatory is marked <span class="lvl">R1</span> … <span class="lvl">R4</span>. A requirement without a level marker applies at every level, including R0. Requirements apply cumulatively: a requirement marked R2 also applies at R3 and R4. Field names in <span class="mono">monospace</span> refer to the companion schema.</p>
+<h3>4.3 Principles (informative)</h3>
+<ol>
+<li><b>Completeness over brevity.</b> A missing field is worse than a verbose one. Anything known and relevant is either recorded or declared as a disclosure gap (Clause 23).</li>
+<li><b>Content addressing.</b> Wherever content exists, it is identified by digest so that a reproducer can confirm they are using the same thing.</li>
+<li><b>Time is a variable.</b> Hosted services change. Every hosted claim is anchored to dates and to the identifiers the service returned (Clause 7).</li>
+<li><b>Defaults are values.</b> An unset parameter takes a value chosen by someone. The manifest records whose default applied and, where possible, what it was.</li>
+<li><b>Honest ceilings.</b> A publisher states the highest level actually met, not the level aspired to.</li>
+</ol>
+
+<!-- ============================== 5 LEVELS ============================== -->
+<h2>5 Conformance levels</h2>
+<p><span class="rid">PRS-5.1</span>A publisher claiming conformance to this document shall declare exactly one conformance level in <span class="mono">claimed_level</span>, being the highest level whose requirements (Annex A) are all met.</p>
+<table>
+<caption>Table 1 — Conformance levels</caption>
+<tr><th style="width:9%">Level</th><th style="width:17%">Name</th><th>What a third party can do</th><th style="width:26%">Typical ceiling</th></tr>
+<tr><td class="c"><b>R0</b></td><td>Anecdotal</td><td>See the output and whatever description accompanies it. No reproduction claim may be made.</td><td>Any output without a complete manifest.</td></tr>
+<tr><td class="c"><b>R1</b></td><td>Disclosed</td><td>Know every human input, the model, the harness and version, tools offered, instruction files, known settings (including reasoning effort), attempts, edits and costs, and so attempt a comparable run.</td><td>Hosted or open-weight runs where full transcripts cannot be published.</td></tr>
+<tr><td class="c"><b>R2</b></td><td>Replayable</td><td>Audit every model call and tool result step by step, replay the run with recorded tool I/O, and re-execute in a pinned environment for statistical reproduction.</td><td>Highest level normally attainable with hosted models.</td></tr>
+<tr><td class="c"><b>R3</b></td><td>Re-executable</td><td>Re-execute on the identical model weights, engine and hardware class with all parameters and seeds fixed, and obtain statistically equivalent outputs within a declared tolerance.</td><td>Open-weight models; hosted models only with provider snapshot and serving attestation.</td></tr>
+<tr><td class="c"><b>R4</b></td><td>Deterministic</td><td>Re-execute and obtain byte-identical outputs, demonstrated by the publisher across repeated executions.</td><td>Open-weight models with determinism controls.</td></tr>
+</table>
+<p><span class="rid">PRS-5.2</span>For hosted models, a publisher shall not claim R3 or R4 unless the provider publicly documents both (a) that the model identifier used resolves to an immutable snapshot for the period of reproduction and (b) a determinism or serving-stability guarantee covering the configuration used. The documentation shall be referenced in the manifest.</p>
+<p><span class="rid">PRS-5.3</span>A third party may assess a published output and record the assessment in a manifest with <span class="mono">assessed_by</span> = <span class="mono">third-party</span>. A third-party manifest shall not assign a level higher than the evidence publicly available supports.</p>
+<div class="note"><b>NOTE</b> A third-party assessment at R0 that lists the publisher’s disclosure gaps is a useful and conforming document (see Annex E).</div>
+
+<!-- ============================== 6 BUNDLE ============================== -->
+<h2>6 Run bundle</h2>
+<p><span class="rid">PRS-6.1</span>The manifest shall be a UTF-8 JSON document conforming to the companion schema and named <span class="mono">manifest.json</span> at the bundle root.</p>
+<p><span class="rid">PRS-6.2</span><span class="lvl">R1</span> Every file referenced by <span class="mono">path</span> shall be present in the bundle at that relative path, and its digest shall match.</p>
+<p><span class="rid">PRS-6.3</span><span class="lvl">R2</span> The bundle shall follow this layout. Directories that would be empty may be omitted.</p>
+<pre>prm-bundle/
+  manifest.json            run manifest (this document, Clauses 7–23)
+  transcript.jsonl         interaction record (Clause 14, Annex B)
+  context/                 system prompts, instruction files, memory, tool schemas
+  tool-io/                 tool I/O records and fetched external content (Clause 15)
+  env/                     image digests, lockfiles, filesystem manifest (Clause 13)
+  outputs/                 raw outputs; published outputs if different (Clauses 17–18)
+  attempts/&lt;attempt_id&gt;/   manifests and outputs of other attempts (Clause 16)
+  eval/                    evaluation scripts and results (Clause 20)
+  BUNDLE.sha256            bundle digest listing (Annex C)
+  bundle.sig               optional detached signature over BUNDLE.sha256</pre>
+<p><span class="rid">PRS-6.4</span><span class="lvl">R2</span> The publisher shall compute the bundle digest as specified in Annex C and record it in <span class="mono">signature.bundle_digest</span>.</p>
+<p><span class="rid">PRS-6.5</span>A publisher should sign the bundle digest using a publicly verifiable method and record it in <span class="mono">signature</span>.</p>
+<p><span class="rid">PRS-6.6</span><span class="lvl">R1</span> The bundle, or a resolvable reference to it, shall be published at the same time as, or before, the claim it supports, and shall remain available for at least 24 months.</p>
+
+<!-- ============================== 7 TEMPORAL ============================== -->
+<h2 class="pb">7 Temporal anchoring</h2>
+<p>Hosted models, harnesses, safety systems, product-injected context, prices and web content change over time. The date of a run is therefore a reproduction parameter in its own right.</p>
+<p><span class="rid">PRS-7.1</span>All timestamps shall be RFC 3339 date-time values with an explicit UTC offset; UTC (<span class="mono">Z</span>) should be used.</p>
+<p><span class="rid">PRS-7.2</span>The manifest shall record <span class="mono">temporal.run_started_utc</span>, <span class="mono">run_ended_utc</span> and <span class="mono">manifest_created_utc</span>. Where only bounds are known (third-party assessment), the bounds shall be recorded and the uncertainty described in <span class="mono">model_availability_window</span> or a disclosure gap.</p>
+<p><span class="rid">PRS-7.3</span><span class="lvl">R2</span> Every record in the transcript shall carry its own timestamp (Annex B).</p>
+<p><span class="rid">PRS-7.4</span><span class="lvl">R1</span> For hosted models, the manifest shall record the date range during which the run’s model calls were made, and any provider-published information on the availability or retirement of the model identifier used.</p>
+<p><span class="rid">PRS-7.5</span><span class="lvl">R1</span> Where the operator had access before general availability (pre-release, early access, internal builds), this shall be stated, with the date general availability began.</p>
+<p><span class="rid">PRS-7.6</span>A reproduction report (Clause 25) shall record the time elapsed between the original run and the reproduction.</p>
+<div class="note"><b>NOTE</b> Two runs with the same model identifier on different dates can differ because of server-side changes the operator cannot see. Recording dates does not prevent this; it lets a reader reason about it.</div>
+
+<!-- ============================== 8 MODEL ============================== -->
+<h2>8 Model identification</h2>
+<p><span class="rid">PRS-8.1</span>Every model that contributed to the output shall be listed in <span class="mono">model.models</span> with its <span class="mono">role</span>, including models used by sub-agents, judges, embedders, rerankers, classifiers, image or audio generators, and summarisers used for context compaction.</p>
+
+<h3>8.1 Hosted models</h3>
+<p><span class="rid">PRS-8.2</span><span class="lvl">R1</span> The <span class="mono">identifier</span> shall be the exact model string sent in the request, not a marketing name. Where the operator does not control the request (for example in a consumer application), the product name and product version shall be recorded and the gap declared.</p>
+<p><span class="rid">PRS-8.3</span><span class="lvl">R1</span> Where the service response echoes a model identifier, it shall be recorded in <span class="mono">resolved_identifier</span>. Where an alias was used, the publisher should prefer, and shall record, the dated snapshot it resolved to.</p>
+<p><span class="rid">PRS-8.4</span><span class="lvl">R1</span> The manifest shall record <span class="mono">provider_or_hub</span> and the access path (for example the provider’s first-party API, a cloud marketplace, or a reseller), the API version identifier (for example a version header value), enabled beta or preview features, region where known, and the endpoint. Where requests are constructed by a harness and these values are not exposed to the operator, recording the harness name and exact version (Clause 12) satisfies this requirement for API version and beta features, and the manifest shall say so.</p>
+<p><span class="rid">PRS-8.5</span><span class="lvl">R2</span> At least the first and last provider request identifiers shall be recorded in <span class="mono">sample_request_ids</span>, and every request identifier shall be recorded in the transcript.</p>
+<div class="example"><b>EXAMPLE</b> For a hosted run, the manifest records <span class="mono">identifier: "claude-fable-5-2"</span>, the version header sent, beta flags, and the response’s echoed model and request IDs, together with the run dates from Clause 7.</div>
+
+<h3>8.2 Open-weight models</h3>
+<p><span class="rid">PRS-8.6</span><span class="lvl">R1</span> For a model obtained from a hub, the manifest shall record the repository identifier and the full immutable <span class="mono">revision</span> (for example a 40-character commit SHA). Branch or tag names (for example <span class="mono">main</span>) shall not be used in place of a revision.</p>
+<p><span class="rid">PRS-8.7</span><span class="lvl">R3</span> The manifest shall list every file loaded by the engine, including weight shards, configuration, generation configuration, tokenizer files and chat template, with path, byte length and digest.</p>
+<p><span class="rid">PRS-8.8</span><span class="lvl">R3</span> The chat template shall be recorded as actually applied, including any template supplied or overridden by the engine or harness rather than the repository.</p>
+<p><span class="rid">PRS-8.9</span><span class="lvl">R1</span> Quantization shall be recorded: method, bit width, group size, calibration dataset where applicable, and the tool and version that produced it. A quantized file shall be identified by its own digest, not by the digest of its source model.</p>
+<p><span class="rid">PRS-8.10</span><span class="lvl">R1</span> Adapters (for example LoRA), merges and fine-tunes shall be recorded with their own revisions and digests, together with the base model and merge or fine-tune procedure.</p>
+<p><span class="rid">PRS-8.11</span>The publisher should record an <span class="mono">archive</span> location for the exact files, because hub revisions can be deleted, gated or rewritten. <span class="lvl">R3</span> Where the license permits redistribution, an archive shall be provided.</p>
+<p><span class="rid">PRS-8.12</span><span class="lvl">R1</span> The model license identifier should be recorded.</p>
+
+<!-- ============================== 9 ENGINE ============================== -->
+<h2 class="pb">9 Inference engine and hardware</h2>
+<p><span class="rid">PRS-9.1</span>For hosted models, the engine shall be recorded as <span class="mono">hosted-opaque</span> unless the provider documents the serving configuration.</p>
+<p><span class="rid">PRS-9.2</span><span class="lvl">R3</span> For open-weight models, the manifest shall record the engine name, version, source commit and container image digest; the complete launch command; and the engine settings that can affect numerical results, including at least: weight dtype, KV-cache dtype, attention backend, tensor and pipeline parallel degrees, maximum context length, maximum batch size, prefix caching, chunked prefill, speculative decoding (method, draft model and digest), and engine-relevant environment variables.</p>
+<p><span class="rid">PRS-9.3</span><span class="lvl">R3</span> The manifest shall record the hardware: accelerator model and count, interconnect, driver version, CUDA/ROCm (or equivalent) version, and relevant library versions (for example cuDNN, NCCL), CPU and host OS.</p>
+<p><span class="rid">PRS-9.4</span><span class="lvl">R4</span> The manifest shall record every control used to obtain determinism (for example batch-invariant kernels, single-request batching, disabled prefix caching, fixed seeds, deterministic library settings) in <span class="mono">deterministic_flags</span>, and set <span class="mono">batch_invariant</span> accordingly.</p>
+<div class="note"><b>NOTE</b> With fixed seeds and temperature 0, outputs can still vary between runs because the result of floating-point reductions depends on batch composition and kernel selection. See Annex D.</div>
+
+<!-- ============================== 10 PARAMETERS ============================== -->
+<h2>10 Generation parameters</h2>
+<p><span class="rid">PRS-10.1</span><span class="lvl">R1</span> The manifest shall record every generation parameter that was set explicitly, using the field names of the schema where one exists and the provider’s or engine’s own parameter name otherwise. This covers at least: temperature, top-p, top-k, min-p, repetition, frequency and presence penalties, seed, maximum output tokens, stop sequences, logit bias, structured-output or grammar constraints, tool-choice and parallel-tool-call settings, and service tier.</p>
+<p><span class="rid">PRS-10.2</span><span class="lvl">R1</span> For every parameter not set explicitly, <span class="mono">unset_parameters_are</span> shall state whose default applied (provider, engine or harness). Where the default value is documented, it should be recorded.</p>
+<p><span class="rid">PRS-10.3</span><span class="lvl">R1</span> <b>Reasoning effort</b> shall always be recorded: the mode, the effort tier or budget, and <span class="mono">effort_source</span> (explicit, harness default, provider default or unknown). If the effort is unknown, a disclosure gap shall be declared.</p>
+<p><span class="rid">PRS-10.4</span><span class="lvl">R1</span> Any latency-oriented or alternative serving mode (for example a “fast” mode or priority tier) shall be recorded, whether on or off.</p>
+<p><span class="rid">PRS-10.5</span><span class="lvl">R2</span> Where different model calls used different parameters (for example a sub-agent at a different effort, or a judge at a different temperature), <span class="mono">calls_share_configuration</span> shall be <span class="mono">false</span> and the per-call parameters shall be recorded in the transcript.</p>
+<div class="note"><b>NOTE</b> In agentic harnesses, reasoning effort and orchestration (Clause 12) are independent and their effects on cost and output multiply. For example, a harness can run many sub-agents that each inherit the session’s effort unless overridden per agent.</div>
+
+<!-- ============================== 11 CONTEXT ============================== -->
+<h2>11 Context assembly</h2>
+<p><span class="rid">PRS-11.1</span><span class="lvl">R1</span> Every system prompt that the operator supplied or can inspect shall be recorded in full, or by digest under Clause 22.</p>
+<p><span class="rid">PRS-11.2</span><span class="lvl">R1</span> Where the harness or service adds context the operator cannot inspect, <span class="mono">product_injected_context_known</span> shall be <span class="mono">false</span>, and the harness name and version (Clause 12) shall be recorded so that the injected context is at least identified by version.</p>
+<p><span class="rid">PRS-11.3</span><span class="lvl">R1</span> Every instruction file loaded into context (for example <span class="mono">CLAUDE.md</span>, <span class="mono">AGENTS.md</span>, rules files, project or user memory files), from every scope (user, project, directory, enterprise policy), shall be recorded with its path and digest. An empty file shall be recorded with the digest of the empty byte sequence. The absence of any instruction file shall be stated affirmatively.</p>
+<p><span class="rid">PRS-11.4</span><span class="lvl">R1</span> Persistent memory, retrieved documents and attachments supplied to the model shall be recorded, by content or digest.</p>
+<p><span class="rid">PRS-11.5</span><span class="lvl">R1</span> Every tool offered to the model shall be listed in <span class="mono">tools_offered</span>, whether or not it was used, with its <span class="mono">kind</span> (built-in, MCP server tool, plugin, skill, sub-agent, custom, provider server tool), version and source. <span class="lvl">R2</span> The exact tool schema presented to the model shall be recorded by content and digest.</p>
+<p><span class="rid">PRS-11.6</span><span class="lvl">R1</span> Prompt caching shall be recorded (enabled, time-to-live, breakpoint policy), because it affects cost accounting and, in some harnesses, context assembly.</p>
+<p><span class="rid">PRS-11.7</span><span class="lvl">R2</span> Every context compaction, summarisation or truncation event shall be recorded in the transcript, together with the content that replaced the original context.</p>
+
+<!-- ============================== 12 HARNESS ============================== -->
+<h2 class="pb">12 Agent harness and orchestration</h2>
+<p><span class="rid">PRS-12.1</span><span class="lvl">R1</span> The harness shall be identified by name, exact version and surface (CLI, desktop, web, IDE, headless or SDK program). “Claude”, “ChatGPT” or similar product names alone do not satisfy this requirement.</p>
+<p><span class="rid">PRS-12.2</span><span class="lvl">R1</span> The exact invocation shall be recorded: the full command line for CLI or headless use, or the UI path and options for interactive applications.</p>
+<p><span class="rid">PRS-12.3</span><span class="lvl">R1</span> Every harness configuration file in effect (user, project, local and policy scopes) shall be recorded by content or digest, including the permission mode.</p>
+<p><span class="rid">PRS-12.4</span><span class="lvl">R1</span> Every plugin, skill, MCP server, hook and custom sub-agent definition available in the session shall be recorded with name, version or digest, and source. For MCP servers, the transport and server version shall be recorded.</p>
+<p><span class="rid">PRS-12.5</span><span class="lvl">R1</span> The orchestration mode shall be recorded (for example single agent, sub-agents, scripted workflow, autonomous loop, goal-driven continuation), together with any keyword, command or setting that enabled it, the maximum parallelism, and per-agent model or effort overrides. <span class="lvl">R2</span> The total number of agents spawned and each agent’s identity shall appear in the transcript.</p>
+<p><span class="rid">PRS-12.6</span><span class="lvl">R1</span> The stop condition (for example model end-of-turn, budget cap, iteration limit, external goal check) and every budget limit shall be recorded.</p>
+<p><span class="rid">PRS-12.7</span><span class="lvl">R1</span> Where the harness itself calls models for auxiliary purposes (for example classifiers, permission or safety checks, summarisation), those models shall be listed under Clause 8 with their roles, or a disclosure gap declared.</p>
+
+<!-- ============================== 13 ENVIRONMENT ============================== -->
+<h2>13 Execution environment</h2>
+<p><span class="rid">PRS-13.1</span><span class="lvl">R1</span> The operating system, architecture and the versions of runtimes the run relied on (for example Node.js, Python, package managers, compilers, bundlers) shall be recorded.</p>
+<p><span class="rid">PRS-13.2</span>The run should execute in a container or virtual machine identified by an OCI image digest or equivalent. <span class="lvl">R2</span> Where it does not, lockfiles and a complete list of installed tools with versions shall be recorded.</p>
+<p><span class="rid">PRS-13.3</span><span class="lvl">R2</span> The initial state of the working directory shall be recorded as a file manifest (path, size, digest) or archive. A run claimed to start from an empty directory shall record the digest of an empty file manifest.</p>
+<p><span class="rid">PRS-13.4</span><span class="lvl">R1</span> Where the model could observe a rendering of its own output (for example browser screenshots, rendered audio, compiled binaries), the rendering stack shall be recorded: browser name and version, automation tool and version, viewport, and graphics renderer (for example hardware GPU or a software rasteriser such as SwiftShader).</p>
+<p><span class="rid">PRS-13.5</span><span class="lvl">R1</span> The network policy shall be recorded: offline, allow-listed (with list), or unrestricted.</p>
+<p><span class="rid">PRS-13.6</span><span class="lvl">R2</span> Locale, timezone and whether the clock was frozen shall be recorded. The names, but not the values, of environment variables visible to the harness and tools shall be recorded.</p>
+
+<!-- ============================== 14 INTERACTION ============================== -->
+<h2 class="pb">14 Interaction record</h2>
+<p><span class="rid">PRS-14.1</span><span class="lvl">R1</span> Every human turn in the session shall be published verbatim and in order, <b>including session prior turns</b> (3.18), with <span class="mono">human_turn_count</span> and <span class="mono">session_prior_turns</span> recorded. Publishing only the final or most quotable human turn does not satisfy this requirement.</p>
+<p><span class="rid">PRS-14.2</span><span class="lvl">R1</span> Every human intervention (3.17), including interrupts and permission approvals or denials, shall be recorded in <span class="mono">human_interventions</span>, and the count of permission approvals in <span class="mono">permission_approvals</span>.</p>
+<p><span class="rid">PRS-14.3</span><span class="lvl">R2</span> The complete transcript shall be published in the format of Annex B, containing every model request (with parameters), every model response (including tool-use blocks, and reasoning content where the provider returns it), every tool call and result reference, every compaction, and every human input, each with timestamp, agent identifier and digest.</p>
+<p><span class="rid">PRS-14.4</span><span class="lvl">R2</span> Where the provider returns reasoning content only in summarised or encrypted form, the form returned shall be recorded as received, and its nature stated.</p>
+<p><span class="rid">PRS-14.5</span><span class="mono">transcript_completeness</span> shall be set to one of <span class="mono">complete</span>, <span class="mono">human-turns-only</span>, <span class="mono">partial</span> or <span class="mono">none</span>.</p>
+
+<!-- ============================== 15 TOOL IO ============================== -->
+<h2>15 Tool input/output and external dependencies</h2>
+<p><span class="rid">PRS-15.1</span><span class="lvl">R2</span> Every tool invocation shall be recorded with its complete arguments and complete result (or a digest and bundle path where large), in order, so that the run can be replayed (3.25).</p>
+<p><span class="rid">PRS-15.2</span><span class="lvl">R2</span> Every external resource fetched during the run (web pages, API responses, package downloads, search results) shall be recorded with URL, retrieval time, HTTP status and digest of the bytes received. The bytes should be stored in <span class="mono">tool-io/</span> where licensing permits.</p>
+<p><span class="rid">PRS-15.3</span><span class="lvl">R2</span> Images, screenshots, audio or other media returned to the model by tools shall be stored or identified by digest.</p>
+<p><span class="rid">PRS-15.4</span><span class="lvl">R2</span> <span class="mono">tool_io.replay_supported</span> shall state whether a replay harness exists that substitutes recorded results; if so, it should be included in the bundle.</p>
+
+<!-- ============================== 16 ATTEMPTS ============================== -->
+<h2>16 Attempts, selection and variance</h2>
+<p><span class="rid">PRS-16.1</span><span class="lvl">R1</span> The total number of attempts made toward the published output, including abandoned or failed attempts, shall be recorded in <span class="mono">total_attempts</span>.</p>
+<p><span class="rid">PRS-16.2</span><span class="lvl">R1</span> The selection method (only attempt, first attempt, best of N, human-curated, unknown) and the selection criteria shall be recorded.</p>
+<p><span class="rid">PRS-16.3</span><span class="lvl">R2</span> Where more than one attempt was made, the manifest and outputs of every attempt should be included under <span class="mono">attempts/</span>. <span class="lvl">R3</span> They shall be included.</p>
+<p><span class="rid">PRS-16.4</span><span class="lvl">R3</span> A summary of variance across attempts or re-executions, with the comparison method, shall be recorded in <span class="mono">variance_summary</span>. <span class="lvl">R4</span> At least three re-executions producing byte-identical outputs shall be reported.</p>
+
+<!-- ============================== 17 POST-PROCESSING ============================== -->
+<h2>17 Post-processing and human edits</h2>
+<p><span class="rid">PRS-17.1</span><span class="lvl">R1</span> Any human modification of the output after the run (editing, curation, recompilation, asset substitution, parameter tuning, cropping) shall be recorded, with the time spent.</p>
+<p><span class="rid">PRS-17.2</span><span class="lvl">R1</span> The raw model output shall be preserved and published alongside any edited version, and each output shall be marked with <span class="mono">is_raw_model_output</span>.</p>
+<p><span class="rid">PRS-17.3</span><span class="lvl">R2</span> A diff, or for binary outputs a description sufficient to reconstruct the edit, from raw to published output shall be included.</p>
+<p><span class="rid">PRS-17.4</span><span class="lvl">R1</span> Where a link in a public claim points to an edited output, the claim shall say so at the link.</p>
+
+<!-- ============================== 18 OUTPUTS ============================== -->
+<h2 class="pb">18 Outputs and provenance</h2>
+<p><span class="rid">PRS-18.1</span>Every output under claim shall be listed in <span class="mono">outputs</span> with a digest. Where the output is hosted at a mutable location, the digest shall be of the bytes as published at <span class="mono">manifest_created_utc</span>.</p>
+<p><span class="rid">PRS-18.2</span><span class="lvl">R1</span> Where the published output is a compiled, bundled, minified or otherwise transformed form, the pre-transformation source produced by the model shall be published, and <span class="mono">readable_source_available</span> set accordingly.</p>
+<p><span class="rid">PRS-18.3</span>Where an output embeds third-party components (libraries, fonts, datasets), they shall be identified with version, so that model-authored and third-party content can be distinguished.</p>
+
+<!-- ============================== 19 ACCOUNTING ============================== -->
+<h2>19 Accounting</h2>
+<p><span class="rid">PRS-19.1</span><span class="lvl">R1</span> The manifest shall record the number of model calls, input tokens (split into uncached, cache-write and cache-read where available), output tokens, reasoning tokens where reported separately, and wall-clock duration.</p>
+<p><span class="rid">PRS-19.2</span><span class="lvl">R1</span> Any cost figure shall state its basis (invoiced, API list-price equivalent, or estimate), currency, and the date of the price table used, and <span class="mono">subsidised</span> shall be <span class="mono">true</span> if the operator did not pay the stated amount.</p>
+<p><span class="rid">PRS-19.3</span><span class="lvl">R1</span> Where the operator’s access tier gave capabilities not generally available (rate limits, context length, pre-release features, internal tooling), these shall be recorded under Clause 21.</p>
+
+<!-- ============================== 20 EVALUATION ============================== -->
+<h2>20 Evaluation</h2>
+<p><span class="rid">PRS-20.1</span>Where a claim asserts a quality (for example “AAA-quality”, “passes all tests”, “photorealistic”), the manifest should record the acceptance criteria and method, and whether the evaluation was independent of the operator and of the model that produced the output.</p>
+<p><span class="rid">PRS-20.2</span><span class="lvl">R2</span> Automated evaluation scripts and their results shall be included under <span class="mono">eval/</span>.</p>
+
+<!-- ============================== 21 OPERATOR ============================== -->
+<h2>21 Operator, access and conflicts of interest</h2>
+<p><span class="rid">PRS-21.1</span><span class="lvl">R1</span> The operator’s affiliation and any conflict of interest shall be recorded, including employment by, funding from, or commercial relationships with the provider of any model or harness used, and whether the publication forms part of a product launch or marketing activity.</p>
+<p><span class="rid">PRS-21.2</span><span class="lvl">R1</span> The access tier used shall be recorded (for example API usage tier, subscription plan, internal access), together with any feature not available to the general public on the publication date.</p>
+
+<!-- ============================== 22 REDACTION ============================== -->
+<h2>22 Redaction and privacy</h2>
+<p><span class="rid">PRS-22.1</span>Secrets (credentials, tokens, keys) shall never be published. Personal data shall be handled according to applicable law.</p>
+<p><span class="rid">PRS-22.2</span>Each redaction shall be listed in <span class="mono">redactions</span> with its location and reason. Where the redacted content influenced the output, the digest of the original content should be recorded so that a holder of the content can verify equality.</p>
+<p><span class="rid">PRS-22.3</span>Redaction shall not be used to withhold content solely because it is commercially sensitive without also declaring a disclosure gap (Clause 23) and lowering the claimed level where Annex A so requires.</p>
+
+<!-- ============================== 23 GAPS ============================== -->
+<h2>23 Disclosure gaps</h2>
+<p><span class="rid">PRS-23.1</span>The manifest shall contain <span class="mono">disclosure_gaps</span>. Every field that the operator knows to be relevant but does not disclose, at any level, shall be listed with a reason.</p>
+<p><span class="rid">PRS-23.2</span>An empty <span class="mono">disclosure_gaps</span> array is an affirmative statement that nothing known to be relevant has been withheld.</p>
+<p><span class="rid">PRS-23.3</span>A gap in a field that Annex A makes mandatory at a level caps the claimable level below that level.</p>
+
+<!-- ============================== 24 CLAIMS ============================== -->
+<h2 class="pb">24 Conformance claims and claim vocabulary</h2>
+<p><span class="rid">PRS-24.1</span>A conformance claim shall take the form: <span class="mono">PRS 1:2026 R&lt;n&gt; (&lt;deployment class&gt;)</span>, followed by a resolvable reference to the bundle. <i>Example:</i> <span class="mono">PRS 1:2026 R2 (hosted) — https://example.org/run/2026-11-09/bundle</span>.</p>
+<p><span class="rid">PRS-24.2</span>A publisher making a public claim using any phrase in Table 2 shall meet the stated condition and the stated minimum level, and shall reference the bundle in the same publication.</p>
+<table>
+<caption>Table 2 — Claim vocabulary</caption>
+<tr><th style="width:22%">Phrase (or equivalent)</th><th>Condition</th><th style="width:10%" class="c">Min. level</th></tr>
+<tr><td>“one-shot”, “one prompt”, “single prompt”</td><td><span class="mono">human_turn_count</span> = 1 <b>and</b> <span class="mono">session_prior_turns</span> = 0 <b>and</b> no human interventions other than permission approvals, which shall be counted and stated.</td><td class="c">R1</td></tr>
+<tr><td>“first draft”, “first try”</td><td><span class="mono">total_attempts</span> = 1, or <span class="mono">selection_method</span> = <span class="mono">first-attempt</span> with all attempts counted.</td><td class="c">R1</td></tr>
+<tr><td>“no human feedback”, “unedited”</td><td>No human turns after the first, no interventions other than counted approvals, and <span class="mono">post_processing.human_edits</span> = false for the linked output.</td><td class="c">R1</td></tr>
+<tr><td>“from scratch”, “no assets”</td><td>All third-party components embedded in the output identified (PRS-18.3), and no pre-existing project files in the initial filesystem other than those declared.</td><td class="c">R1</td></tr>
+<tr><td>“it’s just this prompt”, “the prompt is …”</td><td>The quoted text is the complete set of human turns, and the harness, instruction files, system prompts and tools offered are disclosed.</td><td class="c">R1</td></tr>
+<tr><td>“reproducible”, “you can reproduce this”</td><td>Level R2 or higher.</td><td class="c">R2</td></tr>
+<tr><td>“deterministic”</td><td>Level R4.</td><td class="c">R4</td></tr>
+<tr><td>“cost $X”, “took N hours”</td><td>PRS-19.1 and PRS-19.2 satisfied, including the basis of the cost and whether it was subsidised.</td><td class="c">R1</td></tr>
+</table>
+
+<!-- ============================== 25 REPRO REPORTS ============================== -->
+<h2>25 Reproduction reports</h2>
+<p><span class="rid">PRS-25.1</span>A party reporting an attempt to reproduce a published output shall publish its own manifest at the level it achieved, referencing the original manifest (or third-party assessment) by identifier and digest.</p>
+<p><span class="rid">PRS-25.2</span>The report shall list every deviation from the original declared conditions (model identifier, dates, harness version, parameters, environment, prompts) and state whether each was forced (unknown or unavailable) or chosen.</p>
+<p><span class="rid">PRS-25.3</span>The report shall state the comparison method and result (deterministic match, statistical equivalence within a declared tolerance, qualitative comparison, or failure) and the time elapsed since the original run (PRS-7.6).</p>
+<p><span class="rid">PRS-25.4</span>A report should run each condition at least three times and report variance.</p>
+
+<!-- ============================== ANNEX A ============================== -->
+<div class="pb"></div>
+<div class="annex-title"><div class="an">Annex A</div><div class="at">(normative)</div><div class="ah">Conformance matrix</div></div>
+<p>Table A.1 lists, for each group of manifest fields, the lowest level at which it is mandatory (●), recommended (○), or not required (—). A field mandatory at a level is mandatory at all higher levels. Schema-required fields (<span class="mono">prm_version</span>, <span class="mono">manifest_id</span>, <span class="mono">claimed_level</span>, <span class="mono">deployment_class</span>, <span class="mono">temporal</span>, <span class="mono">model</span>, <span class="mono">inference</span>, <span class="mono">context</span>, <span class="mono">interaction</span>, <span class="mono">attempts</span>, <span class="mono">outputs</span>, <span class="mono">disclosure_gaps</span>) are present at every level, but may record unknowns at R0.</p>
+<table>
+<caption>Table A.1 — Field requirements by conformance level</caption>
+<tr><th>Field group (clause)</th><th class="c">R0</th><th class="c">R1</th><th class="c">R2</th><th class="c">R3</th><th class="c">R4</th></tr>
+<tr><td>Run dates; manifest date (7)</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Per-record timestamps (7.3)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Exact model identifier, provider, access path, API version, betas (8.1)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Provider request IDs (8.5)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Hub revision SHA; quantization; adapters (8.2)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Per-file digests; applied chat template; archive (8.7–8.11)</td><td class="c">—</td><td class="c">○</td><td class="c">○</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Engine version, commit, image, launch command, numeric settings (9.2)</td><td class="c">—</td><td class="c">○</td><td class="c">○</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Hardware and drivers (9.3)</td><td class="c">—</td><td class="c">○</td><td class="c">○</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Determinism controls (9.4)</td><td class="c">—</td><td class="c">—</td><td class="c">○</td><td class="c">○</td><td class="c">●</td></tr>
+<tr><td>Explicit parameters; whose defaults (10.1–10.2)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Reasoning effort; fast/priority mode (10.3–10.4)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Per-call parameters (10.5)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>System prompts; injected-context flag; instruction files; memory; attachments; tools offered; caching (11.1–11.6)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Exact tool schemas; compaction events (11.5, 11.7)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Harness name, version, surface, invocation, config, extensions, orchestration, stop condition, auxiliary models (12)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>OS, runtimes, rendering stack, network policy (13.1, 13.4, 13.5)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Image digest or lockfiles; initial filesystem; locale/timezone/clock; env var names (13.2, 13.3, 13.6)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>All human turns incl. prior turns; interventions; approvals (14.1–14.2)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Complete transcript (14.3–14.4)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Tool I/O record; external fetches; media; replay (15)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Attempt count; selection method (16.1–16.2)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>All attempts included; variance (16.3–16.4)</td><td class="c">—</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">● (≥3 identical)</td></tr>
+<tr><td>Human edits; raw output preserved; link labelling (17.1, 17.2, 17.4)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Edit diff (17.3)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Output digests; third-party components (18.1, 18.3)</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Readable pre-transformation source (18.2)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Accounting; cost basis; subsidy (19)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Evaluation scripts and results (20.2)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Operator affiliation, conflicts, access tier (21)</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Disclosure gaps list (23)</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Bundle layout and digest (6.3–6.4)</td><td class="c">—</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+<tr><td>Bundle signature (6.5)</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+</table>
+
+<!-- ============================== ANNEX B ============================== -->
+<div class="pb"></div>
+<div class="annex-title"><div class="an">Annex B</div><div class="at">(normative)</div><div class="ah">Transcript record format</div></div>
+<p><b>B.1</b> The transcript shall be a JSON Lines file (one JSON object per line, UTF-8, LF line endings) named <span class="mono">transcript.jsonl</span>, ordered by <span class="mono">seq</span>.</p>
+<p><b>B.2</b> Each record shall contain the fields in Table B.1. Additional fields are permitted.</p>
+<table>
+<caption>Table B.1 — Transcript record fields</caption>
+<tr><th style="width:20%">Field</th><th style="width:12%">Required</th><th>Content</th></tr>
+<tr><td class="mono">seq</td><td>yes</td><td>Integer, strictly increasing from 1.</td></tr>
+<tr><td class="mono">t_utc</td><td>yes</td><td>RFC 3339 timestamp.</td></tr>
+<tr><td class="mono">type</td><td>yes</td><td>One of: <span class="mono">human</span>, <span class="mono">system</span>, <span class="mono">model_request</span>, <span class="mono">model_response</span>, <span class="mono">tool_call</span>, <span class="mono">tool_result</span>, <span class="mono">compaction</span>, <span class="mono">intervention</span>, <span class="mono">agent_spawn</span>, <span class="mono">agent_end</span>.</td></tr>
+<tr><td class="mono">agent_id</td><td>yes</td><td>Identifier of the agent; the root agent is <span class="mono">root</span>.</td></tr>
+<tr><td class="mono">parent_agent_id</td><td>for sub-agents</td><td>Identifier of the spawning agent.</td></tr>
+<tr><td class="mono">model</td><td>model records</td><td>Model identifier sent, and resolved identifier received.</td></tr>
+<tr><td class="mono">params</td><td>model_request</td><td>Complete request parameters other than messages (Clause 10).</td></tr>
+<tr><td class="mono">request_id</td><td>model_response</td><td>Provider request identifier (hosted) or engine request ID.</td></tr>
+<tr><td class="mono">usage</td><td>model_response</td><td>Token counts as returned, including cache and reasoning tokens.</td></tr>
+<tr><td class="mono">content</td><td>yes</td><td>Inline content, or <span class="mono">{"path": …, "digest": …}</span> for content stored elsewhere in the bundle.</td></tr>
+<tr><td class="mono">digest</td><td>yes</td><td>Digest of the canonical (RFC 8785) serialisation of <span class="mono">content</span>.</td></tr>
+<tr><td class="mono">tool</td><td>tool records</td><td>Tool name, call identifier, and for results the status (ok, error, denied).</td></tr>
+</table>
+<p><b>B.3</b> A <span class="mono">model_request</span> record shall either contain the complete input messages or reference the preceding records that constitute them, such that the exact input to every model call can be reconstructed.</p>
+<pre>{"seq":1,"t_utc":"2026-11-10T09:00:00Z","type":"human","agent_id":"root","content":"Build me a FPS. …","digest":"sha256:…"}
+{"seq":2,"t_utc":"2026-11-10T09:00:01Z","type":"model_request","agent_id":"root","model":{"sent":"claude-fable-5-2"},"params":{"max_tokens":32000,"reasoning":{"effort":"high"}},"content":{"refs":[1]},"digest":"sha256:…"}
+{"seq":3,"t_utc":"2026-11-10T09:00:19Z","type":"model_response","agent_id":"root","model":{"sent":"claude-fable-5-2","resolved":"claude-fable-5-2"},"request_id":"req_…","usage":{"input_tokens":12034,"output_tokens":812,"cache_read_input_tokens":0},"content":{"path":"tool-io/0003.json","digest":"sha256:…"},"digest":"sha256:…"}</pre>
+<p class="small">The example above is illustrative; ellipses stand for omitted values.</p>
+
+<!-- ============================== ANNEX C ============================== -->
+<div class="annex-title" style="margin-top:16pt"><div class="an">Annex C</div><div class="at">(normative)</div><div class="ah">Bundle digest computation</div></div>
+<p><b>C.1</b> Serialise <span class="mono">manifest.json</span> using the JSON Canonicalization Scheme (RFC 8785) with the <span class="mono">signature</span> member removed, and compute its digest.</p>
+<p><b>C.2</b> For every other file in the bundle except <span class="mono">BUNDLE.sha256</span> and signature files, compute its digest over its raw bytes.</p>
+<p><b>C.3</b> Produce <span class="mono">BUNDLE.sha256</span> as lines of the form <span class="mono">&lt;64-hex digest&gt;</span>, two space characters (U+0020 U+0020), <span class="mono">&lt;relative path&gt;</span>, using forward slashes, sorted by path in byte order, with the canonical manifest digest listed under the path <span class="mono">manifest.json</span>, UTF-8, LF line endings, with a trailing LF.</p>
+<p><b>C.4</b> The bundle digest is the SHA-256 digest of the bytes of <span class="mono">BUNDLE.sha256</span>.</p>
+<div class="note"><b>NOTE 1</b> The line format matches the output of common <span class="mono">sha256sum</span> tools, so a reader can verify every file except <span class="mono">manifest.json</span> with standard utilities; the manifest line is verified with a JCS implementation.</div>
+<p><b>C.5 Test vector.</b> The informative bundle <span class="mono">examples/test-bundle/</span> (three files) has the bundle digest</p>
+<pre>sha256:87a5ba0c4b8e36b3ecc2d3ff7ff0638530a7a635f921908eb064d3278b49928b</pre>
+<p>An implementation conforming to this annex shall reproduce it. The digest is unchanged by re-indenting <span class="mono">manifest.json</span> or by editing its <span class="mono">signature</span> member, and changes if any byte of any other file changes. The reference implementation <span class="mono">tools/prs_tools.py digest</span> was verified against these properties.</p>
+
+<!-- ============================== ANNEX D ============================== -->
+<div class="pb"></div>
+<div class="annex-title"><div class="an">Annex D</div><div class="at">(informative)</div><div class="ah">Sources of non-determinism</div></div>
+<table>
+<caption>Table D.1 — Sources of output variation and how this document addresses them</caption>
+<tr><th style="width:26%">Source</th><th>Mechanism</th><th style="width:22%">Addressed by</th></tr>
+<tr><td>Sampling</td><td>Stochastic token selection at temperature &gt; 0.</td><td>Seeds, parameters (10)</td></tr>
+<tr><td>Floating-point non-associativity</td><td>Reduction order in matrix multiplication and attention depends on batch size, kernel and parallel layout, so logits can differ even at temperature 0.</td><td>Engine and hardware (9), determinism controls (9.4)</td></tr>
+<tr><td>Dynamic batching on shared servers</td><td>Other users’ requests change batch composition on hosted services.</td><td>Hosted ceiling (5.2)</td></tr>
+<tr><td>Mixture-of-experts routing</td><td>Capacity limits and token dropping can depend on batch contents.</td><td>Engine (9), hosted ceiling (5.2)</td></tr>
+<tr><td>Speculative decoding</td><td>Acceptance can differ by implementation and numerical precision.</td><td>Engine settings (9.2)</td></tr>
+<tr><td>Server-side model or system changes</td><td>Alias re-pointing, silent updates, changed safety classifiers or injected prompts.</td><td>Temporal anchoring (7), model IDs (8.1)</td></tr>
+<tr><td>Harness updates</td><td>New harness versions change system prompts, tools and context assembly.</td><td>Harness version (12)</td></tr>
+<tr><td>Context compaction</td><td>Summaries are themselves model outputs and vary.</td><td>Compaction records (11.7)</td></tr>
+<tr><td>Tool results</td><td>Web content, search results, package versions and clocks change.</td><td>Tool I/O record (15), environment (13)</td></tr>
+<tr><td>Rendering stack</td><td>A model that inspects screenshots sees different images on a GPU and on a software rasteriser, and may make different decisions.</td><td>Rendering stack (13.4)</td></tr>
+<tr><td>Concurrency</td><td>Parallel sub-agents finish in different orders; shared files race.</td><td>Orchestration (12.5), transcript (14)</td></tr>
+<tr><td>Human timing</td><td>Interrupts and approvals at different moments change the run.</td><td>Interventions (14.2)</td></tr>
+<tr><td>Selection</td><td>Showing the best of N attempts without saying so.</td><td>Attempts (16)</td></tr>
+</table>
+
+<!-- ============================== ANNEX E ============================== -->
+<div class="annex-title" style="margin-top:14pt"><div class="an">Annex E</div><div class="at">(informative)</div><div class="ah">Worked assessment: a hosted agentic demo</div></div>
+<p><b>E.1</b> On 2026-11-09 an employee of a model provider published a browser first-person-shooter game and stated it was built “with one-shot prompts without human feedback”, costing “~$550 at API pricing, ~2.7M output and 445M input tokens” over 8 hours. A 38-word prompt was published in reply to a question. The companion file <span class="mono">examples/saltline-third-party-assessment.json</span> records a third-party assessment made from public information on 2026-11-16.</p>
+<p><b>E.2</b> Findings against this document:</p>
+<ul>
+<li>The published prompt begins “You know, you should also build me a FPS”, and the publisher’s earlier post refers to several games built in the same session: <span class="mono">session_prior_turns</span> ≥ 1. The “one-shot” condition of Table 2 is therefore not shown to be met (PRS-14.1, PRS-24.2).</li>
+<li>Harness, version, tools, orchestration mode, reasoning effort and fast mode were not disclosed; two public questions about the harness were unanswered (PRS-10.3, PRS-12.1).</li>
+<li>The output contains automated-test hooks and an esbuild bundle header, which implies tools (a browser driver, a shell and a bundler) that were not declared (PRS-11.5, PRS-13.4).</li>
+<li>Only minified output was published (PRS-18.2).</li>
+<li>The announcement now links an edited build. The edit is disclosed inside the artifact, and the unedited build remains available (PRS-17.4 is partly met).</li>
+<li>The cost was stated as a list-price equivalent; the publisher did not pay it (PRS-19.2, <span class="mono">subsidised</span> = true).</li>
+<li>The publisher’s employment by the provider and the launch-day context are a conflict of interest to be declared (PRS-21.1).</li>
+</ul>
+<p><b>E.3</b> Assessed level: <b>R0</b>. The reference checker (<span class="mono">tools/prs_tools.py check</span>) reports 16 R1 requirements unmet, and the manifest records 11 disclosure gaps. Each could be closed by the publisher.</p>
+<p><b>E.4</b> An independent replication on 2026-11-10 (<span class="mono">examples/wquguru-04-fps-repro.json</span>) published its prompt, appended system prompt, command line, harness version and token accounting, and ran from an empty directory. Applied strictly, it is assessed at <b>R0</b>: five R1 requirements are unmet, namely the reasoning-effort tier (the harness default was used but its value is not stated, PRS-10.3), fast mode (PRS-10.4), operating system and tool versions (PRS-13.1), the rendering stack (PRS-13.4) and the network policy (PRS-13.5). All five could be recorded in a few lines. Its full transcript and tool I/O are not published, which would block R2 in any case. It produced a materially smaller game (131 KB, 41 minutes, 73 model calls) than the original claim (8 hours, 2.7M output tokens). This illustrates why the undisclosed conditions in E.2 matter.</p>
+
+<!-- ============================== ANNEX F ============================== -->
+<div class="pb"></div>
+<div class="annex-title"><div class="an">Annex F</div><div class="at">(informative)</div><div class="ah">Worked example: pinned open-weight run</div></div>
+<p><b>F.1</b> The companion file <span class="mono">examples/open-weight-hf-vllm-r4.json</span> illustrates an R4 claim. All identifiers and digests in it are placeholders.</p>
+<p><b>F.2</b> Steps an operator would take:</p>
+<ol>
+<li>Resolve the repository to a commit SHA and download that revision only, for example with <span class="mono">huggingface_hub.snapshot_download(repo_id, revision="&lt;40-hex SHA&gt;")</span>; record the SHA, not <span class="mono">main</span>.</li>
+<li>Compute SHA-256 for every file the engine loads (weight shards, <span class="mono">config.json</span>, <span class="mono">generation_config.json</span>, tokenizer files, chat template). Mirror them to an archive.</li>
+<li>Render the chat template as the engine actually applies it, and store the rendered prompt for the first request.</li>
+<li>Run the engine from an image pinned by digest, with a recorded launch command: fixed dtype, tensor-parallel degree, maximum batch size of 1 (or batch-invariant kernels), prefix caching off, no speculative decoding, fixed seed, and engine-relevant environment variables recorded.</li>
+<li>Record GPU model, driver and CUDA versions.</li>
+<li>Re-execute at least three times and confirm byte-identical outputs by digest (PRS-16.4).</li>
+<li>Write the manifest, compute the bundle digest (Annex C), and sign it.</li>
+</ol>
+<div class="note"><b>NOTE</b> Moving the same run to a different GPU model, driver, engine version or parallel layout can change outputs. R4 is a claim about the declared stack, not about every stack.</div>
+
+<!-- ============================== ANNEX G ============================== -->
+<div class="annex-title" style="margin-top:14pt"><div class="an">Annex G</div><div class="at">(informative)</div><div class="ah">Publisher checklist</div></div>
+<p>Before publishing a generative output with a claim about how it was made, a publisher can confirm:</p>
+<ol class="small">
+<li>Every human turn is published, including earlier turns in the same session.</li>
+<li>The exact model ID, access path, API version and run dates are recorded.</li>
+<li>Reasoning effort, fast or priority mode, and every explicit parameter are recorded, along with whose defaults applied.</li>
+<li>The harness name, exact version, invocation and configuration files are recorded.</li>
+<li>Every instruction file (including empty ones), system prompt, memory, plugin, skill, MCP server, hook and sub-agent definition is recorded.</li>
+<li>The orchestration mode, parallelism, per-agent overrides, stop condition and budgets are recorded.</li>
+<li>Tools offered are recorded, especially any way the model could see its own output (browser, screenshots, renderer).</li>
+<li>The environment is recorded: OS, runtimes, image digest or lockfiles, initial directory state, network policy.</li>
+<li>Attempt count and selection method are recorded.</li>
+<li>Human edits are listed, the raw output is preserved, and links to edited versions are labelled.</li>
+<li>Readable source is published, not only a minified or compiled form.</li>
+<li>Tokens, calls, wall time and cost are recorded, with the cost basis and whether it was subsidised.</li>
+<li>Affiliation, conflicts of interest and access tier are declared.</li>
+<li>Everything withheld is listed as a disclosure gap.</li>
+<li>Claim phrases match Table 2, and the conformance claim and bundle link appear in the same post.</li>
+</ol>
+
+<!-- ============================== ANNEX H ============================== -->
+<div class="annex-title" style="margin-top:14pt"><div class="an">Annex H</div><div class="at">(informative)</div><div class="ah">Relationship to other specifications</div></div>
+<table>
+<caption>Table H.1 — Related specifications</caption>
+<tr><th style="width:30%">Specification</th><th>Relationship</th></tr>
+<tr><td>ISO/IEC 22989 (AI concepts and terminology)</td><td>General AI terms; this document adds terms specific to runs and reproduction.</td></tr>
+<tr><td>ISO/IEC 42001 (AI management systems)</td><td>An organization’s AI management system can require PRS manifests for published demonstrations as a documented control.</td></tr>
+<tr><td>Model cards; dataset datasheets</td><td>Describe a model or dataset; a PRM describes one run that used a model.</td></tr>
+<tr><td>CycloneDX ML-BOM; SPDX 3.0 AI profile</td><td>Bills of materials for models and AI systems; can be referenced from <span class="mono">model</span> and <span class="mono">environment</span> as content references.</td></tr>
+<tr><td>SLSA provenance; in-toto attestations</td><td>Build provenance and signing; a PRM bundle digest can be the subject of an in-toto statement.</td></tr>
+<tr><td>W3C PROV-O</td><td>A general provenance model; transcript records map to PROV activities and entities.</td></tr>
+<tr><td>OCI Image Specification</td><td>Content-addressed environment images (Clause 13).</td></tr>
+</table>
+
+<!-- ============================== BIBLIOGRAPHY ============================== -->
+<h2>Bibliography</h2>
+<ol class="small">
+<li>ISO/IEC Directives, Part 2, <i>Principles and rules for the structure and drafting of ISO and IEC documents</i></li>
+<li>ISO/IEC 22989:2022, <i>Information technology — Artificial intelligence — Artificial intelligence concepts and terminology</i></li>
+<li>ISO/IEC 42001:2023, <i>Information technology — Artificial intelligence — Management system</i></li>
+<li>Mitchell M. et al., <i>Model Cards for Model Reporting</i>, FAT* 2019</li>
+<li>OWASP CycloneDX, <i>Machine Learning Bill of Materials (ML-BOM)</i></li>
+<li>SPDX 3.0, <i>AI and Dataset profiles</i></li>
+<li>SLSA, <i>Supply-chain Levels for Software Artifacts — Provenance</i></li>
+<li>in-toto, <i>Attestation Framework</i></li>
+<li>W3C, <i>PROV-O: The PROV Ontology</i></li>
+<li>Hugging Face, <i>Hub documentation — repository revisions and downloading files</i></li>
+<li>He H. and Thinking Machines Lab, <i>Defeating Nondeterminism in LLM Inference</i>, 2025</li>
+<li>Rieseberg F., public posts on X, 2026-11-09 to 2026-11-10 (status IDs 2119867839033352596, 2119925633564463609, 2119927483994907024, 2119993051938775184)</li>
+<li>wquguru, <i>fable52-fps-repro</i>, GitHub repository, commit a7e1df3ce32eb2bb05e23ae457fe5fe2bffab961</li>
+</ol>
+</body></html>

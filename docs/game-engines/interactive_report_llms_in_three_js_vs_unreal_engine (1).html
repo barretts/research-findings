@@ -1,0 +1,977 @@
+<!-- Chosen Palette: Warm Editorial Slate & Terracotta (Warm Stone #F8F7F4 background, Crisp White #FFFFFF cards, Deep Slate #1E293B primary text, Teal #0D9488 for Three.js/Web agility, Amber/Terracotta #D97706 for Unreal friction/highlights) -->
+<!-- Application Structure Plan: Designed as a cohesive, single-page interactive analytical publication titled "The Engine–AI Paradox". Rather than a wall of static text, the SPA organizes every single finding, benchmark, case study, and nuance from the full research report into 6 interactive thematic modules accessible via a sticky navigation bar: (1) Executive Verdict & Core Metrics (thesis, 4 headline KPIs, and methodological caveat), (2) The Ubiquity Paradox (interactive Chart.js comparison of language/corpus share, npm/domain ecosystem scale, and commercial engine share + expandable deep-dive cards on legal/EULA walls and Google Three-Live RL post-training), (3) Text-Native State vs. Binary Truth (interactive 4-pillar architectural explorer covering .uasset opacity, the 36,458-char Blueprint clipboard bloat, UHT/UBT/Enhanced Input C++ fragility, and 168 KB vs. 370 GB context footprint), (4) Closing the Verification Loop (interactive step-by-step latency simulator comparing Three.js + Vite/Playwright vs. UE5 UHT/PIE/MCP, plus dedicated analysis of MCP token overhead and ScreenSpot-Pro 0.07% GUI targets), (5) 2026 Benchmarks & Reality Check (interactive Chart.js explorer across 3 datasets—3D GameDev Arena & Arena 3D playtesting lift, GameDevBench Godot visual feedback lift, and Arena 3D genre rejection rates—plus summaries of DreamGarden and AutoUE), and (6) The Engine Spectrum & UE6 Pivot (filterable 4-engine comparison matrix, practical decision rule, interactive 2026 Epic Games timeline, and balanced skepticism on UEFN/Verse). -->
+<!-- Visualization & Content Choices:
+1. KPI Summary Grid -> Goal: Inform -> Styled HTML/Tailwind cards -> Instant synthesis of core stats (42% UE industry share, 100% text-native state, 168 KB vs 370 GB footprint, UE6 dropping Blueprints).
+2. Ubiquity Paradox Chart -> Goal: Compare -> Grouped Bar Chart (Chart.js Canvas) with 3 interactive views (Languages & Docs %, Ecosystem Downloads & Stars, Commercial Studio Share %) -> Visually proves commercial share != AI training density -> Chart.js (Canvas).
+3. Architectural Barrier Explorer -> Goal: Organize / Compare -> Interactive 4-tab structural inspector with side-by-side Three.js vs. UE5 technical comparisons & code/state snippets -> Pure HTML/CSS/JS.
+4. Runtime Verification Loop Simulator -> Goal: Change / Process -> Interactive stepper comparing Three.js + Vite HMR/Playwright (<1.5s) vs. Unreal 5 UHT/UBT/PIE/MCP (15s–15m) + MCP & ScreenSpot-Pro metrics -> Pure HTML/CSS/JS.
+5. Empirical Benchmarks Chart -> Goal: Relationships / Compare -> Interactive Bar Chart (Chart.js Canvas) with 3 switchable datasets (Playtesting vs. Static Code in 3D GameDev Arena & Arena 3D, Visual Feedback Lift in GameDevBench, and Three.js Genre Failure Ceiling in Arena 3D) -> Chart.js (Canvas).
+6. Engine Spectrum Matrix & UE6 Timeline -> Goal: Organize / Change -> Filterable comparison table (Three.js, Godot 4, Unity, UE5) + interactive June–Nov 2026 Epic milestone selector + Verse/UEFN caveats -> Pure HTML/Tailwind/JS.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why LLMs Ace Three.js While Struggling With Unreal Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    .tab-active {
+      background-color: #1E293B;
+      color: #FFFFFF;
+    }
+    .tab-inactive {
+      background-color: #EAE7E1;
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #DDD8CE;
+      color: #1E293B;
+    }
+    .card-surface {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E2DC;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden">
+
+  <header class="sticky top-0 z-40 bg-[#F8F7F4]/95 backdrop-blur border-b border-[#E5E2DC]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-amber-400 font-bold text-sm">AI</span>
+          <div>
+            <span class="font-bold text-slate-900 tracking-tight text-sm sm:text-base block leading-tight">The Engine–AI Paradox</span>
+            <span class="text-xs text-slate-500 hidden sm:block">Complete Interactive Research Report: Three.js vs. Unreal Engine 5</span>
+          </div>
+        </div>
+        <nav class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 text-xs font-medium">
+          <a href="#verdict" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 whitespace-nowrap transition">Verdict</a>
+          <a href="#paradox" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 whitespace-nowrap transition">1. Ubiquity</a>
+          <a href="#architecture" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 whitespace-nowrap transition">2. State &amp; Code</a>
+          <a href="#loop" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 whitespace-nowrap transition">3. Feedback Loop</a>
+          <a href="#benchmarks" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 whitespace-nowrap transition">4. Benchmarks</a>
+          <a href="#future" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-slate-200/70 whitespace-nowrap transition">5. Spectrum &amp; UE6</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="verdict" class="space-y-6">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 border-l-4 border-l-teal-600">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold mb-4">
+          <span>&#9679;</span> Intuition Validated: Why Reality Flips Expectations
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+          Why LLMs Ace Three.js While Struggling With Unreal Engine
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl">
+          Your reaction is completely warranted. On the surface, the discrepancy looks backward: Unreal Engine is the most widely used primary game engine among professional developers—named by <strong>42% of respondents in the 2026 GDC State of the Game Industry survey</strong> (ahead of Unity at 30%, including <strong>47% of AAA</strong> and <strong>59% of AA</strong> developers). Yet LLMs do not optimize for commercial market share; they optimize for <strong>text-native project state, fast automated verification loops, and open training corpora</strong>. On all three dimensions, Three.js sits near the theoretical sweet spot for a token-predicting model, whereas Unreal Engine 5 sits near the opposite extreme.
+        </p>
+
+        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <strong class="text-slate-800">Methodological Caveat:</strong> No controlled, peer-reviewed head-to-head benchmark currently tests identical game specifications across Unreal Engine and Three.js under the same LLM harness. Even so, converging evidence from single-engine academic benchmarks, ablation studies, web-3D leaderboards, developer case studies, and Epic Games' own November 2026 architectural pivot paints a remarkably consistent picture.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="rounded-xl bg-[#F8F7F4] p-4 border border-[#E5E2DC]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Studio Ubiquity</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">42% vs 30%</div>
+            <p class="text-xs text-slate-600 mt-1.5">Unreal leads Unity as primary industry engine (2026 GDC), yet ships compiled native binaries.</p>
+          </div>
+          <div class="rounded-xl bg-[#F8F7F4] p-4 border border-[#E5E2DC]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Project State Format</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">100% Text</div>
+            <p class="text-xs text-slate-600 mt-1.5">Three.js lives in plain JS/TS/JSON/GLSL; UE5 hides semantic truth in binary <code class="text-xs bg-slate-200 px-1 rounded">.uasset</code> files.</p>
+          </div>
+          <div class="rounded-xl bg-[#F8F7F4] p-4 border border-[#E5E2DC]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">System Footprint</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">168 KB vs 370 GB</div>
+            <p class="text-xs text-slate-600 mt-1.5">Full Three.js fits in context easily; compiled UE5 spans 2M+ C++ lines and 137–370 GB on disk.</p>
+          </div>
+          <div class="rounded-xl bg-[#F8F7F4] p-4 border border-[#E5E2DC]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Epic's Nov 2026 Verdict</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">UE6 Drops BP</div>
+            <p class="text-xs text-slate-600 mt-1.5">Unreal Engine 6 retires Blueprints in favor of plain-text <strong>Verse</strong> &amp; Scene Graph for AI operability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paradox" class="space-y-6">
+      <div class="max-w-3xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1. The "Ubiquity Paradox": Studio Share vs. Training Corpora</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          Feeling surprised stems from conflating <strong>industry ubiquity</strong> (what studios ship commercial games with) with <strong>training-corpus ubiquity</strong> (what public, machine-readable code exists on the open web). Toggle the chart views below to explore language adoption, open-source dataset density, web ecosystem reach, and commercial market share.
+        </p>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base sm:text-lg" id="paradoxChartTitle">Language Adoption &amp; Open Pretraining Corpus Share (%)</h3>
+            <p class="text-xs sm:text-sm text-slate-500" id="paradoxChartSubtitle">2026 Stack Overflow usage (14,099 respondents) &amp; Code2Doc curated documentation share.</p>
+          </div>
+          <div class="flex flex-wrap rounded-lg p-1 bg-[#EAE7E1] self-start gap-1">
+            <button id="btnParadoxLang" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-active">Languages &amp; Docs</button>
+            <button id="btnParadoxNpm" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-inactive">Three.js Web Scale</button>
+            <button id="btnParadoxStudio" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-inactive">2026 Studio Share</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mt-6">
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="paradoxChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-3.5">
+            <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200/80">
+              <h4 class="font-bold text-teal-950 text-sm">1. Language &amp; Open Web Corpus Volume</h4>
+              <p class="text-xs sm:text-sm text-teal-900 mt-1.5 leading-relaxed">
+                In 2026 Stack Overflow data, JS (<strong>62.0%</strong>) and TS (<strong>43.8%</strong>; #1 on GitHub Octoverse 2025 after +66% YoY growth) dwarf C++ (<strong>24.3%</strong>). In <em>The Stack v2</em>, JS is #2 overall (9.55 GB core slice); in <em>Code2Doc</em>, TS + JS total <strong>10.4%</strong> vs. <strong>1.2%</strong> for C++. Three.js (open-source since 2010, &gt;119K GitHub stars, &gt;37K forks, &gt;2,000 contributors) runs on <strong>110,915 public domains</strong> (491:1 over Babylon.js) and ships readable source directly to web crawlers.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+              <h4 class="font-bold text-amber-950 text-sm">2. Legal &amp; Technical Walls on Unreal</h4>
+              <p class="text-xs sm:text-sm text-amber-900 mt-1.5 leading-relaxed">
+                Commercial Unreal games ship compiled machine code. UE's source sits in a private GitHub repo excluded from Software Heritage crawls, and <strong>EULA Update 20 Section 6(e)</strong> (Oct 1, 2024 – Oct 30, 2026) explicitly barred using UE code, examples, or starter content as generative AI training or prompt inputs—even printing a compliance warning on UE 5.8 MCP startup.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+              <h4 class="font-bold text-slate-900 text-sm">3. Active RL Post-Training &amp; Google Three-Live</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Labs post-train models on public browser 3D leaderboards (<em>Arena 3D</em>, <em>3D GameDev Arena</em>, <em>AA-3D</em>, <em>threejseval</em>, <em>Design Arena</em>). In Nov 2026, Google released <strong>Three-Live</strong> (Apache 2.0), compiling declarative Three.js JS into native <code class="text-xs bg-white px-1 rounded">.glb</code> and <code class="text-xs bg-white px-1 rounded">.usdz</code> assets in <strong>2–5 ms</strong> (23–55 KB gzipped runtime).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="space-y-6">
+      <div class="max-w-3xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. Text-Native Code vs. Editor-Bound Binary Truth</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          Even if an LLM memorized every page of Unreal documentation, it still hits the <strong>visual-editor problem</strong>: LLMs read and emit linear text tokens, whereas Unreal Engine is a graphical workbench whose state is fragmented across proprietary binary files, node graphs, and stateful panels. Select any of the 4 structural barriers below to inspect the exact technical contrast.
+        </p>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-7">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 pb-5 border-b border-slate-100">
+          <button data-pillar="0" class="pillar-btn p-3 rounded-xl text-left border-2 border-slate-900 bg-slate-900 text-white transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Barrier 01</div>
+            <div class="font-bold text-xs sm:text-sm mt-0.5">Binary .uasset vs. Pure Text</div>
+          </button>
+          <button data-pillar="1" class="pillar-btn p-3 rounded-xl text-left border border-slate-200 bg-[#F8F7F4] text-slate-900 hover:border-slate-400 transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Barrier 02</div>
+            <div class="font-bold text-xs sm:text-sm mt-0.5">The Blueprints Dead End</div>
+          </button>
+          <button data-pillar="2" class="pillar-btn p-3 rounded-xl text-left border border-slate-200 bg-[#F8F7F4] text-slate-900 hover:border-slate-400 transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Barrier 03</div>
+            <div class="font-bold text-xs sm:text-sm mt-0.5">Fragile UE C++ Dialect</div>
+          </button>
+          <button data-pillar="3" class="pillar-btn p-3 rounded-xl text-left border border-slate-200 bg-[#F8F7F4] text-slate-900 hover:border-slate-400 transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Barrier 04</div>
+            <div class="font-bold text-xs sm:text-sm mt-0.5">Context Footprint &amp; Mass</div>
+          </button>
+        </div>
+
+        <div id="pillarDetailContainer" class="mt-6"></div>
+      </div>
+    </section>
+
+    <section id="loop" class="space-y-6">
+      <div class="max-w-3xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">3. The Real Bottleneck: Closing the Verification Loop</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          Generating first-draft code is no longer the bottleneck—<strong>closing the runtime verification loop</strong> is. In 3D development, code that compiles cleanly still yields black screens, inverted cameras, or broken collisions. Step through the interactive iteration simulator below and see why neither <strong>Unreal MCP</strong> nor <strong>GUI Computer Use</strong> has closed the speed gap yet.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Interactive Loop Simulator</span>
+                <h3 class="font-bold text-slate-900 text-lg">Observe &rarr; Diagnose &rarr; Patch Cycle</h3>
+              </div>
+              <div class="flex rounded-lg p-1 bg-[#EAE7E1]">
+                <button id="simBtnThree" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-active">Three.js + Vite</button>
+                <button id="simBtnUnreal" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-inactive">Unreal Engine 5</button>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-[#F8F7F4] border border-[#E5E2DC]">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Cycle Latency</div>
+                <div id="simLatency" class="text-base sm:text-xl font-extrabold text-teal-700 mt-0.5">&lt; 1.5 sec</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F7F4] border border-[#E5E2DC]">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Context Overhead</div>
+                <div id="simTokens" class="text-base sm:text-xl font-extrabold text-teal-700 mt-0.5">Minimal</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F7F4] border border-[#E5E2DC]">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Prototype A/B</div>
+                <div id="simCaseStudy" class="text-base sm:text-xl font-extrabold text-teal-700 mt-0.5">~2 Hours</div>
+              </div>
+            </div>
+
+            <div id="simStepsContainer" class="mt-5 space-y-2.5"></div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <p id="simTakeaway" class="text-xs text-slate-600 leading-snug">
+              In consultant Chris Dunlop's A/B test, a cricket prototype took "a couple of hours" in Three.js + Cursor vs. "a few days" in Unity (whose C# reload is still lighter than UE5 C++).
+            </p>
+            <button id="simAdvanceBtn" class="shrink-0 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
+              Step Next &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="pb-3 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">2026 Workarounds Examined</span>
+            <h3 class="font-bold text-slate-900 text-lg">Why MCP &amp; GUI Agents Haven't Closed the Gap</h3>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-amber-950 text-sm">Unreal MCP Bottlenecks (UE 5.8)</h4>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-200/80 text-amber-950">250K Tokens</span>
+            </div>
+            <p class="text-xs text-amber-900 leading-relaxed">
+              Epic's June 2026 experimental MCP plugin converts the editor into an API rather than eliminating editor state. Tool calls execute <strong>one at a time, serialized onto the main game thread</strong>. Describing subsystems burns massive context: <strong>2,000–26,000 tokens</strong> for materials and <strong>nearly 250,000 tokens</strong> for Niagara (Sept 2026 Epic webinar). Embedded Python is strictly editor-only and blocks the UI during execution.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900 text-sm">GUI Computer-Use Grounding</h4>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-800">0.07% Target Area</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              On <em>ScreenSpot-Pro</em> (which includes Unreal Engine 5.4.4, Blender, and CAD tools), target UI controls average just <strong>0.07% of screen area</strong> (down from 2.01% in standard apps). While GPT-6 Astra jumped to <strong>92.7%</strong> grounding accuracy (up from GPT-5.6 Sol's 76.9%), clicking pixels through dense human GUIs hides the underlying project graph and remains slow and version-fragile.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="space-y-6">
+      <div class="max-w-3xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4. What 2026 Benchmarks &amp; Research Actually Show</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          Empirical studies from 2026 quantify both sides of the story: how sharply bare LLMs fail inside Unreal Engine without elaborate custom scaffolding, and why Three.js is <em>much easier to bootstrap</em> rather than <em>effortlessly solved</em>. Switch datasets below to inspect the benchmark evidence.
+        </p>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base sm:text-lg" id="benchTitle">Live Playtesting Doubles Human Preference (3D GameDev Arena &amp; Arena 3D)</h3>
+            <p class="text-xs sm:text-sm text-slate-500" id="benchSubtitle">108 from-scratch browser 3D vertical slices across 14 genres (median 2.6–7.9 hrs, 692–1,067 tool calls).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 bg-[#EAE7E1] p-1 rounded-lg self-start">
+            <button id="btnBenchPlaytest" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-active">Playtesting Lift</button>
+            <button id="btnBenchVisual" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-inactive">GameDevBench (Godot)</button>
+            <button id="btnBenchGenre" class="px-3 py-1.5 rounded-md text-xs font-semibold transition tab-inactive">Three.js Genre Ceiling</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mt-6">
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="benchChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-3.5" id="benchInsights"></div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#F8F7F4] border border-[#E5E2DC]">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700">UE5 Scaffolding Cliff &bull; AutoUE (ACL 2026) &amp; DreamGarden</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Microsoft/NYU's <strong>DreamGarden</strong> required a recursive hierarchical planner, C++ Actor generator, diffusion/Objaverse modules, and compiler loop—yet its 10-user study still noted slow/opaque stages and animation/simulation limits. <strong>AutoUE</strong> (ACL 2026) combined MCP, an 858,000-model text-indexed DB, PCG patterns, RAG, and strict C++ templates to reach <strong>8.68/10</strong> on 20 tasks (evaluated by LLM judges), but its ablation study confirmed sharp collapse once those custom guardrails were removed.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#F8F7F4] border border-[#E5E2DC]">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Renderer vs. Monolithic Engine &bull; Three.js Scope Limits</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Because Three.js is a <strong>3D renderer rather than a monolithic game engine</strong>, it lacks built-in physics, navigation meshes, skeletal retargeting, asset streaming, console certification, and native Steam integration. Avoiding engine bloat enables viral 3-hour prototypes (like Pieter Levels' Cursor flight sim), but deep action systems or multi-console releases become fragile in raw JS.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="future" class="space-y-6">
+      <div class="max-w-3xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">5. The Engine Spectrum &amp; Epic's Unreal Engine 6 Pivot</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+          Across the four dominant game-development stacks, <strong>LLM effectiveness scales inversely with editor opacity and toolchain weight</strong>. Filter the comparison table below to evaluate each stack, then inspect Epic Games' rapid 2026 reversal culminating in Unreal Engine 6 retiring Blueprints.
+        </p>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-6 overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 class="font-bold text-slate-900 text-base sm:text-lg">Where Every Stack Stands for AI Coding</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-stack="all" class="stack-filter px-3 py-1.5 rounded-md font-semibold tab-active transition">All Stacks</button>
+            <button data-stack="three" class="stack-filter px-3 py-1.5 rounded-md font-semibold tab-inactive transition">Three.js</button>
+            <button data-stack="godot" class="stack-filter px-3 py-1.5 rounded-md font-semibold tab-inactive transition">Godot</button>
+            <button data-stack="unity" class="stack-filter px-3 py-1.5 rounded-md font-semibold tab-inactive transition">Unity</button>
+            <button data-stack="unreal" class="stack-filter px-3 py-1.5 rounded-md font-semibold tab-inactive transition">Unreal 5</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-slate-500 uppercase text-[11px] tracking-wider">
+                <th class="py-3 px-3">Dimension</th>
+                <th class="py-3 px-3 col-three bg-teal-50/40 text-teal-900">Three.js / Web Stack</th>
+                <th class="py-3 px-3 col-godot">Godot 4</th>
+                <th class="py-3 px-3 col-unity">Unity</th>
+                <th class="py-3 px-3 col-unreal bg-amber-50/40 text-amber-900">Unreal Engine 5</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3 px-3 font-semibold text-slate-900">Primary Format</td>
+                <td class="py-3 px-3 col-three bg-teal-50/20">JS / TS, JSON, GLSL</td>
+                <td class="py-3 px-3 col-godot">GDScript / C#, plain-text <code class="text-xs">.tscn</code></td>
+                <td class="py-3 px-3 col-unity">C# scripts + YAML scenes/prefabs</td>
+                <td class="py-3 px-3 col-unreal bg-amber-50/20">Macro-heavy C++ + binary Blueprints &amp; <code class="text-xs">.uasset</code>s</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold text-slate-900">Text-Native State</td>
+                <td class="py-3 px-3 col-three bg-teal-50/20 font-semibold text-teal-800">100% plain text</td>
+                <td class="py-3 px-3 col-godot font-semibold text-teal-800">100% plain text</td>
+                <td class="py-3 px-3 col-unity">Hybrid (text scripts, editor-bound state)</td>
+                <td class="py-3 px-3 col-unreal bg-amber-50/20 font-semibold text-amber-800">Heavily binary &amp; editor-bound</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold text-slate-900">Public Training Density</td>
+                <td class="py-3 px-3 col-three bg-teal-50/20">Highest (JS/TS web corpus + open demos)</td>
+                <td class="py-3 px-3 col-godot">Rising fast (game-jam surge; 3.x vs. 4.x drift)</td>
+                <td class="py-3 px-3 col-unity">High (15+ yrs of public C# tutorials)</td>
+                <td class="py-3 px-3 col-unreal bg-amber-50/20">Middling (C++, private repo, past EULA ban) / Near-zero (Blueprints)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold text-slate-900">Verification Loop</td>
+                <td class="py-3 px-3 col-three bg-teal-50/20">Instant (Vite HMR, Playwright, DevTools)</td>
+                <td class="py-3 px-3 col-godot">Fast (120 MB CLI runner, headless tests)</td>
+                <td class="py-3 px-3 col-unity">Moderate (editor domain reloads + MCP)</td>
+                <td class="py-3 px-3 col-unreal bg-amber-50/20">Slow / Heavy (UHT/UBT compiles, PIE, serialized MCP)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold text-slate-900">Footprint &amp; Licensing</td>
+                <td class="py-3 px-3 col-three bg-teal-50/20">~125–168 KB gzipped; open-source, runs in browser</td>
+                <td class="py-3 px-3 col-godot">~120 MB binary; MIT-licensed (no royalties)</td>
+                <td class="py-3 px-3 col-unity">Multi-GB editor; Pro seats above $200K</td>
+                <td class="py-3 px-3 col-unreal bg-amber-50/20">~40 GB repo / ~137–370 GB built; 5% royalty over $1M</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold text-slate-900">Best Fit Today</td>
+                <td class="py-3 px-3 col-three bg-teal-50/20">Rapid 3D prototypes, web/F2P games, zero-install demos</td>
+                <td class="py-3 px-3 col-godot">AI-assisted indie 2D/stylized 3D, CLI agent workflows</td>
+                <td class="py-3 px-3 col-unity">General cross-platform indie/mid-core production</td>
+                <td class="py-3 px-3 col-unreal bg-amber-50/20">AAA photorealism (Nanite/Lumen), giant worlds, console-first teams</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+          <strong>Practical Rule of Thumb:</strong> Use <strong>Three.js</strong> when instant browser distribution and tight prototyping loops matter most; <strong>Godot or Unity</strong> when you want a full indie engine without AAA build drag; and <strong>Unreal Engine</strong> when high-end rendering, massive open worlds, or console-first pipelines justify the editor overhead.
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Epic's Own Verdict</span>
+            <h3 class="font-bold text-slate-900 text-lg">Why Unreal Engine 6 Is Dropping Blueprints</h3>
+          </div>
+          <span class="text-xs text-slate-500">Click any 2026 milestone to inspect details</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5">
+          <button data-era="0" class="era-btn text-left p-4 rounded-xl border-2 border-slate-900 bg-slate-900 text-white transition">
+            <div class="text-xs font-semibold text-amber-300">June 2026 &bull; UE 5.8</div>
+            <div class="font-bold text-sm sm:text-base mt-1">1. Opening Editor via MCP</div>
+            <div class="text-xs text-slate-300 mt-1">First-party Unreal MCP plugin exposes actors, lighting &amp; Python.</div>
+          </button>
+          <button data-era="1" class="era-btn text-left p-4 rounded-xl border border-slate-200 bg-[#F8F7F4] text-slate-900 hover:border-slate-400 transition">
+            <div class="text-xs font-semibold text-amber-700">October 30, 2026 &bull; EULA 22</div>
+            <div class="font-bold text-sm sm:text-base mt-1">2. Removing AI Training Ban</div>
+            <div class="text-xs text-slate-600 mt-1">Deletes Section 6(e) ban on UE &amp; MetaHuman AI training/prompting.</div>
+          </button>
+          <button data-era="2" class="era-btn text-left p-4 rounded-xl border border-slate-200 bg-[#F8F7F4] text-slate-900 hover:border-slate-400 transition">
+            <div class="text-xs font-semibold text-teal-700">November 2026 &bull; UE 5.9 &amp; UE6</div>
+            <div class="font-bold text-sm sm:text-base mt-1">3. Web Builds &amp; Verse-First UE6</div>
+            <div class="text-xs text-slate-600 mt-1">UE6 (late 2027) retires Blueprints for Verse + Scene Graph.</div>
+          </button>
+        </div>
+
+        <div id="eraDetailBox" class="mt-4 p-4 sm:p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E2DC] text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+
+        <div class="mt-4 p-4 rounded-xl bg-amber-50/60 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <strong>Healthy Vendor-Roadmap Skepticism:</strong> As Unreal developers quickly noted, Epic's push toward Verse and Scene Graph is not <em>purely</em> about LLMs—it is equally tied to UEFN and user-generated content, because traditional Blueprints cannot be safely sandboxed and redistributed across peer-built worlds. Moreover, UE6's production APIs are not final, and until Verse accumulates a massive public training corpus, LLMs will initially know far less Verse than JavaScript or C#. Even so, the architectural signal is unmistakable: the world's dominant AAA engine is rebuilding around plain-text code, structured data graphs, and web deployment precisely because editor-bound workflows clash with how AI agents operate.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E5E2DC] bg-white mt-12 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Sources: 2026 GDC Survey, Stack Overflow 2026, Octoverse 2025, StarCoder 2, Code2Doc, GameDevBench (ICML 2026), AutoUE (ACL 2026), Arena 3D, 3D GameDev Arena, ScreenSpot-Pro, Epic Games 2026.</span>
+      <span class="font-medium text-slate-700">Standalone Interactive Report</span>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(str, maxChars = 16) {
+      if (str.length <= maxChars) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        if ((current + ' ' + word).trim().length <= maxChars) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltip = {
+      callbacks: {
+        title: function(items) {
+          const raw = items[0].label;
+          return Array.isArray(raw) ? raw.join(' ') : raw;
+        }
+      }
+    };
+
+    const paradoxCtx = document.getElementById('paradoxChart').getContext('2d');
+    const paradoxDatasets = {
+      lang: {
+        title: 'Language Adoption & Open Pretraining Corpus Share (%)',
+        subtitle: '2026 Stack Overflow usage (14,099 respondents) & Code2Doc curated documentation share.',
+        labels: [
+          '2026 Developer Usage (Stack Overflow)',
+          'Curated Open Docs Share (Code2Doc)'
+        ].map(l => wrapLabel(l, 22)),
+        datasets: [
+          {
+            label: 'JavaScript (%)',
+            data: [62.0, 4.0],
+            backgroundColor: '#0D9488',
+            borderRadius: 6
+          },
+          {
+            label: 'TypeScript (%)',
+            data: [43.8, 6.4],
+            backgroundColor: '#14B8A6',
+            borderRadius: 6
+          },
+          {
+            label: 'C++ (%)',
+            data: [24.3, 1.2],
+            backgroundColor: '#D97706',
+            borderRadius: 6
+          }
+        ]
+      },
+      npm: {
+        title: 'Three.js Open-Source & npm Ecosystem Scale (Millions / Thousands)',
+        subtitle: 'Weekly npm downloads (Nov 2026) and public GitHub / web domain footprint.',
+        labels: [
+          'Aggregate 7-Day three Downloads (M)',
+          '@react-three/fiber Weekly (M)',
+          'three@0.187.0 Latest Weekly (M)',
+          '@react-three/drei Weekly (M)',
+          'Public Web Domains (x10K)',
+          'GitHub Stars (x10K)'
+        ].map(l => wrapLabel(l, 20)),
+        datasets: [
+          {
+            label: 'Three.js Ecosystem Metric',
+            data: [38.3, 9.3, 7.7, 6.2, 11.09, 11.9],
+            backgroundColor: ['#0F766E', '#0D9488', '#14B8A6', '#2DD4BF', '#0284C7', '#334155'],
+            borderRadius: 6
+          }
+        ]
+      },
+      studio: {
+        title: '2026 GDC State of the Game Industry: Primary Engine Share (%)',
+        subtitle: 'Unreal Engine dominates professional studios despite lagging in open AI training corpora.',
+        labels: [
+          'All Surveyed Developers',
+          'AAA Studio Developers',
+          'AA Studio Developers'
+        ].map(l => wrapLabel(l, 20)),
+        datasets: [
+          {
+            label: 'Unreal Engine (%)',
+            data: [42.0, 47.0, 59.0],
+            backgroundColor: '#D97706',
+            borderRadius: 6
+          },
+          {
+            label: 'Unity (%)',
+            data: [30.0, 12.0, 22.0],
+            backgroundColor: '#94A3B8',
+            borderRadius: 6
+          }
+        ]
+      }
+    };
+
+    let paradoxChart = new Chart(paradoxCtx, {
+      type: 'bar',
+      data: {
+        labels: paradoxDatasets.lang.labels,
+        datasets: paradoxDatasets.lang.datasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#F1F5F9' },
+            ticks: { font: { size: 11 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    function setParadoxMode(mode) {
+      const cfg = paradoxDatasets[mode];
+      document.getElementById('paradoxChartTitle').textContent = cfg.title;
+      document.getElementById('paradoxChartSubtitle').textContent = cfg.subtitle;
+      paradoxChart.data.labels = cfg.labels;
+      paradoxChart.data.datasets = cfg.datasets;
+      paradoxChart.update();
+
+      const btnMap = { lang: 'btnParadoxLang', npm: 'btnParadoxNpm', studio: 'btnParadoxStudio' };
+      Object.entries(btnMap).forEach(([k, id]) => {
+        document.getElementById(id).className = `px-3 py-1.5 rounded-md text-xs font-semibold transition ${
+          k === mode ? 'tab-active' : 'tab-inactive'
+        }`;
+      });
+    }
+
+    document.getElementById('btnParadoxLang').addEventListener('click', () => setParadoxMode('lang'));
+    document.getElementById('btnParadoxNpm').addEventListener('click', () => setParadoxMode('npm'));
+    document.getElementById('btnParadoxStudio').addEventListener('click', () => setParadoxMode('studio'));
+
+    const pillars = [
+      {
+        title: '1. Opaque Binary Assets vs. Pure Text Files',
+        threeSummary: 'No proprietary asset database. Scene hierarchies, geometry parameters, PBR materials, lights, cameras, and HUD layouts live in human-readable JS, TS, JSON, HTML, and GLSL files. An entire walkable 3D prototype fits in a single index.html with an import map.',
+        unrealSummary: 'Semantic truth—levels, materials, skeletons, animation retargeters, data tables, input mappings, and Blueprints—is locked inside proprietary binary .uasset files. Moving files with Python os.rename or shutil.move breaks references unless routed through unreal.EditorAssetLibrary.',
+        threeCode: `// Single index.html with import map — 100% readable by LLM\nconst light = new THREE.DirectionalLight(0xffffff, 2.5);\nlight.position.set(5, 10, 7);\nscene.add(light);`,
+        unrealCode: `// Binary .uasset on disk — opaque to text editors\n// Moving via os.rename() corrupts internal content refs;\n// must invoke unreal.EditorAssetLibrary.rename_asset()`
+      },
+      {
+        title: '2. The Blueprints Dead End',
+        threeSummary: 'All gameplay logic, state machines, and event handlers are standard functions and classes in JavaScript/TypeScript, matching billions of public web examples.',
+        unrealSummary: 'Blueprints are binary node graphs with near-zero manipulable representation in public LLM datasets. Copying a single small damage graph to ASCII clipboard text produces 36,458 characters of node UUIDs and default pin values—requiring custom stripping tools just to compress it to 11,317 characters.',
+        threeCode: `function applyDamage(target, amount) {\n  target.hp = Math.max(0, target.hp - amount);\n  if (target.hp === 0) triggerRagdoll(target);\n}`,
+        unrealCode: `Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction\n  NodePosX=640 NodeGuid=8F92A1C44B2190E3...\n  CustomProperties Pin (PinId=91E4..., LinkedTo=(...))\nEnd Object // 36,458 chars for one small graph!`
+      },
+      {
+        title: '3. Unreal C++ Is a Fragile Dialect',
+        threeSummary: 'Three.js has minor API drift (e.g., r152 vs. r168+ or deprecated PlaneBufferGeometry / outputEncoding), but browsers log explicit JS errors in milliseconds for instant recovery.',
+        unrealSummary: 'Unreal C++ uses reflection macros (UCLASS, UPROPERTY, UFUNCTION, GENERATED_BODY) parsed by UHT (not a full C++ parser) and UBT (.Build.cs). Forward-declaring a USTRUCT in UPROPERTY fails UHT, unity builds hide missing #includes, and UE4-to-UE5 shifts (TObjectPtr, Enhanced Input binary assets) trigger macro hallucinations requiring Intermediate/ wipes.',
+        threeCode: `// Instant browser feedback if deprecated API is used:\n// Console Warning: THREE.WebGLRenderer: .outputEncoding\n// has been removed. Use .outputColorSpace instead.`,
+        unrealCode: `UPROPERTY(EditDefaultsOnly, Category="Input")\nTObjectPtr<UInputMappingContext> DefaultMapping;\n// Fails if USTRUCT forward-declared or binary Input\n// Action .uasset is not wired inside Unreal Editor`
+      },
+      {
+        title: '4. Context Footprint & System Mass',
+        threeSummary: 'Core Three.js is ~125 KB gzipped (minimal scene) to ~168 KB gzipped (full library); Google Three-Live is 23–55 KB. Complete 3D GameDev Arena slices had a median of 35–82 files and 2,328–13,824 clean lines of code—fitting easily into working context.',
+        unrealSummary: 'Unreal Engine 5 spans >2 million lines of C++ across tens of thousands of files (~40 GB repo; ~137 GB to >300 GB compiled, up to 370 GB unpruned), backed by 32 GB baseline RAM up to 256 GB studio workstations. LLMs work through a tiny keyhole into an enormous engine.',
+        threeCode: `Bundle size: ~168 KB gzipped (full library)\nComplete 3D Game Vertical Slice:\n35–82 source files | 2,328–13,824 lines of code`,
+        unrealCode: `Engine size: >2,000,000 lines of C++\nDisk footprint: ~40 GB repo -> 137–370 GB compiled\nWorkstation spec: 32 GB min to 256 GB RAM`
+      }
+    ];
+
+    const pillarBtns = document.querySelectorAll('.pillar-btn');
+    const pillarContainer = document.getElementById('pillarDetailContainer');
+
+    function renderPillar(idx) {
+      const p = pillars[idx];
+      pillarContainer.innerHTML = `
+        <h3 class="font-bold text-slate-900 text-lg mb-4">${p.title}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-4 rounded-xl bg-teal-50/50 border border-teal-200 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Three.js / Web Stack</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${p.threeSummary}</p>
+            </div>
+            <pre class="p-3 rounded-lg bg-slate-900 text-teal-300 text-[11px] overflow-x-auto leading-relaxed">${p.threeCode}</pre>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Unreal Engine 5</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${p.unrealSummary}</p>
+            </div>
+            <pre class="p-3 rounded-lg bg-slate-900 text-amber-300 text-[11px] overflow-x-auto leading-relaxed">${p.unrealCode}</pre>
+          </div>
+        </div>
+      `;
+
+      pillarBtns.forEach((b, i) => {
+        if (i === idx) {
+          b.className = 'pillar-btn p-3 rounded-xl text-left border-2 border-slate-900 bg-slate-900 text-white transition';
+        } else {
+          b.className = 'pillar-btn p-3 rounded-xl text-left border border-slate-200 bg-[#F8F7F4] text-slate-900 hover:border-slate-400 transition';
+        }
+      });
+    }
+
+    pillarBtns.forEach((b, i) => b.addEventListener('click', () => renderPillar(i)));
+    renderPillar(0);
+
+    const simData = {
+      three: {
+        latency: '< 1.5 sec',
+        tokens: 'Minimal',
+        caseStudy: '~2 Hours',
+        colorClass: 'text-teal-700',
+        badgeBg: 'bg-teal-600',
+        takeaway: 'In consultant Chris Dunlop\'s A/B test, a cricket prototype took "a couple of hours" in Three.js + Cursor vs. "a few days" in Unity (whose C# reload is still lighter than UE5 C++).',
+        steps: [
+          { title: '1. Edit TypeScript / Shaders in Workspace', detail: 'Agent patches scene logic, materials, or shaders directly in plain text inside Cursor, Claude Code, or Codex.' },
+          { title: '2. Vite Hot Module Replacement (HMR)', detail: 'Module hot-swaps in milliseconds without resetting camera or runtime scene state; chat previews render instantly.' },
+          { title: '3. Headless Playwright & Chrome DevTools', detail: 'Automated script inspects console errors, WebGL performance traces, and captures live viewport screenshots.' },
+          { title: '4. Rapid Visual Self-Correction', detail: 'Agent immediately diagnoses black screens, inverted cameras, or floating meshes and patches the next iteration.' }
+        ]
+      },
+      unreal: {
+        latency: '15 sec – 15 min',
+        tokens: '2K–250K MCP',
+        caseStudy: 'Days + Friction',
+        colorClass: 'text-amber-700',
+        badgeBg: 'bg-amber-600',
+        takeaway: 'Crossing UHT/UBT native builds, binary .uasset locks, PIE reloads, and serialized main-thread MCP calls adds friction to every single test-and-observe cycle.',
+        steps: [
+          { title: '1. Edit Macro C++ or Query MCP Schema', detail: 'Agent writes UHT macro C++ or ingests 2K–26K tokens (materials) to ~250K tokens (Niagara) of MCP tool schemas.' },
+          { title: '2. UHT / UBT Native Compile & Link', detail: 'Compilation takes from several seconds for tiny edits up to 10–15 minutes on heavier UE5 C++ changes.' },
+          { title: '3. Binary Reload, PIE & Serialized MCP', detail: 'Editor reloads binaries, enters Play-In-Editor (PIE), reconciles source vs. editor state, and runs MCP calls one-at-a-time.' },
+          { title: '4. High-Friction Log & Viewport Inspection', detail: 'Agent parses native toolchain logs or targets 0.07% GUI buttons before re-briefing for the next pass.' }
+        ]
+      }
+    };
+
+    let currentSimStack = 'three';
+    let currentSimStep = 0;
+
+    function renderSim() {
+      const d = simData[currentSimStack];
+      const latEl = document.getElementById('simLatency');
+      const tokEl = document.getElementById('simTokens');
+      const casEl = document.getElementById('simCaseStudy');
+
+      latEl.textContent = d.latency;
+      tokEl.textContent = d.tokens;
+      casEl.textContent = d.caseStudy;
+      latEl.className = `text-base sm:text-xl font-extrabold mt-0.5 ${d.colorClass}`;
+      tokEl.className = `text-base sm:text-xl font-extrabold mt-0.5 ${d.colorClass}`;
+      casEl.className = `text-base sm:text-xl font-extrabold mt-0.5 ${d.colorClass}`;
+      document.getElementById('simTakeaway').textContent = d.takeaway;
+
+      const container = document.getElementById('simStepsContainer');
+      container.innerHTML = '';
+      d.steps.forEach((step, idx) => {
+        const isActive = idx === currentSimStep;
+        const div = document.createElement('div');
+        div.className = `p-3 rounded-xl border transition cursor-pointer ${
+          isActive
+            ? (currentSimStack === 'three' ? 'bg-teal-50/80 border-teal-400' : 'bg-amber-50/80 border-amber-400')
+            : 'bg-white border-slate-200 opacity-75 hover:opacity-100'
+        }`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs sm:text-sm text-slate-900">${step.title}</span>
+            ${isActive ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded text-white ${d.badgeBg}">Active Step</span>` : ''}
+          </div>
+          <p class="text-xs text-slate-600 mt-1">${step.detail}</p>
+        `;
+        div.addEventListener('click', () => {
+          currentSimStep = idx;
+          renderSim();
+        });
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById('simBtnThree').addEventListener('click', () => {
+      currentSimStack = 'three';
+      currentSimStep = 0;
+      document.getElementById('simBtnThree').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition tab-active';
+      document.getElementById('simBtnUnreal').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition tab-inactive';
+      renderSim();
+    });
+
+    document.getElementById('simBtnUnreal').addEventListener('click', () => {
+      currentSimStack = 'unreal';
+      currentSimStep = 0;
+      document.getElementById('simBtnUnreal').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition tab-active';
+      document.getElementById('simBtnThree').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition tab-inactive';
+      renderSim();
+    });
+
+    document.getElementById('simAdvanceBtn').addEventListener('click', () => {
+      currentSimStep = (currentSimStep + 1) % 4;
+      renderSim();
+    });
+
+    renderSim();
+
+    const benchCtx = document.getElementById('benchChart').getContext('2d');
+    const benchConfigs = {
+      playtest: {
+        title: 'Live Playtesting Doubles Human Preference (3D GameDev Arena & Arena 3D)',
+        subtitle: '108 from-scratch browser 3D vertical slices across 14 genres (median 2.6–7.9 hrs, 692–1,067 tool calls).',
+        labels: [
+          'Static Functional Code Score',
+          'Human Preference (Bradley-Terry)',
+          'Interaction-as-Judge Accuracy (%)'
+        ].map(l => wrapLabel(l, 20)),
+        datasets: [
+          {
+            label: 'Static-Only Agent (kimi-k3 / Base)',
+            data: [59.8, 25.86, 55.4],
+            backgroundColor: '#94A3B8',
+            borderRadius: 6
+          },
+          {
+            label: 'Active Playtesting Agent (codex-gpt-6-astra / Judge)',
+            data: [59.4, 69.24, 75.5],
+            backgroundColor: '#0D9488',
+            borderRadius: 6
+          }
+        ],
+        insights: `
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h4 class="font-bold text-teal-950 text-sm">3D GameDev Arena (Nov 2026)</h4>
+            <p class="text-xs sm:text-sm text-teal-900 mt-1.5 leading-relaxed">
+              <strong>kimi-k3</strong> matched <strong>codex-gpt-6-astra</strong> on automated functional code tests (<strong>59.8 vs. 59.4</strong>), yet earned less than half its human-preference Bradley–Terry score (<strong>25.86 vs. 69.24</strong>) because preferred agents actively playtested the running browser game.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm">Arena 3D Interaction-as-a-Judge</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Deploying computer-use agents as <strong>Interaction-as-a-Judge</strong> boosted inference-time scaling accuracy from <strong>55.4% to 75.5%</strong>, and RL with an interaction-only reward model added <strong>+50 Arena Elo</strong>. Browser games make that loop cheap; Unreal does not.
+            </p>
+          </div>
+        `
+      },
+      visual: {
+        title: 'GameDevBench (ICML 2026): Visual Feedback Lift on Text-Native Godot',
+        subtitle: '333 tasks from 88 tutorials—standardized on Godot (120 MB CLI, .tscn) because UE5 is too heavy.',
+        labels: [
+          'GPT-5.4 (Code Only)',
+          'GPT-5.4 (+ Image/Video Feedback)',
+          'GPT-6 Astra',
+          'GPT-6.1 Sol',
+          'Claude Opus 5.5'
+        ].map(l => wrapLabel(l, 18)),
+        datasets: [
+          {
+            label: 'Task Pass@1 Rate (%)',
+            data: [41.1, 52.0, 68.8, 70.0, 70.6],
+            backgroundColor: ['#94A3B8', '#0D9488', '#334155', '#1E293B', '#0F766E'],
+            borderRadius: 6
+          }
+        ],
+        insights: `
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h4 class="font-bold text-teal-950 text-sm">+10.9 Point Pass@1 Jump From Vision</h4>
+            <p class="text-xs sm:text-sm text-teal-900 mt-1.5 leading-relaxed">
+              Simply adding basic image and video verification raised GPT-5.4's pass@1 rate from <strong>41.1% to 52.0%</strong>, confirming how heavily game-coding agents depend on fast visual self-checking.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <h4 class="font-bold text-amber-950 text-sm">Why Benchmarks Avoid Unreal</h4>
+            <p class="text-xs sm:text-sm text-amber-900 mt-1.5 leading-relaxed">
+              Both <em>GameDevBench</em> and <em>GameCraft-Bench</em> (2026) standardized on Godot for its plain-text <code class="text-xs bg-white px-1 rounded">.tscn</code> scenes and 120 MB CLI—yet frontier models still fail ~30% of simple tasks due to spatial-visual blind spots.
+            </p>
+          </div>
+        `
+      },
+      genre: {
+        title: 'Three.js Reality Check: "Both Builds Bad" Rate by Genre (Arena 3D)',
+        subtitle: 'Human voters reject both LLM-built Three.js games 2.5x more often in fast action genres.',
+        labels: [
+          'Strategy / Builder / Sandbox (Low)',
+          'Strategy / Builder / Sandbox (High)',
+          'Action / RPG / Shooter / Racing (Low)',
+          'Action / RPG / Shooter / Racing (High)'
+        ].map(l => wrapLabel(l, 20)),
+        datasets: [
+          {
+            label: 'Human Voter Dual-Rejection Rate (%)',
+            data: [6.0, 9.0, 16.0, 20.0],
+            backgroundColor: ['#0D9488', '#14B8A6', '#D97706', '#C2410C'],
+            borderRadius: 6
+          }
+        ],
+        insights: `
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <h4 class="font-bold text-amber-950 text-sm">16%–20% Dual-Rejection in Fast Genres</h4>
+            <p class="text-xs sm:text-sm text-amber-900 mt-1.5 leading-relaxed">
+              Across <em>Arena 3D</em> battles, human voters rejected both builds ("both are bad") in <strong>16% to 20%</strong> of fast, competitive games—action/RPGs, shooters, racing, and sports—vs. <strong>6% to 9%</strong> for slower strategy, builder, and sandbox games.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm">Easier to Bootstrap &#8800; Solved</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Three.js excels at zero-install web vertical slices, but once a game demands tight real-time physics, navmeshes, skeletal retargeting, or console certification, raw JS hits an architectural ceiling.
+            </p>
+          </div>
+        `
+      }
+    };
+
+    let benchChart = new Chart(benchCtx, {
+      type: 'bar',
+      data: {
+        labels: benchConfigs.playtest.labels,
+        datasets: benchConfigs.playtest.datasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } },
+          tooltip: commonTooltip
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            grid: { color: '#F1F5F9' },
+            ticks: { font: { size: 11 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    function setBenchMode(mode) {
+      const cfg = benchConfigs[mode];
+      document.getElementById('benchTitle').textContent = cfg.title;
+      document.getElementById('benchSubtitle').textContent = cfg.subtitle;
+      document.getElementById('benchInsights').innerHTML = cfg.insights;
+      benchChart.data.labels = cfg.labels;
+      benchChart.data.datasets = cfg.datasets;
+      benchChart.options.scales.y.max = mode === 'genre' ? 30 : 100;
+      benchChart.update();
+
+      const map = { playtest: 'btnBenchPlaytest', visual: 'btnBenchVisual', genre: 'btnBenchGenre' };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id).className = `px-3 py-1.5 rounded-md text-xs font-semibold transition ${
+          k === mode ? 'tab-active' : 'tab-inactive'
+        }`;
+      });
+    }
+
+    document.getElementById('btnBenchPlaytest').addEventListener('click', () => setBenchMode('playtest'));
+    document.getElementById('btnBenchVisual').addEventListener('click', () => setBenchMode('visual'));
+    document.getElementById('btnBenchGenre').addEventListener('click', () => setBenchMode('genre'));
+    setBenchMode('playtest');
+
+    document.querySelectorAll('.stack-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.stack;
+        document.querySelectorAll('.stack-filter').forEach(b => {
+          b.className = `stack-filter px-3 py-1.5 rounded-md font-semibold transition ${
+            b.dataset.stack === target ? 'tab-active' : 'tab-inactive'
+          }`;
+        });
+
+        ['three', 'godot', 'unity', 'unreal'].forEach(s => {
+          document.querySelectorAll('.col-' + s).forEach(cell => {
+            cell.style.opacity = (target === 'all' || target === s) ? '1' : '0.25';
+          });
+        });
+      });
+    });
+
+    const eraDetails = [
+      `<strong>June 2026 — Opening the Editor via MCP (UE 5.8):</strong> Unreal Engine 5.8 shipped Epic's first-party experimental Unreal MCP plugin, giving coding agents structured access to level layout, lighting, materials, Python scripts, and automation tests—though calls remain serialized on the main game thread and require large schema context windows.`,
+      `<strong>October 30, 2026 — Removing the EULA Training Ban (EULA Update 22):</strong> EULA Update 22 deleted Section 6(e)'s restrictions (enacted in EULA Update 20 on Oct 1, 2024) against using Unreal Engine Licensed Technology and MetaHuman assets as training or prompt inputs for generative AI.`,
+      `<strong>November 2026 — Backporting Web Targets (UE 5.9) &amp; Retiring Blueprints for UE6:</strong> Epic's UE 5.9 Preview introduced expanded Python editor scripting, MCP upgrades, Unreal Canvas, and <strong>web browser deployment as a target platform</strong>—much of which Epic said it built using AI agents. Simultaneously, reversing its June 2026 plan for gradual coexistence, Epic announced that <strong>Unreal Engine 6</strong> (Early Access targeted late 2027) will launch <strong>without Blueprints or the Actor Gameplay Framework</strong>, centering instead on plain-text <strong>Verse</strong> and a data-oriented <strong>Scene Graph</strong>. Epic EVP Marcus Wassmer explicitly listed <em>"a new data model, a Verse-first architecture, modularity, and AI operability"</em> as UE6's core design goals, citing an internal AI prototype that converted over <strong>20,000 Fortnite Battle Royale Blueprints into roughly 3 million lines of Verse</strong>.`
+    ];
+
+    const eraBtns = document.querySelectorAll('.era-btn');
+    const eraDetailBox = document.getElementById('eraDetailBox');
+
+    function setEra(idx) {
+      eraDetailBox.innerHTML = eraDetails[idx];
+      eraBtns.forEach((b, i) => {
+        if (i === idx) {
+          b.className = 'era-btn text-left p-4 rounded-xl border-2 border-slate-900 bg-slate-900 text-white transition';
+          b.querySelectorAll('div')[0].className = 'text-xs font-semibold text-amber-300';
+          b.querySelectorAll('div')[2].className = 'text-xs text-slate-300 mt-1';
+        } else {
+          b.className = 'era-btn text-left p-4 rounded-xl border border-slate-200 bg-[#F8F7F4] text-slate-900 hover:border-slate-400 transition';
+          b.querySelectorAll('div')[0].className = 'text-xs font-semibold text-amber-700';
+          b.querySelectorAll('div')[2].className = 'text-xs text-slate-600 mt-1';
+        }
+      });
+    }
+
+    eraBtns.forEach((b, i) => b.addEventListener('click', () => setEra(i)));
+    setEra(0);
+  </script>
+</body>
+</html>

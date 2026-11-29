@@ -1,0 +1,190 @@
+{
+  "prm_version": "1.0",
+  "manifest_id": "urn:prs1:example:saltline-oneshot:2026-11-16",
+  "title": "Saltline (one-shotted version) - third-party reconstruction from public disclosures",
+  "claimed_level": "R0",
+  "assessed_by": "third-party",
+  "deployment_class": "hosted",
+  "temporal": {
+    "run_started_utc": "2026-11-09T00:00:00Z",
+    "run_ended_utc": "2026-11-09T22:50:32Z",
+    "manifest_created_utc": "2026-11-16T23:00:00Z",
+    "published_utc": "2026-11-09T22:50:32Z",
+    "model_availability_window": "Model released 2026-11-09; operator had pre-release access. Exact run start unknown; run_started_utc is a placeholder bounded only by the release date and an 8-hour duration claim."
+  },
+  "model": {
+    "models": [
+      {
+        "role": "primary",
+        "provider_or_hub": "unknown (Anthropic first-party product presumed)",
+        "identifier": "Fable 5.2 (as named by operator; API id claude-fable-5-2 presumed)"
+      }
+    ]
+  },
+  "inference": {
+    "calls_share_configuration": false,
+    "default_configuration": {
+      "reasoning": {
+        "effort_source": "unknown"
+      },
+      "unset_parameters_are": "harness-default"
+    },
+    "engine": {
+      "name": "hosted-opaque"
+    }
+  },
+  "context": {
+    "system_prompts": [
+      {
+        "label": "harness system prompt",
+        "disclosed": false,
+        "note": "Harness not disclosed; its system prompt cannot be identified."
+      }
+    ],
+    "product_injected_context_known": false,
+    "instruction_files": [
+      {
+        "label": "claude.md",
+        "inline": "",
+        "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "note": "Operator states 'my claude.md is empty' (x.com/felixrieseberg/status/2119993051938775184). Digest is SHA-256 of the empty string."
+      }
+    ],
+    "tools_offered": [
+      {
+        "name": "browser automation / screenshot (inferred)",
+        "kind": "custom",
+        "used": true,
+        "source": "Inferred from test hooks in the output (window.__setShot, __step, __errors, ?show=, q=test). Not disclosed."
+      },
+      {
+        "name": "shell + Node/npm + esbuild (inferred)",
+        "kind": "builtin",
+        "used": true,
+        "source": "Inferred from esbuild __export helper at byte 0 of the bundle."
+      },
+      {
+        "name": "artifact publishing (inferred)",
+        "kind": "builtin",
+        "used": true,
+        "source": "Output hosted as claude.ai artifact."
+      }
+    ]
+  },
+  "interaction": {
+    "transcript": {
+      "label": "session transcript",
+      "disclosed": false
+    },
+    "transcript_completeness": "none",
+    "human_turn_count": 1,
+    "session_prior_turns": 1,
+    "human_interventions": [],
+    "permission_approvals": 0
+  },
+  "tool_io": {
+    "recorded": false,
+    "replay_supported": false
+  },
+  "attempts": {
+    "total_attempts": 1,
+    "selection_method": "first-attempt",
+    "selection_criteria": "Operator: 'keeping the very first draft' (x.com/felixrieseberg/status/2119867839033352596)."
+  },
+  "post_processing": {
+    "human_edits": true,
+    "edit_hours": 2,
+    "description": "Applies to the polished build (artifact BGY1SztrAYcJQHSsnHHGmp), which the original announcement now links. This manifest describes the one-shot build 2UXyB49DrVHFfhTMdNDFTA."
+  },
+  "outputs": [
+    {
+      "name": "one-shot game bundle (inline script extracted from artifact frame)",
+      "content": {
+        "url": "https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA",
+        "digest": "sha256:8d0057dc4d6dac77e20be2ef1f2b623e19346b5803fde1b3dbabbab508d75d9d",
+        "bytes": 1391985,
+        "media_type": "text/javascript",
+        "note": "Digest computed by assessor on 2026-11-16 over the extracted script text; artifact content may change."
+      },
+      "published_url": "https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA",
+      "is_raw_model_output": true,
+      "readable_source_available": false
+    },
+    {
+      "name": "polished game bundle",
+      "content": {
+        "url": "https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp",
+        "digest": "sha256:e2c5eab93a7862e8da036975ccffbb2a437bffe053b92f1162bdbcf46d5c099b",
+        "bytes": 1618001,
+        "media_type": "text/javascript"
+      },
+      "published_url": "https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp",
+      "is_raw_model_output": false,
+      "readable_source_available": false
+    }
+  ],
+  "accounting": {
+    "input_tokens": 445000000,
+    "output_tokens": 2700000,
+    "wall_clock_seconds": 28800,
+    "cost": {
+      "amount": 550,
+      "currency": "USD",
+      "basis": "api-list-price-equivalent",
+      "subsidised": true
+    }
+  },
+  "operator": {
+    "name": "Felix Rieseberg",
+    "affiliation": "Anthropic (engineering lead, Claude.ai / Cowork / Code Desktop)",
+    "conflict_of_interest": "Employee of the model provider; pre-release access; posted as part of launch-day announcement.",
+    "access_tier": "internal / subscription (not invoiced)"
+  },
+  "disclosure_gaps": [
+    {
+      "field": "interaction.transcript",
+      "reason": "Not published."
+    },
+    {
+      "field": "session prior turns (the 'also')",
+      "reason": "Not published; prompt shown is a follow-up."
+    },
+    {
+      "field": "harness.name/version",
+      "reason": "Asked publicly; unanswered."
+    },
+    {
+      "field": "harness.orchestration",
+      "reason": "Not disclosed."
+    },
+    {
+      "field": "context.tools_offered (exact)",
+      "reason": "Only inferable from output."
+    },
+    {
+      "field": "inference.default_configuration.reasoning.effort",
+      "reason": "Not disclosed."
+    },
+    {
+      "field": "inference.default_configuration.fast_mode",
+      "reason": "Not disclosed."
+    },
+    {
+      "field": "environment",
+      "reason": "Not disclosed."
+    },
+    {
+      "field": "temporal.run_started_utc",
+      "reason": "Not disclosed."
+    },
+    {
+      "field": "accounting.model_calls / cache breakdown",
+      "reason": "Only 'heavily cached' stated."
+    },
+    {
+      "field": "interaction.session_prior_turns (exact)",
+      "reason": "Minimum of 1 implied by 'also' and the multi-game session; order of the three games and total prior turns unknown."
+    }
+  ]
+}

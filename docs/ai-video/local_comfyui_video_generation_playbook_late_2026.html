@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local ComfyUI Video Generation Playbook (Late-2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .tab-active {
+            border-bottom: 2px solid #0d9488;
+            color: #0f766e;
+            font-weight: 600;
+        }
+        .card-hover {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+    <!-- Chosen Palette: Warm Stone & Studio Teal (Background: #fafaf9 Stone-50, Surface: #ffffff White, Primary Accent: #0d9488 Teal-600, Secondary Accent: #d97706 Amber-600, Alert: #e11d48 Rose-600, Text: #1c1917 Stone-900) -->
+    <!-- Application Structure Plan: Designed as a task-oriented Interactive Hardware & Model Architecture Dashboard tailored specifically to a ComfyUI user with 16 GB VRAM + 128 GB DDR4 + large SSD. Rather than linear reading, the SPA organizes the report into 5 actionable pillars: (1) Executive Verdict & Critical Pitfalls (immediate answers on Best Support, Best Features, Best Outlook + regional licensing/closed-weight traps), (2) Interactive Model Explorer & Radar Matrix (filterable cards + dynamic multi-axis comparison chart across 6 late-2026 open-weight families), (3) 16 GB VRAM + 128 GB DDR4 Hardware & Quantization Advisor (interactive GPU-class selector dynamically tailoring quantization formats, Dynamic VRAM memory pipeline visualization, and benchmark timing charts), (4) The 5-Step Speed Optimization Checklist (interactive toggleable tuning calculator showing cumulative speed gains and pitfalls), and (5) Actionable 3-Model Starter Stack Blueprint (interactive use-case selector generating exact download & workflow recommendations). This structure turns a dense technical report into a decision-support workstation tool. -->
+    <!-- Visualization & Content Choices:
+         1. Executive Verdict Cards & Pitfall Banners -> Goal: Inform -> Styled HTML/Tailwind cards with Unicode icons -> Quick visual synthesis of the three core questions and two major late-2026 traps (MiniMax H3 geo-restriction & fake Wan 3.0 weights).
+         2. Model Capability Radar Chart (Chart.js Canvas) -> Goal: Compare -> Interactive multi-dataset Radar Chart comparing Wan 2.2, LTX-2.5, MiniMax H3, Kandinsky 6.0, HunyuanVideo 1.5, and LongCat 1.6 across ComfyUI Support, Native Audio/Multi-Shot, Reference Control, License Freedom, and 16GB Ease -> Users toggle models on/off to inspect trade-offs.
+         3. Dynamic VRAM vs. 128 GB DDR4 Offloading Bar Chart (Chart.js Horizontal Stacked Bar) -> Goal: Organize/Inform -> Shows how 16 GB VRAM holds active quantized denoising + KV/VAE while 128 GB DDR4 absorbs 15–32 GB text encoders and standby MoE experts without thrashing -> Model selector dynamically updates memory allocation footprints.
+         4. Reported 16 GB Wall-Clock Benchmark Chart (Chart.js Bar Chart) -> Goal: Compare -> Compares reported render durations across Wan 2.2, LTX-2.3, and MiniMax H3 (including CUDA 13 & lowvram spill penalties) with clear hardware/resolution annotations -> Reinforces the golden rule against VRAM spillover.
+         5. Interactive GPU Quantization Matrix & Optimization Checklist -> Goal: Task-Oriented Guidance -> Dropdown selector for RTX 50-Series, RTX 40-Series, RTX 30-Series, and AMD RDNA 3/4 dynamically updates native formats, warnings, and exact build recommendations.
+         6. NO SVG graphics used. NO Mermaid JS used. All charts rendered on HTML5 Canvas via Chart.js with custom 16-char label wrapping and rich tooltips. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm">CV</span>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-900">ComfyUI Video Playbook <span class="text-teal-600 font-semibold">Late-2026</span></h1>
+                        <p class="text-xs text-stone-500">Tailored for <strong class="text-stone-700">16 GB VRAM</strong> • <strong class="text-stone-700">128 GB DDR4</strong> • <strong class="text-stone-700">High-Capacity SSD</strong></p>
+                    </div>
+                </div>
+                <nav class="flex flex-wrap gap-1 sm:gap-4 text-xs sm:text-sm overflow-x-auto" aria-label="Section Navigation">
+                    <button onclick="scrollToSection('verdict')" class="nav-btn px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-700 hover:bg-stone-100 transition font-medium">1. Verdict & Alerts</button>
+                    <button onclick="scrollToSection('models')" class="nav-btn px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-700 hover:bg-stone-100 transition font-medium">2. Model Matrix</button>
+                    <button onclick="scrollToSection('hardware')" class="nav-btn px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-700 hover:bg-stone-100 transition font-medium">3. 16GB + 128GB Fit</button>
+                    <button onclick="scrollToSection('speed')" class="nav-btn px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-700 hover:bg-stone-100 transition font-medium">4. Speed Stack</button>
+                    <button onclick="scrollToSection('starter')" class="nav-btn px-2.5 py-1.5 rounded-md bg-teal-600 text-white hover:bg-teal-700 transition font-medium">5. Starter Stack</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+        <!-- SECTION 1: EXECUTIVE VERDICT & CRITICAL PITFALLS -->
+        <section id="verdict" class="scroll-mt-20 space-y-6">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Executive Synthesis</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">The Late-2026 Verdict for Your Workstation</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Your <strong>16 GB VRAM + 128 GB DDR4</strong> rig is far stronger for local video generation than raw model cards imply. Because ComfyUI's native <strong>Dynamic VRAM</strong> paging offloads 15–32 GB text encoders and standby Mixture-of-Experts layers into pinned system RAM, six open-weight video model families run comfortably on your hardware. Below is how the late-2026 landscape answers your core questions—alongside two critical licensing and security traps to avoid before downloading weights.
+                </p>
+            </div>
+
+            <!-- 3 Core Answer Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-50 text-teal-700">Best Overall Support</span>
+                            <span class="text-xl" aria-hidden="true">🛠️</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-stone-900 mt-3">Wan 2.2 (A14B MoE)</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                            Commands the ComfyUI ecosystem (&gt;9M downloads on Comfy-Org's repo alone). Its 27B Mixture-of-Experts architecture keeps only one 14B expert in VRAM at a time while the other rests in your 128 GB DDR4. Unmatched LoRA library, Fun Control/Camera/VACE tools, uncensored UMT5-XXL encoder, and unrestricted <strong>Apache 2.0</strong> licensing.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                        <span>Native Output: <strong>Silent 720p</strong></span>
+                        <span class="text-teal-700 font-semibold">4-Step LightX2V Ready</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Best Features (Split Crown)</span>
+                            <span class="text-xl" aria-hidden="true">🎬</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-stone-900 mt-3">LTX-2.5 &amp; MiniMax H3</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                            <strong>LTX-2.5</strong> leads in studio post-production: joint 48 kHz stereo audio-video, native multi-shot continuity, 4K HDR finishing, and IC-LoRAs (camera, depth, AlphaGen mattes). <strong>MiniMax H3</strong> leads in omni-modal conditioning (up to 9 images + 3 videos + 3 audio clips in one pass) and complex prompt adherence.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                        <span>Joint Audio-Video DiTs</span>
+                        <span class="text-amber-700 font-semibold">Best Chained w/ Stills</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Best Future Outlook</span>
+                            <span class="text-xl" aria-hidden="true">🧭</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-stone-900 mt-3">LTX-2.5 + Wan 2.2</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                            As Chinese labs enclosed 2026 flagships behind APIs or regional bans, <strong>LTX</strong> (spun out from Lightricks) holds the strongest open trajectory—shipping LTX-2, 2.3, and 2.5 with day-one ComfyUI nodes and a global &lt;$10M ARR license. Meanwhile, <strong>Wan 2.2</strong> is cemented as the permanent Apache 2.0 foundation.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                        <span>Watch Next: <strong>Kandinsky 6.0 (MIT)</strong></span>
+                        <span class="text-indigo-700 font-semibold">Global Commercial Safe</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 Critical Upfront Warnings -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-rose-50/80 border border-rose-200 rounded-xl p-4 flex gap-3.5 items-start">
+                    <span class="text-xl mt-0.5" aria-hidden="true">⚠️</span>
+                    <div class="text-sm">
+                        <h4 class="font-bold text-rose-900">Pitfall #1: MiniMax H3 Regional Self-Hosting Exclusion</h4>
+                        <p class="text-rose-800 mt-1 leading-relaxed">
+                            While you have been testing MiniMax H3, note that its Community License explicitly excludes the <strong>United States, European Union, United Kingdom, and South Korea</strong> from its Applicable Territory. Local self-hosting or displaying outputs from downloaded weights is unauthorized in those regions without separate MiniMax permission (unlike authorized cloud partners).
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 flex gap-3.5 items-start">
+                    <span class="text-xl mt-0.5" aria-hidden="true">🛡️</span>
+                    <div class="text-sm">
+                        <h4 class="font-bold text-amber-900">Pitfall #2: Wan 2.5, 2.6, 2.7 &amp; 3.0 Are Closed API-Only</h4>
+                        <p class="text-amber-800 mt-1 leading-relaxed">
+                            Despite misleading SEO blogs, Alibaba has released <strong>no general-purpose open weights past Wan 2.2</strong> (only specialized open spin-offs like <em>Wan-Animate-2</em> and <em>Wan-Dancer</em>). Any "local Wan 3.0 checkpoint" download you encounter online is unofficial and unsafe to execute.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE MODEL EXPLORER & CAPABILITY RADAR -->
+        <section id="models" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Six Viable Open-Weight Families</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Interactive Model Landscape &amp; Capability Comparison</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Explore the six open-weight video architectures worth running on a 16 GB ComfyUI workstation in late 2026. Filter models by workflow need, toggle checkpoints on the <strong>Capability Radar</strong> to compare trade-offs across ComfyUI ecosystem depth, audio/multi-shot features, licensing freedom, and 16 GB fit, or click any model card for detailed specs and caveats.
+                </p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-stone-200 shadow-sm">
+                <div class="flex flex-wrap items-center gap-2" id="model-filters">
+                    <span class="text-xs font-semibold text-stone-500 mr-1">Filter by Role:</span>
+                    <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white transition">All 6 Models</button>
+                    <button data-filter="audio" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Native Audio + Lip-Sync</button>
+                    <button data-filter="global" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">US/EU/UK Unrestricted License</button>
+                    <button data-filter="long" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Multi-Shot / Long-Form</button>
+                </div>
+                <div class="text-xs text-stone-500">
+                    Click cards below to inspect <strong>16 GB quant builds &amp; quirks</strong>
+                </div>
+            </div>
+
+            <!-- Main Grid: Radar Chart + Interactive Model Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: Radar Comparison -->
+                <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base font-bold text-stone-900">Multi-Axis Strength Profile</h3>
+                        <span class="text-xs text-stone-400">Scale: 1 (Low) – 10 (Leader)</span>
+                    </div>
+                    <p class="text-xs text-stone-500 mb-4">
+                        Toggle model pills below the chart to compare capabilities side-by-side. Notice how <strong>Wan 2.2</strong> dominates ecosystem &amp; licensing while <strong>LTX-2.5</strong> and <strong>MiniMax H3</strong> lead feature breadth.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="modelRadarChart"></canvas>
+                    </div>
+                    <div id="radar-toggles" class="mt-4 flex flex-wrap gap-1.5 justify-center"></div>
+                </div>
+
+                <!-- Right: Model Cards Grid -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div id="model-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+                    <!-- Dynamic Detail Drawer for Selected Model -->
+                    <div id="model-detail-panel" class="bg-stone-900 text-stone-100 rounded-xl p-5 shadow-md border border-stone-700">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- What to Skip Reference Strip -->
+            <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-stone-500">SSD Space Saver — What to Skip in Late 2026</span>
+                        <p class="text-xs text-stone-600 mt-1">
+                            <strong>Legacy Architectures:</strong> Mochi 1 (heavy memory, 480p cap), CogVideoX-5B (choppy 8 fps), Open-Sora (inactive since Feb 2025 V1.3), Stable Video Diffusion (obsolete U-Net).
+                            <span class="mx-1.5 text-stone-300">|</span>
+                            <strong>Datacenter-Only:</strong> SkyReels V4, MAGI-2, Prism (30B–80GB+ targets without practical 16 GB ComfyUI builds).
+                            <span class="mx-1.5 text-stone-300">|</span>
+                            <strong>Cloud-Only API Nodes:</strong> Wan 2.5–3.0, Kling 3.0/4.0, Seedance 2.5, Veo 3.1/4, Runway.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 16 GB VRAM + 128 GB DDR4 HARDWARE & QUANTIZATION FIT -->
+        <section id="hardware" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Hardware Architecture Analysis</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Why Your 128 GB DDR4 Is an Advantage, Not a Bottleneck</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Unlike autoregressive LLMs, video diffusion in ComfyUI uses <strong>Dynamic VRAM</strong> paging. ComfyUI runs the 15–32 GB text encoder once, <strong>evicts it into your 128 GB DDR4</strong>, and keeps active quantized denoising weights inside your 16 GB GPU. Because PCIe transfer rates (~16 GB/s on PCIe 4.0 x8) cap streaming before DDR4 bandwidth (~25+ GB/s) does, DDR4 vs. DDR5 is rarely your bottleneck—<strong>spilling active denoising weights into <code>lowvram</code> layer-patching is</strong>.
+                </p>
+            </div>
+
+            <!-- Interactive GPU Class Selector & Quantization Advisor -->
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-100">
+                    <div>
+                        <h3 class="text-base font-bold text-stone-900">1. Select Your Exact 16 GB GPU Generation</h3>
+                        <p class="text-xs text-stone-500">Different GPU architectures accelerate different quantized math in hardware; picking the wrong format triggers slow software emulation.</p>
+                    </div>
+                    <select id="gpu-selector" class="bg-stone-50 border border-stone-300 text-stone-900 text-sm rounded-lg focus:ring-teal-500 focus:border-teal-500 p-2.5 font-semibold">
+                        <option value="rtx40" selected>NVIDIA RTX 40-Series (4060 Ti 16GB / 4070 Ti Super / 4080)</option>
+                        <option value="rtx50">NVIDIA RTX 50-Series (5060 Ti 16GB / 5070 Ti / 5080)</option>
+                        <option value="rtx30">NVIDIA RTX 30-Series (e.g., 3080 16GB Laptop)</option>
+                        <option value="amd">AMD Radeon 16GB (RDNA 3 / RDNA 4 via ROCm)</option>
+                    </select>
+                </div>
+
+                <div id="gpu-recommendation-box" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Two Charts Side-by-Side: Dynamic VRAM Split + Reported Wall Times -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Memory Residency Breakdown -->
+                <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="text-base font-bold text-stone-900">Dynamic VRAM vs. 128 GB DDR4 Residency</h3>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700">Zero Pagefile Thrash</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mb-3">
+                            How ComfyUI partitions massive multi-component video pipelines across your <strong>16 GB GPU</strong> (active denoising + VAE) and <strong>128 GB DDR4</strong> (evicted encoders + standby MoE experts). On 32 GB RAM PCs, failing to evict MiniMax H3's Qwen3-VL encoder turned a 12.3 min render into a 90+ min hang.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="memorySplitChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Reported 16 GB Wall-Clock Render Times -->
+                <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="text-base font-bold text-stone-900">Reported 16 GB Render Times &amp; Spillover Penalty</h3>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">Lower = Faster</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mb-3">
+                            Community-reported wall-clock timings on 16 GB cards (note: hardware &amp; resolutions vary across reports). Notice the <strong>Golden Rule</strong>: when LTX-2.3 spilled into <code>lowvram</code> layer patching, render time doubled from <strong>3.8 min to 7.7 min</strong>.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="benchmarkChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE 5-PART COMFYUI SPEED & MEMORY OPTIMIZATION STACK -->
+        <section id="speed" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Configuration Checklist</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">The 5-Part Speed &amp; Stability Stack for 16 GB Cards</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    The difference between a 3-minute render and a 45-minute OOM stall on 16 GB VRAM comes down to five concrete ComfyUI settings. Toggle each optimization below to inspect its exact parameters, community-measured speedup, and quality caveats.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 space-y-3" id="optimization-list">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Interactive Summary Impact Card -->
+                <div class="lg:col-span-4 bg-white rounded-xl border border-stone-200 p-5 shadow-sm sticky top-20 space-y-4">
+                    <h3 class="text-base font-bold text-stone-900">Active Stack Impact Summary</h3>
+                    <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 text-center">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Estimated Effective Acceleration</div>
+                        <div id="speed-multiplier-display" class="text-3xl font-extrabold text-teal-900 mt-1">~7.5× Faster</div>
+                        <div id="speed-status-sub" class="text-xs text-teal-700 mt-1">All 5 optimizations active (recommended baseline)</div>
+                    </div>
+                    <div class="space-y-2 text-xs text-stone-600">
+                        <div class="flex justify-between py-1.5 border-b border-stone-100">
+                            <span>OOM Risk at VAE Decode:</span>
+                            <span id="oom-risk-badge" class="font-bold text-teal-700">Low (Protected)</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-stone-100">
+                            <span>Visual Fidelity Profile:</span>
+                            <span id="fidelity-badge" class="font-bold text-stone-900">High (Tuned Thresholds)</span>
+                        </div>
+                        <div class="flex justify-between py-1.5">
+                            <span>128 GB RAM + SSD Bonus:</span>
+                            <span class="font-bold text-stone-900">LoRA Training Capable</span>
+                        </div>
+                    </div>
+                    <div class="bg-stone-50 rounded-lg p-3 text-xs text-stone-600 border border-stone-200">
+                        <strong>Bonus Tip (Local LoRA Training):</strong> With 16 GB VRAM + 128 GB RAM + large SSD, you can train Wan 2.2 LoRAs via <code>musubi-tuner</code> block swapping (~4 MB/caption cache) and LTX-2 LoRAs via AI-Toolkit (budget ~376 MB/caption, or ~100 GB SSD for 277 clips).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ACTIONABLE 3-MODEL STARTER STACK BLUEPRINT -->
+        <section id="starter" class="scroll-mt-20 space-y-6 pt-4 border-t border-stone-200 pb-12">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Action Plan</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Your Recommended 3-Model ComfyUI Starter Stack</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base leading-relaxed">
+                    Because you already run ComfyUI for still images and have plenty of SSD space, avoid downloading a dozen overlapping checkpoints. Build a focused three-model toolkit—and leverage the highest-leverage workflow of late 2026: <strong>generating your keyframe still first</strong> (with FLUX.2, Z-Image Turbo, or Qwen-Image-2.1) and animating it via Image-to-Video.
+                </p>
+            </div>
+
+            <!-- Interactive Project Goal Selector -->
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-stone-500 mr-2">Select Your Primary Project Goal:</span>
+                    <button onclick="selectBlueprint('allround')" id="bp-btn-allround" class="bp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-600 text-white transition">Balanced Daily Creator (Recommended)</button>
+                    <button onclick="selectBlueprint('dialogue')" id="bp-btn-dialogue" class="bp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Talking Avatars &amp; Lip-Sync Dialogue</button>
+                    <button onclick="selectBlueprint('commercial')" id="bp-btn-commercial" class="bp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">100% Commercial / MIT / Apache 2.0 Safe</button>
+                </div>
+
+                <div id="blueprint-content" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div>
+                <strong class="text-stone-200">Local ComfyUI Video Generation Playbook (Late-2026)</strong> • Synthesized for 16 GB VRAM / 128 GB DDR4 Workstations.
+            </div>
+            <div>
+                Always verify Hugging Face repo hashes, PyTorch CUDA 13.0 compatibility, and territorial license terms before deployment.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const modelsData = [
+            {
+                id: 'wan22',
+                name: 'Wan 2.2 (A14B MoE)',
+                vendor: 'Alibaba (Jul 2025 + 2026 Spin-offs)',
+                badge: 'Best Support',
+                badgeColor: 'bg-teal-100 text-teal-800',
+                license: 'Apache 2.0 (Unrestricted Global)',
+                licenseSafe: true,
+                hasAudio: false,
+                isLong: false,
+                nativeCap: '720p Silent (81 frames / ~5s standard)',
+                recommendedBuild: 'Wan 2.2 14B I2V/T2V GGUF Q4_K_M or Q5_K_M + LightX2V 4-Step LoRA + Slow-Mo Fix LoRA',
+                encoder: 'UMT5-XXL (Uncensored / No refusal alignment, sits in DDR4)',
+                strengths: 'Unrivaled ComfyUI ecosystem (>9M Comfy-Org downloads), MoE design keeps only 14B active in VRAM while 14B sits in DDR4, Fun Camera/Control/VACE, Wan-Animate-2, SVI 2.0 Pro.',
+                caveats: 'Silent output only; 4-step LightX2V can cause slow-mo drift on I2V without Slow-Mo Fix LoRA and ModelSamplingSD3 shift (5 for I2V, 8 for T2V).',
+                scores: [10, 4, 8, 10, 9]
+            },
+            {
+                id: 'ltx25',
+                name: 'LTX-2.5 (22B Audio-Video)',
+                vendor: 'LTX / Lightricks Spinoff (Aug 2026)',
+                badge: 'Best Future & Studio VFX',
+                badgeColor: 'bg-indigo-100 text-indigo-800',
+                license: 'LTX-2.x Community (<$10M ARR Global)',
+                licenseSafe: true,
+                hasAudio: true,
+                isLong: true,
+                nativeCap: 'Joint 48 kHz Stereo Audio + Video, Multi-Shot, 2x Upscale to 1920x1088 / 4K HDR',
+                recommendedBuild: 'LTX-2.5 Distilled GGUF Q4_K_M (or Q3_K_M) + Gemma 4 INT8 (or Heretic uncensored) + 2x Spatial Upscaler',
+                encoder: 'Custom Gemma 4 12B (15–26 GB; evicted to DDR4 after encoding)',
+                strengths: 'Native multi-shot continuity, synchronized 48 kHz stereo audio, DFR decoder, IC-LoRAs (camera, depth, pose, Video Editing, AlphaGen mattes), strong forward momentum.',
+                caveats: 'Complex multi-action prompt adherence trails MiniMax H3; stock Gemma 4 softens sensitive prompts (use Heretic checkpoint); LTX-2.3 FP8 remains a lighter 16 GB fallback.',
+                scores: [8, 10, 8, 8, 8]
+            },
+            {
+                id: 'minimaxh3',
+                name: 'MiniMax H3 (33.1B Omni)',
+                vendor: 'MiniMax (Aug 2026)',
+                badge: 'Omni-Modal King (Geo-Restricted)',
+                badgeColor: 'bg-rose-100 text-rose-800',
+                license: 'Excluded in US, EU, UK, South Korea',
+                licenseSafe: false,
+                hasAudio: true,
+                isLong: false,
+                nativeCap: '768px short edge (~1 MP), 5–15s @ 24 fps + 32 kHz Stereo Audio (11 languages)',
+                recommendedBuild: 'H3 Pruned INT8 / Q4 GGUF + Qwen3-VL nvfp4_awq + 8-Step Turbo (Outside excluded regions)',
+                encoder: '32B Qwen3-VL (Must evict to DDR4 or render stalls for 90+ min)',
+                strengths: 'Top open-weight Elo (1184); FL2VA & Ref2VA accept up to 9 images + 3 videos + 3 audio files (12 total) in one pass; unmatched prompt adherence.',
+                caveats: 'ILLEGAL/UNAUTHORIZED to self-host in US, EU, UK & South Korea; capped at ~1 MP (2K upscaler withheld); Video VAE softens distant faces; requires strict 3-field prompts.',
+                scores: [7, 9, 10, 2, 6]
+            },
+            {
+                id: 'kandinsky6',
+                name: 'Kandinsky 6.0 (Lite 3B / Pro 29B)',
+                vendor: 'Kandinsky Lab (Oct 2026)',
+                badge: 'MIT Audio-Video Dark Horse',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                license: 'MIT License (100% Unrestricted)',
+                licenseSafe: true,
+                hasAudio: true,
+                isLong: false,
+                nativeCap: '480p -> Built-in 2.25x SR to 1080p + 44.1 kHz Lip-Synced Speech (5s cap)',
+                recommendedBuild: 'Kandinsky 6.0 Lite (3B, 7.48 GB, 10-step PiFlow Distill) — Skip 19.3 GB Qwen Beautifier',
+                encoder: 'Skip optional Qwen3.5-9B Beautifier to save ~20 GB RAM overhead',
+                strengths: 'Only native synchronized 44.1 kHz audio + speech-tag lip-sync model under a pure MIT license; Lite 3B fits 16 GB effortlessly with 1080p super-resolution.',
+                caveats: '5-second native clip cap; Lite handles 1–3 simultaneous sound sources best; relies on custom nodes (kandinsky6); 29B Pro 16 GB preset lacks broad verification.',
+                scores: [6, 8, 6, 10, 9]
+            },
+            {
+                id: 'hunyuan15',
+                name: 'HunyuanVideo 1.5 (8.3B)',
+                vendor: 'Tencent (Nov 2025)',
+                badge: 'Lightweight Cinematic Motion',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                license: 'Excluded in EU, UK, South Korea (US OK)',
+                licenseSafe: false,
+                hasAudio: false,
+                isLong: false,
+                nativeCap: '480p / 720p + Fast Few-Step 1080p Super-Resolution (Silent)',
+                recommendedBuild: 'HunyuanVideo 1.5 8.3B FP8 / GGUF + 1080p SR Network',
+                encoder: 'Lightweight dual-encoder stack (official min 14 GB VRAM)',
+                strengths: 'Official 14 GB VRAM minimum; strong motion physics, natural lighting transitions, legible EN/ZH in-video text, HY-OmniWeaving unified editing.',
+                caveats: 'Silent only; much smaller community LoRA ecosystem than Wan 2.2; no open HunyuanVideo 2.0 successor; excluded in EU, UK, and South Korea.',
+                scores: [7, 4, 7, 5, 9]
+            },
+            {
+                id: 'longcat16',
+                name: 'LongCat-Video-Avatar 1.6',
+                vendor: 'Meituan (2026)',
+                badge: '5+ Min Talking Avatars',
+                badgeColor: 'bg-sky-100 text-sky-800',
+                license: 'MIT License (100% Unrestricted)',
+                licenseSafe: true,
+                hasAudio: true,
+                isLong: true,
+                nativeCap: '5+ Minutes Continuous Lip-Synced Video via Cross-Chunk Latent Stitching',
+                recommendedBuild: 'LongCat-Video-Avatar 1.6 FP8 (12 GB+ VRAM path) + Whisper Large V3 + SAM 3.1',
+                encoder: 'Audio-driven (Whisper Large V3 + SAM 3.1 two-speaker masking)',
+                strengths: 'Shatters the 5–15s video ceiling with zero drift over 5+ minutes; native ComfyUI support (PR #17831) + WanVideoWrapper compatibility; MIT licensed.',
+                caveats: 'Specialized for talking presenters and two-speaker dialogue rather than general action/landscape T2V.',
+                scores: [8, 8, 7, 10, 8]
+            }
+        ];
+
+        const gpuProfiles = {
+            rtx40: {
+                title: 'NVIDIA RTX 40-Series (Ada Lovelace — 16 GB)',
+                native: 'FP8 Scaled (~1.7–2× speedup, ~40% VRAM savings), INT8 ConvRot (w/ CUDA 13), and GGUF Q4_K_M / Q5_K_M.',
+                avoid: 'Avoid NVFP4 diffusion weights (slow software emulation on Ada), EXCEPT Qwen3-VL nvfp4_awq encoder which runs efficiently on any GPU.',
+                builds: 'Wan 2.2 14B GGUF Q4_K_M/Q5_K_M • LTX-2.5 GGUF Q4_K_M • LTX-2.3 Kijai FP8 • Kandinsky 6.0 Lite FP16/FP8'
+            },
+            rtx50: {
+                title: 'NVIDIA RTX 50-Series (Blackwell — 16 GB)',
+                native: 'NVFP4 (2.5–3× speedup, ~60% VRAM savings) and FP8 Scaled.',
+                avoid: 'Must run PyTorch built for CUDA 13.0+ or NVFP4 falls back to slow paths.',
+                builds: 'LTX-2.5 NVFP4 / GGUF Q4_K_M • Wan 2.2 FP8 Scaled • Kandinsky 6.0 Lite • LongCat 1.6 FP8'
+            },
+            rtx30: {
+                title: 'NVIDIA RTX 30-Series (Ampere — 16 GB Laptop)',
+                native: 'GGUF Q4_K_M, INT8 ConvRot, and MXFP8 (block-32).',
+                avoid: 'Lacks hardware FP8 scaled matmul and NVFP4; use Kijai MXFP8 for LTX-2.3 instead of standard FP8.',
+                builds: 'Wan 2.2 GGUF Q4_K_M • LTX-2.3 MXFP8 • LTX-2.5 GGUF Q3_K_M / Q4_K_M • Kandinsky 6.0 Lite'
+            },
+            amd: {
+                title: 'AMD Radeon 16 GB (RDNA 3 / RDNA 4)',
+                native: 'FP16 / GGUF via ROCm ComfyUI or WanGP low-VRAM web UI.',
+                avoid: 'No CUDA, SageAttention, or NVFP4 support; stick to standard PyTorch SDPA / FlashAttention ROCm paths.',
+                builds: 'Wan 2.2 5B / 14B GGUF in ComfyUI ROCm • WanGP for multi-model low-VRAM orchestration'
+            }
+        };
+
+        const optimizations = [
+            {
+                id: 'opt1',
+                title: '1. Update ComfyUI (≥ v0.44.0) & PyTorch to CUDA 13.0',
+                gain: 'Up to 4× on 40/50-series',
+                factor: 2.0,
+                defaultOn: true,
+                desc: 'Native core nodes for Wan 2.2, LTX-2.5, and LongCat require recent ComfyUI builds. On NVIDIA 40/50-series cards, moving from CUDA 12.6 to CUDA 13.0 unlocks native INT8/FP8/NVFP4 kernels (one 4080 Super user cut a 5s 1MP render from 20–60 min down to ~5 min).'
+            },
+            {
+                id: 'opt2',
+                title: '2. Use Distilled Step LoRAs (4–8 Steps @ CFG 1.0)',
+                gain: '3.5×–5× Fewer Steps',
+                factor: 2.5,
+                defaultOn: true,
+                desc: 'Use LightX2V 4-step LoRAs (2 high-noise + 2 low-noise steps, CFG 1.0) + Slow-Mo Fix LoRA on Wan 2.2, and the 8-step distilled checkpoint (CFG 1.0) on LTX-2.5. Avoid over-compressing to 4 steps on audio-video models where 8 steps preserves facial identity.'
+            },
+            {
+                id: 'opt3',
+                title: '3. Enable SageAttention (--use-sage-attention)',
+                gain: '+20–30% Speedup',
+                factor: 1.25,
+                defaultOn: true,
+                desc: 'Installing Triton + SageAttention accelerates DiT self/cross-attention by 20–30% with virtually zero visual loss. (Tip: test against Comfy Kitchen attention on 40/50-series and check compatibility if loading int8_convrot weights).'
+            },
+            {
+                id: 'opt4',
+                title: '4. Layer Conservative TeaCache / EasyCache',
+                gain: '+1.5× Speedup',
+                factor: 1.35,
+                defaultOn: true,
+                desc: 'Skips redundant transformer computations across adjacent denoising steps. Keep thresholds conservative (e.g., 0.3 reuse threshold between 0.2 start and 0.9 end) because aggressive defaults wash out fine motion detail.'
+            },
+            {
+                id: 'opt5',
+                title: '5. Protect VAE Decode (--reserve-vram 1.5 + Tiled VAE)',
+                gain: 'Prevents Late OOM Crashes',
+                factor: 1.0,
+                defaultOn: true,
+                desc: 'On 16 GB cards, late-stage 3D Video VAE decoding is the #1 cause of out-of-memory failures after denoising completes. Launching with --reserve-vram 1.5 and enabling Tiled VAE decoding eliminates end-of-render crashes.'
+            }
+        ];
+
+        const blueprints = {
+            allround: [
+                {
+                    slot: 'Slot 1 • Everyday Workhorse',
+                    model: 'Wan 2.2 14B I2V (GGUF Q4_K_M)',
+                    license: 'Apache 2.0',
+                    workflow: 'Generate your hero keyframe in FLUX.2 / Z-Image Turbo / Qwen-Image-2.1 first, then animate at 832×480 (81 frames) with LightX2V 4-Step + Slow-Mo Fix LoRA. Layer Fun Camera or Fun VACE as needed.'
+                },
+                {
+                    slot: 'Slot 2 • Audio-Video & Multi-Shot',
+                    model: 'LTX-2.5 Distilled (GGUF Q4_K_M)',
+                    license: 'LTX Community (<$10M ARR)',
+                    workflow: 'Pair with Gemma 4 INT8 (or Heretic uncensored). Run Stage 1 at 960×544 (121 frames = 5s, 8 steps, CFG 1) into the 2× spatial upscaler (1920×1088) for synchronized 48 kHz audio and multi-shot cuts. Keep the 5 GB prompt enhancer OFF.'
+                },
+                {
+                    slot: 'Slot 3 • Fast MIT Lip-Sync Specialist',
+                    model: 'Kandinsky 6.0 Lite (3B Distilled)',
+                    license: 'MIT License',
+                    workflow: '7.48 GB transformer runs in 10 PiFlow steps with built-in 2.25× upscaling to 1080p and speech-tagged 44.1 kHz lip-sync. Bypass the optional 19.3 GB Qwen Beautifier node.'
+                }
+            ],
+            dialogue: [
+                {
+                    slot: 'Slot 1 • Long-Form Talking Presenter',
+                    model: 'LongCat-Video-Avatar 1.6 (FP8)',
+                    license: 'MIT License',
+                    workflow: 'Feed a portrait still + voice track (with Whisper Large V3 & SAM 3.1 masks for two-speaker conversations) to generate 5+ minutes of continuous lip-synced video without drift.'
+                },
+                {
+                    slot: 'Slot 2 • Cinematic Multi-Shot Dialogue',
+                    model: 'LTX-2.5 Distilled (GGUF Q4_K_M)',
+                    license: 'LTX Community (<$10M ARR)',
+                    workflow: 'Use native multi-shot prompting to cut between speakers and reaction shots while preserving voice timbre, room acoustics, and lighting across cuts.'
+                },
+                {
+                    slot: 'Slot 3 • Quick Speech-Tagged Clips',
+                    model: 'Kandinsky 6.0 Lite (3B Distilled)',
+                    license: 'MIT License',
+                    workflow: 'Wrap dialogue in speech tags for tight 44.1 kHz phoneme alignment and 1080p super-resolution under a pure MIT license.'
+                }
+            ],
+            commercial: [
+                {
+                    slot: 'Slot 1 • Permissive Silent I2V/T2V',
+                    model: 'Wan 2.2 14B (Apache 2.0)',
+                    license: 'Apache 2.0 (Zero Caps)',
+                    workflow: 'Zero revenue caps, zero territorial blocks, and massive LoRA/VACE/ControlNet support. Ideal for commercial client B-roll, product animation, and character replacement (Wan-Animate-2).'
+                },
+                {
+                    slot: 'Slot 2 • Permissive Audio-Video',
+                    model: 'Kandinsky 6.0 Lite (3B MIT)',
+                    license: 'MIT License (Zero Caps)',
+                    workflow: '100% MIT licensed joint audio-video generation with 1080p super-resolution—no revenue thresholds or territorial exclusions.'
+                },
+                {
+                    slot: 'Slot 3 • Studio Finishing (<$10M ARR)',
+                    model: 'LTX-2.5 Distilled (GGUF Q4_K_M)',
+                    license: 'LTX Community (<$10M ARR)',
+                    workflow: 'Worldwide commercial rights up to $10M annual revenue (keep provenance/watermark metadata intact) for 4K HDR finishing, AlphaGen mattes, and multi-shot sequences.'
+                }
+            ]
+        };
+
+        let activeFilter = 'all';
+        let selectedModelId = 'wan22';
+        let visibleRadarModels = ['wan22', 'ltx25', 'minimaxh3', 'kandinsky6'];
+        let radarChartInstance = null;
+
+        function wrapLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(w => {
+                if ((current + ' ' + w).trim().length <= maxLen) {
+                    current = (current + ' ' + w).trim();
+                } else {
+                    if (current) lines.push(current);
+                    current = w;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderModelCards() {
+            const grid = document.getElementById('model-cards-grid');
+            const filtered = modelsData.filter(m => {
+                if (activeFilter === 'audio') return m.hasAudio;
+                if (activeFilter === 'global') return m.licenseSafe;
+                if (activeFilter === 'long') return m.isLong;
+                return true;
+            });
+
+            grid.innerHTML = filtered.map(m => {
+                const isSelected = m.id === selectedModelId;
+                return `
+                    <div onclick="selectModel('${m.id}')" class="cursor-pointer rounded-xl border p-4 transition ${isSelected ? 'bg-teal-50/60 border-teal-500 ring-2 ring-teal-500/20' : 'bg-white border-stone-200 hover:border-teal-300'}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${m.badgeColor}">${m.badge}</span>
+                                <h4 class="text-base font-bold text-stone-900 mt-2">${m.name}</h4>
+                                <p class="text-xs text-stone-500">${m.vendor}</p>
+                            </div>
+                            <span class="text-xs font-semibold ${m.hasAudio ? 'text-teal-700' : 'text-stone-400'}">${m.hasAudio ? '🔊 Audio+Video' : '🔇 Silent'}</span>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-xs">
+                            <span class="${m.licenseSafe ? 'text-emerald-700 font-medium' : 'text-rose-700 font-semibold'}">${m.license}</span>
+                            <span class="text-teal-700 font-semibold">Inspect →</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderModelDetail();
+        }
+
+        function selectModel(id) {
+            selectedModelId = id;
+            renderModelCards();
+        }
+
+        function renderModelDetail() {
+            const m = modelsData.find(x => x.id === selectedModelId) || modelsData[0];
+            const panel = document.getElementById('model-detail-panel');
+            panel.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-700">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-teal-400 font-bold">Selected Architecture Deep-Dive</span>
+                        <h4 class="text-lg font-bold text-white mt-0.5">${m.name}</h4>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-stone-800 border border-stone-600 text-stone-200 font-medium">${m.nativeCap}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3 text-xs leading-relaxed">
+                    <div>
+                        <div class="text-stone-400 font-semibold uppercase tracking-wider text-[11px]">Recommended 16 GB Build</div>
+                        <p class="text-teal-300 font-medium mt-1">${m.recommendedBuild}</p>
+                        <div class="text-stone-400 font-semibold uppercase tracking-wider text-[11px] mt-3">Text / Conditioning Encoder</div>
+                        <p class="text-stone-200 mt-1">${m.encoder}</p>
+                    </div>
+                    <div>
+                        <div class="text-stone-400 font-semibold uppercase tracking-wider text-[11px]">Key Strengths</div>
+                        <p class="text-stone-200 mt-1">${m.strengths}</p>
+                        <div class="text-amber-400 font-semibold uppercase tracking-wider text-[11px] mt-3">Caveats &amp; Pitfalls</div>
+                        <p class="text-stone-300 mt-1">${m.caveats}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initRadarChart() {
+            const ctx = document.getElementById('modelRadarChart').getContext('2d');
+            const palette = {
+                wan22: { border: '#0d9488', bg: 'rgba(13, 148, 136, 0.16)' },
+                ltx25: { border: '#4f46e5', bg: 'rgba(79, 70, 229, 0.16)' },
+                minimaxh3: { border: '#e11d48', bg: 'rgba(225, 29, 72, 0.14)' },
+                kandinsky6: { border: '#059669', bg: 'rgba(5, 150, 105, 0.14)' },
+                hunyuan15: { border: '#d97706', bg: 'rgba(217, 119, 6, 0.14)' },
+                longcat16: { border: '#0284c7', bg: 'rgba(2, 132, 199, 0.14)' }
+            };
+
+            const datasets = modelsData
+                .filter(m => visibleRadarModels.includes(m.id))
+                .map(m => ({
+                    label: m.name.split(' (')[0],
+                    data: m.scores,
+                    borderColor: palette[m.id].border,
+                    backgroundColor: palette[m.id].bg,
+                    borderWidth: 2,
+                    pointRadius: 3
+                }));
+
+            if (radarChartInstance) radarChartInstance.destroy();
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        wrapLabel('ComfyUI Ecosystem'),
+                        wrapLabel('Audio & Multi-Shot'),
+                        wrapLabel('Ref & Prompt Control'),
+                        wrapLabel('Global License Freedom'),
+                        wrapLabel('16 GB VRAM Fit')
+                    ],
+                    datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            ticks: { stepSize: 2, display: false },
+                            pointLabels: { font: { size: 11, weight: '600' }, color: '#44403c' },
+                            grid: { color: '#e7e5e4' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}: ${ctx.raw}/10`
+                            }
+                        }
+                    }
+                }
+            });
+
+            const toggleWrap = document.getElementById('radar-toggles');
+            toggleWrap.innerHTML = modelsData.map(m => {
+                const active = visibleRadarModels.includes(m.id);
+                return `<button onclick="toggleRadarModel('${m.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${active ? 'bg-stone-800 text-white border-stone-800' : 'bg-stone-100 text-stone-500 border-stone-200 hover:bg-stone-200'}">${m.name.split(' (')[0]}</button>`;
+            }).join('');
+        }
+
+        function toggleRadarModel(id) {
+            if (visibleRadarModels.includes(id)) {
+                if (visibleRadarModels.length > 1) {
+                    visibleRadarModels = visibleRadarModels.filter(x => x !== id);
+                }
+            } else {
+                visibleRadarModels.push(id);
+            }
+            initRadarChart();
+        }
+
+        function renderGpuProfile(key) {
+            const p = gpuProfiles[key];
+            const box = document.getElementById('gpu-recommendation-box');
+            box.innerHTML = `
+                <div class="bg-teal-50/70 border border-teal-200 rounded-lg p-3.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-teal-800">Best Native Precision Formats</div>
+                    <p class="text-xs text-stone-800 mt-1.5 leading-relaxed font-medium">${p.native}</p>
+                </div>
+                <div class="bg-rose-50/70 border border-rose-200 rounded-lg p-3.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-rose-800">Formats to Avoid / Caveats</div>
+                    <p class="text-xs text-stone-800 mt-1.5 leading-relaxed">${p.avoid}</p>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 rounded-lg p-3.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-stone-700">Recommended 16 GB Builds</div>
+                    <p class="text-xs text-stone-800 mt-1.5 leading-relaxed font-medium">${p.builds}</p>
+                </div>
+            `;
+        }
+
+        function initMemorySplitChart() {
+            const ctx = document.getElementById('memorySplitChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        wrapLabel('Wan 2.2 A14B (Q4 MoE)'),
+                        wrapLabel('LTX-2.5 22B (Q4 + Gemma 4)'),
+                        wrapLabel('MiniMax H3 33B (INT8 + Qwen3-VL)'),
+                        wrapLabel('Kandinsky 6.0 Lite (3B)')
+                    ],
+                    datasets: [
+                        {
+                            label: 'Active 16 GB VRAM (DiT + VAE + Reserve)',
+                            data: [11.5, 13.2, 14.5, 8.5],
+                            backgroundColor: '#0d9488'
+                        },
+                        {
+                            label: 'Pinned in 128 GB DDR4 (Evicted Encoder + Standby Expert)',
+                            data: [18.5, 22.0, 26.0, 4.0],
+                            backgroundColor: '#d97706'
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            title: { display: true, text: 'Approximate Footprint (GB)', font: { size: 11 } },
+                            grid: { color: '#f5f5f4' }
+                        },
+                        y: {
+                            stacked: true,
+                            ticks: { font: { size: 11, weight: '600' } }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}: ~${ctx.raw} GB`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initBenchmarkChart() {
+            const ctx = document.getElementById('benchmarkChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        wrapLabel('Wan 2.2 4-Step (5070 Ti, 480p 5s)'),
+                        wrapLabel('LTX-2.3 8-Step Clean (4060 Ti, 10s HD)'),
+                        wrapLabel('LTX-2.3 w/ lowvram Spill (4060 Ti, 10s)'),
+                        wrapLabel('MiniMax H3 INT8 CUDA 13 (4080S, 1MP 5s)'),
+                        wrapLabel('Wan 2.2 4-Step (4060 Ti, 640p 5s)')
+                    ],
+                    datasets: [{
+                        label: 'Reported Wall Time (Seconds)',
+                        data: [62, 226, 464, 300, 500],
+                        backgroundColor: ['#0d9488', '#4f46e5', '#e11d48', '#d97706', '#0f766e'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Seconds (Lower = Faster)', font: { size: 11 } },
+                            grid: { color: '#f5f5f4' }
+                        },
+                        x: {
+                            ticks: { font: { size: 10, weight: '600' } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `Reported Time: ${ctx.raw}s (~${(ctx.raw / 60).toFixed(1)} min)`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderOptimizations() {
+            const container = document.getElementById('optimization-list');
+            container.innerHTML = optimizations.map(opt => `
+                <label class="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-stone-200 shadow-sm cursor-pointer hover:border-teal-400 transition">
+                    <input type="checkbox" id="${opt.id}" ${opt.defaultOn ? 'checked' : ''} onchange="recalcSpeedStack()" class="mt-1 h-4 w-4 rounded border-stone-300 text-teal-600 focus:ring-teal-500">
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-stone-900">${opt.title}</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-700">${opt.gain}</span>
+                        </div>
+                        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${opt.desc}</p>
+                    </div>
+                </label>
+            `).join('');
+            recalcSpeedStack();
+        }
+
+        function recalcSpeedStack() {
+            let mult = 1.0;
+            let activeCount = 0;
+            let vaeProtected = false;
+            optimizations.forEach(opt => {
+                const cb = document.getElementById(opt.id);
+                if (cb && cb.checked) {
+                    activeCount++;
+                    mult *= opt.factor;
+                    if (opt.id === 'opt5') vaeProtected = true;
+                }
+            });
+
+            document.getElementById('speed-multiplier-display').textContent = `~${mult.toFixed(1)}× Faster`;
+            document.getElementById('speed-status-sub').textContent = `${activeCount} of 5 optimizations active`;
+            const oomBadge = document.getElementById('oom-risk-badge');
+            if (vaeProtected) {
+                oomBadge.textContent = 'Low (Protected)';
+                oomBadge.className = 'font-bold text-teal-700';
+            } else {
+                oomBadge.textContent = 'High (Enable Step 5!)';
+                oomBadge.className = 'font-bold text-rose-600';
+            }
+        }
+
+        function selectBlueprint(key) {
+            document.querySelectorAll('.bp-btn').forEach(btn => {
+                btn.className = 'bp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+            });
+            const activeBtn = document.getElementById(`bp-btn-${key}`);
+            if (activeBtn) {
+                activeBtn.className = 'bp-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-600 text-white transition';
+            }
+
+            const items = blueprints[key];
+            document.getElementById('blueprint-content').innerHTML = items.map(item => `
+                <div class="bg-stone-50 rounded-xl border border-stone-200 p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${item.slot}</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white border border-stone-200 text-stone-600 font-medium">${item.license}</span>
+                        </div>
+                        <h4 class="text-base font-bold text-stone-900 mt-2">${item.model}</h4>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">${item.workflow}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+                    });
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white transition';
+                    activeFilter = btn.dataset.filter;
+                    const firstMatch = modelsData.find(m => {
+                        if (activeFilter === 'audio') return m.hasAudio;
+                        if (activeFilter === 'global') return m.licenseSafe;
+                        if (activeFilter === 'long') return m.isLong;
+                        return true;
+                    });
+                    if (firstMatch) selectedModelId = firstMatch.id;
+                    renderModelCards();
+                });
+            });
+
+            document.getElementById('gpu-selector').addEventListener('change', e => {
+                renderGpuProfile(e.target.value);
+            });
+
+            renderModelCards();
+            initRadarChart();
+            renderGpuProfile('rtx40');
+            initMemorySplitChart();
+            initBenchmarkChart();
+            renderOptimizations();
+            selectBlueprint('allround');
+        });
+    </script>
+</body>
+</html>

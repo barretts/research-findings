@@ -1,0 +1,243 @@
+{
+  "prm_version": "1.0",
+  "manifest_id": "urn:prs1:example:open-weight-r4-illustrative",
+  "title": "ILLUSTRATIVE: deterministic single-turn generation with pinned open weights (all identifiers and digests are placeholders)",
+  "claimed_level": "R4",
+  "assessed_by": "self",
+  "deployment_class": "open-weight",
+  "temporal": {
+    "run_started_utc": "2026-11-16T18:00:00Z",
+    "run_ended_utc": "2026-11-16T18:00:42Z",
+    "manifest_created_utc": "2026-11-16T18:05:00Z",
+    "timezone_of_operator": "America/Los_Angeles"
+  },
+  "model": {
+    "models": [
+      {
+        "role": "primary",
+        "provider_or_hub": "huggingface",
+        "identifier": "example-org/example-model-8b-instruct",
+        "revision": "0123456789abcdef0123456789abcdef01234567",
+        "files": [
+          {
+            "path": "config.json",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 728
+          },
+          {
+            "path": "generation_config.json",
+            "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "bytes": 214
+          },
+          {
+            "path": "model-00001-of-00004.safetensors",
+            "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+            "bytes": 4976698672
+          },
+          {
+            "path": "model-00002-of-00004.safetensors",
+            "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+            "bytes": 4999802720
+          },
+          {
+            "path": "model-00003-of-00004.safetensors",
+            "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+            "bytes": 4915916176
+          },
+          {
+            "path": "model-00004-of-00004.safetensors",
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "bytes": 1168138808
+          }
+        ],
+        "tokenizer": {
+          "path": "model/tokenizer.json",
+          "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777"
+        },
+        "chat_template": {
+          "label": "tokenizer_config.json chat_template (as rendered)",
+          "path": "model/chat_template.jinja",
+          "digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888"
+        },
+        "quantization": "none (bf16)",
+        "archive": {
+          "url": "s3://example-archive/example-model-8b-instruct/0123456789abcdef0123456789abcdef01234567/",
+          "note": "Mirror kept in case the hub revision is deleted or gated."
+        },
+        "license": "example-license-1.0"
+      }
+    ]
+  },
+  "inference": {
+    "calls_share_configuration": true,
+    "default_configuration": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 50,
+      "min_p": 0.0,
+      "repetition_penalty": 1.0,
+      "seed": 4207,
+      "max_output_tokens": 2048,
+      "stop_sequences": [],
+      "reasoning": {
+        "mode": "off",
+        "effort_source": "explicit"
+      },
+      "unset_parameters_are": "engine-default",
+      "fast_mode": false
+    },
+    "engine": {
+      "name": "vllm",
+      "version": "0.0.0-example",
+      "commit": "89abcdef0123456789abcdef0123456789abcdef",
+      "container_image": {
+        "label": "engine image",
+        "url": "registry.example.org/vllm@sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+      },
+      "launch_command": "vllm serve /models/example-model-8b-instruct --dtype bfloat16 --tensor-parallel-size 1 --max-model-len 8192 --seed 4207 --no-enable-prefix-caching --max-num-seqs 1",
+      "dtype": "bfloat16",
+      "kv_cache_dtype": "auto",
+      "attention_backend": "FLASH_ATTN",
+      "tensor_parallel": 1,
+      "pipeline_parallel": 1,
+      "max_model_len": 8192,
+      "max_batch_size": 1,
+      "batch_invariant": true,
+      "prefix_caching": false,
+      "chunked_prefill": false,
+      "speculative_decoding": "none",
+      "env_vars": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "PYTHONHASHSEED": "0"
+      },
+      "deterministic_flags": [
+        "single-request batch (max-num-seqs 1)",
+        "prefix caching disabled",
+        "fixed seed"
+      ]
+    },
+    "hardware": {
+      "accelerator": "NVIDIA H100 80GB SXM",
+      "count": 1,
+      "driver_version": "000.00.00-example",
+      "cuda_or_rocm_version": "CUDA 00.0-example",
+      "cpu": "example x86_64",
+      "host_os": "Ubuntu 24.04 (kernel 6.8)"
+    }
+  },
+  "context": {
+    "system_prompts": [
+      {
+        "label": "system",
+        "inline": "You are a helpful assistant.",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "product_injected_context_known": true,
+    "instruction_files": [],
+    "tools_offered": [],
+    "prompt_caching": {
+      "enabled": false
+    }
+  },
+  "environment": {
+    "container_image": {
+      "label": "client image",
+      "url": "registry.example.org/client@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "os": "Ubuntu 24.04",
+    "architecture": "x86_64",
+    "runtimes": {
+      "python": "3.12.0-example"
+    },
+    "network_policy": "none (offline)",
+    "locale": "C.UTF-8",
+    "timezone": "UTC",
+    "clock_frozen": true,
+    "initial_filesystem": {
+      "label": "working directory file manifest",
+      "path": "env/fs-manifest.txt",
+      "digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  "interaction": {
+    "transcript": {
+      "path": "transcript.jsonl",
+      "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "transcript_completeness": "complete",
+    "human_turn_count": 1,
+    "session_prior_turns": 0,
+    "human_interventions": [],
+    "permission_approvals": 0
+  },
+  "tool_io": {
+    "recorded": true,
+    "replay_supported": true
+  },
+  "attempts": {
+    "total_attempts": 5,
+    "attempt_ids": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5"
+    ],
+    "selection_method": "only-attempt",
+    "variance_summary": "5 re-executions on the declared stack produced byte-identical output (digest below)."
+  },
+  "post_processing": {
+    "human_edits": false
+  },
+  "outputs": [
+    {
+      "name": "completion.txt",
+      "content": {
+        "path": "outputs/completion.txt",
+        "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "bytes": 5120
+      },
+      "is_raw_model_output": true,
+      "readable_source_available": true
+    }
+  ],
+  "accounting": {
+    "model_calls": 1,
+    "input_tokens": 512,
+    "output_tokens": 1400,
+    "wall_clock_seconds": 42
+  },
+  "evaluation": {
+    "acceptance_criteria": "Byte-identical completion digest across re-executions",
+    "method": "sha256 comparison",
+    "independent": false
+  },
+  "operator": {
+    "name": "Example Operator",
+    "affiliation": "independent",
+    "conflict_of_interest": "none",
+    "access_tier": "self-hosted"
+  },
+  "disclosure_gaps": [],
+  "signature": {
+    "method": "sigstore",
+    "bundle_digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "signature_ref": "bundle.sigstore.json"
+  },
+  "harness": {
+    "name": "custom-python-client",
+    "version": "0.0.0-example (git 0123abcd)",
+    "surface": "headless",
+    "invocation": "python3 run.py --endpoint http://127.0.0.1:8000/v1 --prompt context/prompt.txt --seed 4207",
+    "permission_mode": "n/a (no tools)",
+    "orchestration": {
+      "mode": "single-agent",
+      "total_agents_spawned": 1
+    },
+    "stop_condition": "single completion; stop at max_output_tokens or EOS",
+    "budget_limits": "none"
+  }
+}

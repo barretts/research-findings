@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Reel Lip-Sync and Dance Workflows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f6f5; --surface2:#eef2f0; --ink:#13181c; --muted:#5b676f; --line:#dde3e0;
+  --teal:#0a7a68; --teal-bg:#e6f4f1; --amber:#9a6206; --amber-bg:#fdf3e0; --red:#9b2c2c; --red-bg:#fdecec;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101315; --surface:#171c1f; --surface2:#1e2427; --ink:#eef2f0; --muted:#9aa8ad; --line:#2a3236; --teal:#3ec9b2; --teal-bg:#14332e; --amber:#f0b85a; --amber-bg:#332a14; --red:#ff9a9a; --red-bg:#331d1d; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 64px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.02em}
+/* header */
+.top{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-family:Newsreader,Georgia,serif;font-size:clamp(2.1rem,5vw,3.4rem);line-height:.95;letter-spacing:-.02em;margin:12px 0 14px;max-width:14ch}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0}
+.specbar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.86rem}
+.spec b{font-weight:600}
+/* verdict */
+.verdict{margin:28px 0 0;background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
+@media (prefers-color-scheme: dark){.verdict{background:#eef2f0;color:#101315}}
+.verdict h2{margin:0 0 8px;font-size:1.25rem;line-height:1.2}
+.verdict p{margin:0;opacity:.92;max-width:68ch}
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:640px){.verdict-grid{grid-template-columns:1fr}}
+.vbox{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px}
+@media (prefers-color-scheme: dark){.vbox{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.12)}}
+.vbox strong{display:block;margin-bottom:4px}
+.vbox span{font-size:.93rem;opacity:.9}
+/* sections */
+section{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--teal);font-weight:600}
+.sec-head h2{margin:0;font-size:1.45rem;letter-spacing:-.02em;line-height:1.1}
+.sec-head p{margin:0 0 0 auto;color:var(--muted);font-size:.92rem;text-align:right;max-width:36ch}
+@media(max-width:640px){.sec-head{flex-wrap:wrap}.sec-head p{text-align:left;margin:4px 0 0}}
+/* pipeline */
+.pipeline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px}
+@media(max-width:760px){.pipeline{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .n{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:1.02rem}
+.step p{margin:0;color:var(--muted);font-size:.93rem}
+.step code{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--surface2);padding:2px 5px;border-radius:5px;color:var(--ink)}
+.arrow{align-self:center;font-size:1.3rem;color:var(--muted)}
+.note{margin-top:14px;background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 25%, transparent);border-radius:12px;padding:14px 16px;font-size:.94rem}
+.note b{color:var(--amber)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid,.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.card.pick{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.badge{align-self:flex-start;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 8px;border-radius:999px;background:var(--teal-bg);color:var(--teal)}
+.badge.warn{background:var(--amber-bg);color:var(--amber)}
+.badge.grey{background:var(--surface2);color:var(--muted)}
+.card h3{margin:0;font-size:1.05rem;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.card ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--muted)}
+.card ul li::marker{color:var(--teal)}
+.meta{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:5px;font-size:.86rem}
+.meta div{display:flex;justify-content:space-between;gap:12px}
+.meta dt{color:var(--muted)} .meta dd{margin:0;font-weight:600;text-align:right}
+.card a.src{font-size:.86rem;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+/* sizing table as stacked rows */
+.rows{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.row{display:grid;grid-template-columns:1.1fr 1fr 1.4fr;gap:0}
+.row+.row{border-top:1px solid var(--line)}
+.row>div{padding:13px 15px;font-size:.93rem}
+.row.head{background:var(--surface);font-weight:600;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:640px){.row{grid-template-columns:1fr}.row.head{display:none}.row>div{padding:8px 15px}.row>div:first-child{padding-top:13px;font-weight:600}.row>div:last-child{padding-bottom:13px;color:var(--muted)}}
+/* steps list */
+ol.work{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:w}
+ol.work li{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+ol.work li::before{counter-increment:w;content:counter(w);flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+ol.work h3{margin:0 0 4px;font-size:1rem} ol.work p{margin:0;color:var(--muted);font-size:.93rem}
+/* two col prose */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h3{margin:0 0 10px;font-size:1rem}
+.panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.panel li+li{margin-top:6px}
+details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;display:flex;align-items:center}
+details p, details ul{color:var(--muted);font-size:.93rem}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.86rem}
+.sources{columns:2;column-gap:28px;font-size:.86rem}
+@media(max-width:640px){.sources{columns:1}}
+.sources a{word-break:break-all}
+.small{font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Research · 29 Nov 2026 · For your box</div>
+    <h1>Reel lip-sync &amp; dance workflows</h1>
+    <p class="lede">You asked if this is a solved thing. It is — just not in one node. On a 16&nbsp;GB card the working recipe is two stages in ComfyUI: <strong>dance first, lip-sync last.</strong> Everything below is sized for the setup you already run.</p>
+    <div class="specbar" aria-label="Your setup">
+      <span class="spec"><b>GPU</b> RTX 4060 Ti · 16GB VRAM</span>
+      <span class="spec"><b>RAM</b> 128GB</span>
+      <span class="spec"><b>ComfyUI</b> 0.46.0</span>
+      <span class="spec"><b>Current</b> MiniMax H3 FL2V int8 · 864×1152 · 12s</span>
+      <span class="spec"><b>Target</b> 9:16 reel · ~12s</span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <h2>The verdict — no single pack does both, and you don’t need one</h2>
+    <p>Research found no maintained ComfyUI workflow that reliably does pose-driven dance <em>and</em> audio lip-sync together in one graph at 9:16 on 16&nbsp;GB. The realistic pipeline chains them — and it reuses the H3 files you already own.</p>
+    <div class="verdict-grid">
+      <div class="vbox"><strong>Best dance fit → H3 Fun ControlNet Union</strong><span>Native ComfyUI, no custom nodes. Only ~4.3&nbsp;GB more to download. The “Ultimate 12GB” variant was tested at 11.3–11.6&nbsp;GB peak on a 3060 12GB — you have headroom. <span class="mono">Source: docs.comfy.org / Civitai</span></span></div>
+      <div class="vbox"><strong>Best lip-sync fit → LatentSync 1.6 Enhanced</strong><span>Sharpest open dubbing, applied after the dance render. Needs chunking on 16&nbsp;GB: set <b>chunk_frames 48</b>. MuseTalk 1.5 is the commercial-safe alternative (MIT). <span class="mono">Source: GuardSkill / GitHub</span></span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>The pipeline to build</h2><p>Lip-sync last — the dance model would overwrite any mouth work done before it</p></div>
+    <div class="pipeline">
+      <article class="step"><div class="n">1</div><h3>Dance — H3 Fun ControlNet</h3><p>Character image + driving dance video → built-in <code>SDPose</code> extractor (133-keypoint whole body: body + hands + face + feet) → pose video → H3. Render <b>720×1280 or 864×1152</b>, 12s = <b>277–294 frames @ 24fps</b>. Native audio off / ignored.</p></article>
+      <div class="arrow" aria-hidden="true">→</div>
+      <article class="step"><div class="n">2</div><h3>Lip-sync — post-process</h3><p><code>VHS_LoadVideo</code> the finished dance + <b>isolated vocal stem</b> → LatentSync Enhanced (or MuseTalk / isolated Wav2Lip) → <code>VHS_VideoCombine</code> with the <b>original full song</b> muxed back. These models only repaint the mouth — the dance take survives untouched.</p></article>
+      <div class="arrow" aria-hidden="true">→</div>
+      <article class="step"><div class="n">3</div><h3>Finish — upscale last</h3><p>Upscale 720×1280 / 864×1152 → <b>1080×1920</b> (4x-UltraSharp or ReCaVSR), trim/cut on the beat in the editor, captions, export. Budget ~1–3&nbsp;min per 12s clip for the upscale.</p></article>
+    </div>
+    <div class="note"><b>⚠ The beat caveat — read this first:</b> Nothing here does beat detection or retiming. Pose/video transfer preserves timing frame-for-frame, so moves land on the beat <b>only if your reference dancer is already dancing on-beat to the same song at the same tempo</b>. If the reference is off-beat, fix it before generation (trim / time-remap) or cut the finished clip on the beat after.</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Dance &amp; motion transfer</h2><p>Pose-driven first, video-reference second</p></div>
+    <div class="grid">
+      <article class="card pick"><span class="badge">★ First choice</span><h3>MiniMax H3 Fun ControlNet Union</h3><p>Official template. One patch conditions H3 on Pose / Depth / Canny / HED / MLSD control videos. Works with both fl2va and ref2va. Prompt with <span class="mono">&lt;Picture 1&gt;</span> to lock identity. Keep guidance_scale 1.0.</p><ul><li>No custom nodes — ComfyUI ≥0.35 (you have 0.46 ✓)</li><li>Optional 4-step Turbo LoRA for speed, slightly lower audio/motion quality</li></ul><div class="meta"><div><dt>Adds</dt><dd>~4.3 GB</dd></div><div><dt>Files</dt><dd>ControlNet 2.3GB + SDPose 1.9GB + detector 0.1GB</dd></div><div><dt>VRAM</dt><dd>Tested 12GB</dd></div><div><dt>Length</dt><dd>5–15s, ≤~1MP</dd></div></div><a class="src" href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-fun-controlnet">Official docs → docs.comfy.org</a></article>
+
+      <article class="card"><span class="badge grey">Test it</span><h3>H3 ref2va — video-reference transfer</h3><p>Same <span class="mono">MiniMaxH3ReferenceToVideo</span> node, no pose extraction: feed a reference video (<span class="mono">&lt;Video 1&gt;</span>) + character photo and it swaps the actor while keeping camera, lighting and choreography. Up to 9 images, 3 videos, 3 audio in one pass.</p><ul><li>Wire decoded IMAGE frames to <span class="mono">ref_video_0</span> — not a raw VIDEO output</li><li>Downscale reference to 0.4MP first, or renders run 5–8× slower</li></ul><div class="meta"><div><dt>Needs</dt><dd>ref2va 19.5GB*</dd></div><div><dt>Plus</dt><dd>Turbo LoRA 1.82GB</dd></div><div><dt>VRAM</dt><dd>Same H3 footprint</dd></div></div><p class="small">*If you don’t already own the ref2va files.</p><a class="src" href="https://stable-diffusion-art.com/minimax-h3-reference-to-video/">Tutorial → stable-diffusion-art.com</a></article>
+
+      <article class="card"><span class="badge grey">Fallback</span><h3>Wan Animate 2</h3><p>Successor to Wan2.2 Animate. Reads driving video frames directly — no pose/skeleton preprocessing. Official templates: base int8 + lightx2v (6 steps) and distilled (10 steps, no CFG).</p><ul><li>No audio input — lip-sync is always a separate pass</li><li>No 16GB timing published; only benchmark is on a 48GB RTX 6000 Ada</li><li>Needs <span class="mono">clip_vision_h</span> + a specific loader, or the driving video is silently ignored</li></ul><div class="meta"><div><dt>16GB pick</dt><dd>GGUF TURBO Q4_K_M</dd></div><div><dt>Size</dt><dd>11.34 GB</dd></div><div><dt>Licence</dt><dd>Apache 2.0</dd></div></div><a class="src" href="https://localaimaster.com/blog/wan-animate-2-local-guide">Local guide → localaimaster.com</a></article>
+    </div>
+    <details><summary>What about Wan2.2 Animate v1, MimicMotion, MusePose &amp; AnimateDiff?</summary>
+      <p><b>Wan2.2 Animate v1</b> (Sep 2025, 14B) works but is heavy: FP8 ~14GB (or GGUF), plus UMT5, VAE, CLIP-ViT-H, ViTPose/SAM2. Reports for 16GB at 512×768 disagree — ~6–9 min and 8–12 min per 5s clip both appear — treat as “several minutes per 5s.” 24GB is the comfortable floor for FP8 at 720p. No audio input.</p>
+      <p><b>MimicMotion</b> (last updated Jan 2025) and <b>MusePose</b> (May 2024) are usable but superseded / low-res by 2026 standards — reviewers call MimicMotion a “well-made museum piece.” <b>AnimateDiff + ControlNet does not copy motion from a source video</b> at all; motion comes from the text prompt. <b>Champ, StableAnimator, MagicAnimate, Animate Anyone:</b> no maintained ComfyUI wrapper found — don’t build a pipeline on them.</p>
+    </details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Lip-sync — pick by licence &amp; sharpness</h2><p>All three dub a finished video; none generate the dance</p></div>
+    <div class="grid">
+      <article class="card pick"><span class="badge">★ Sharpest</span><h3>LatentSync 1.6 Enhanced</h3><p>Audio-conditioned latent diffusion, 512×512 mouth region — sharpest open option. Enhanced fork adds no-face-safe frames + OOM-guard chunking.</p><ul><li>README says 1.6 wants 18GB — marginal on 16GB, hence chunking</li><li>Likes clean, frontal, 25fps, face-visible footage; no anime faces</li><li>Original wrapper breaks on Python 3.12 (mediapipe) — use the Enhanced fork</li></ul><div class="meta"><div><dt>chunk_frames</dt><dd>48 @ 16GB</dd></div><div><dt>Download</dt><dd>~5.2 GB</dd></div><div><dt>Needs</dt><dd>ffmpeg on PATH</dd></div><div><dt>Licence ⚠</dt><dd>OpenRAIL++ + InsightFace*</dd></div></div><p class="small">*InsightFace detector models are non-commercial research-only — check before commercial use.</p><a class="src" href="https://github.com/GuardSkill/ComfyUI-LatentSyncEnhanced">Repo → github.com/GuardSkill</a></article>
+
+      <article class="card"><span class="badge">Commercial-safe</span><h3>MuseTalk 1.5</h3><p>Latent-space mouth inpainting, 256×256 face region, Whisper audio features + DWPose landmarks. Sharper than Wav2Lip, less head movement than SadTalker.</p><ul><li>Ran on a 4GB laptop GPU in fp16 (~5 min for 8s there) — comfortable on 16GB</li><li>Node last updated May 2024 (stale) though the model was updated Sep 2025</li><li>Windows install is the painful one: mmlab stack (<span class="mono">mmcv / mmdet / mmpose</span> via openmim)</li></ul><div class="meta"><div><dt>Download</dt><dd>~4.2 GB</dd></div><div><dt>Node</dt><dd>MuseTalkRun</dd></div><div><dt>Licence</dt><dd>MIT ✓ commercial</dd></div></div><a class="src" href="https://github.com/chaojie/ComfyUI-MuseTalk">Repo → github.com/chaojie</a></article>
+
+      <article class="card"><span class="badge warn">Lightest · non-commercial</span><h3>Wav2Lip — isolated variant</h3><p>Best-known lip accuracy, ~2GB at inference (verified on an 8GB RTX 2060 Super). The isolated <span class="mono">H3LipSyncWav2Lip</span> node runs it in a subprocess, so its ancient deps can’t break your H3 environment.</p><ul><li>Soft 96×96 mouth + faint seam — plan a CodeFormer/GFPGAN pass after</li><li>Don’t forget <span class="mono">s3fd.pth</span> face detector alongside <span class="mono">wav2lip_gan.pth</span></li></ul><div class="meta"><div><dt>VRAM</dt><dd>~2 GB</dd></div><div><dt>Licence ⚠</dt><dd>Non-commercial only</dd></div><div><dt>Era</dt><dd>2020 code</dd></div></div><a class="src" href="https://comfy.icu/node/H3LipSyncWav2Lip">Isolated node → comfy.icu</a> <a class="src" href="https://github.com/ShmuelRonen/ComfyUI_wav2lip">Classic node → github.com/ShmuelRonen</a></article>
+    </div>
+    <div class="note"><b>Singing caveat:</b> Wav2Lip, MuseTalk and LatentSync were trained on <b>speech</b>. A full song mix degrades them. Separate the vocal stem first (MelBandRoFormer nodes or Demucs/UVR), lip-sync to the stem, then mux the full song back. H3 ref2va native audio, Wan2.2-S2V and InfiniteTalk explicitly handle singing/performance.</div>
+    <details><summary>Also in the research: Zura loader, InfiniteTalk, SadTalker, Hallo</summary>
+      <ul>
+        <li><b>Zura nodes</b> — one loader that tries LatentSync 1.6, falls back to MuseTalk 1.5; run <span class="mono">Setup_Speech_Windows.cmd</span> once. Newer, less battle-tested. <a href="https://github.com/ZURAVFX/ComfyUI_zura_nodes">github.com/ZURAVFX</a></li>
+        <li><b>InfiniteTalk</b> (via WanVideoWrapper) — regenerates lips + head + body, unlimited length in chunks, built on Wan2.1-I2V-14B. Heavy, and the whole clip regenerates so your dance take can drift. Best for talking avatars, not preserving a take.</li>
+        <li><b>SadTalker &amp; Hallo/Hallo2</b> — image + audio → talking head. Wrong shape for dubbing a dance video (they invent motion from a still). SadTalker last pushed Jun 2024; Hallo2 last updated Oct 2024, square 512px + 16kHz wav only. Deprioritise both.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Could one node do both? Two tests worth one render each</h2><p>Unproven — don’t plan the reel on either until a test passes</p></div>
+    <div class="grid2">
+      <article class="card"><span class="badge warn">Unproven combo</span><h3>H3 ref2va + Fun ControlNet + reference audio</h3><p>The <span class="mono">MiniMaxH3ReferenceToVideo</span> node accepts a pose control video <em>and</em> reference audio (<span class="mono">&lt;Audio 1&gt;: fully_copy</span>) <em>and</em> a character image at once. Nothing in the docs says this combination is tested. The ControlNet docs note the structural branch guides video while “H3’s normal prompt and audio path remain responsible for the soundtrack,” and turbo slightly lowers both audio and motion quality.</p><p><b>Suggested test:</b> 5s, 720×1280, turbo off. The <b>H3 LongMedia pack v0.3.0</b> also adds an explicit <span class="mono">lip_sync</span> mode and a <span class="mono">preserve_reference</span> audio mode (source audio drives timing while the original track is preserved untouched) if you go this route.</p><a class="src" href="https://civitai.com/models/2954231/minimax-h3-ref2va-lip-sync-turbo-v20?modelVersionId=3446140">ref2va lip-sync workflow → Civitai</a></article>
+      <article class="card"><span class="badge warn">Experimental on 16GB</span><h3>Wan2.2-S2V — single model, audio + pose</h3><p>One model: image + audio + optional DW-Pose video — pose drives the body while audio drives the mouth, at 480/720p in 77-frame chunks @16fps.</p><ul><li>FP8 model alone is 16.39GB; full template load 25.24GB — does not fit 16GB fully</li><li>Only runs here via RAM streaming/offload or GGUF Q4_K_M (13.86GB)</li><li>No published ComfyUI speed figure on 16GB; Wan’s own script cites 80GB</li></ul><p><b>Verdict:</b> try at 480p with Q4_K_M if curious — not as the main pipeline.</p><a class="src" href="https://www.genvidkit.com/blog/wan-2-2-s2v">S2V breakdown → genvidkit.com</a></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>9:16 sizing &amp; time budget</h2><p>Third-party reports, not measured on your card — order-of-magnitude only</p></div>
+    <div class="rows" role="table" aria-label="Render guidance">
+      <div class="row head"><div>Decision</div><div>Do this</div><div>Why</div></div>
+      <div class="row"><div>Render size</div><div>720×1280 (0.92MP) or 864×1152 (0.995MP)</div><div>Your current 864×1152 is already at H3’s ~1MP native cap. Set Resolution Selector to 9:16, multiple 32; 0.4MP for drafts.</div></div>
+      <div class="row"><div>Don’t render</div><div>1080×1920 direct (2.07MP)</div><div>Exceeds the training-area cap and degrades anatomy. One comparison: 960×544 + enlarge = 188s vs 377s rendering 1920×1088 direct.</div></div>
+      <div class="row"><div>Frame count</div><div>277f ≈ 11.5s · 294f ≈ 12.25s</div><div>H3 snaps to a 17n+5 grid at 24fps (124f ≈ 5.2s, 192f ≈ 8s). A longer control video is trimmed; a shorter one holds its last frame.</div></div>
+      <div class="row"><div>Dance render</div><div>Budget ~5–15 min / 12s take</div><div>Inferred from neighbouring measurements — includes ~1–2 min to load ~37GB of weights on first run. Longer with ControlNet + turbo off. Exact time for your FL2V int8 / 8-step config is not published.</div></div>
+      <div class="row"><div>Lip-sync pass</div><div>Minutes per 12s clip</div><div>Wav2Lip: a few minutes. MuseTalk: ~5 min for 8s on a 4GB laptop (faster on 16GB). LatentSync chunked: VRAM-bound, not length-bound.</div></div>
+      <div class="row"><div>Upscale order</div><div>Lip-sync after upscale if VRAM allows</div><div>Upscaling after lip-sync can soften the mouth. If you must upscale after, accept slightly softer lips.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Recommended order of work</h2><p>From the report’s shortlist</p></div>
+    <ol class="work">
+      <li><div><h3>Add the H3 Fun ControlNet files, run a 5s dance test</h3><p>720×1280, clean single-person on-beat reference, static camera. Check the extracted SDPose pose video before committing to a long render — pose extraction jitters on fast motion, blur, occlusion, crossed limbs and baggy clothing.</p></div></li>
+      <li><div><h3>In parallel: install LatentSync Enhanced, test on that 5s clip</h3><p>Set <span class="mono">chunk_frames 48</span>, feed an isolated vocal stem, mux the full song back. Confirm ffmpeg is on PATH first — LatentSync and Wav2Lip hard-fail without it.</p></div></li>
+      <li><div><h3>Only if 1 + 2 disappoint: test the single-node combos</h3><p>H3 ref2va pose + audio in one graph, and/or Wan Animate 2 GGUF Q4_K_M. One 5s test each — don’t build on them blind.</p></div></li>
+      <li><div><h3>Upscale to 1080×1920 last</h3><p>4x-UltraSharp or ReCaVSR (its 16GB workflow maps 720×1280 → 1080×1920; a 720p→4K 15s clip took ~3 min on an RTX 5070 Ti 16GB).</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Gotchas that will bite</h2></div>
+    <div class="cols">
+      <div class="panel"><h3>💾 Disk &amp; Windows installs</h3><ul>
+        <li><b>Budget 100GB+ free</b> if you keep H3 + one Wan model + one lip-sync model. H3 full set alone is ~69GB (FL2VA 21GB + Ref2VA 21GB + qwen encoder 14.6GB + VAEs + LoRAs + ControlNet/SDPose).</li>
+        <li>Install custom nodes with the portable build’s <span class="mono">python_embeded\python.exe -m pip</span> — not system pip.</li>
+        <li>Don’t copy old pinned deps (torch 2.1 / xformers 0.0.22 / mediapipe, Python ≤3.11) onto a ComfyUI 0.46 env. Prefer the Enhanced fork and isolated-subprocess packs.</li>
+        <li>For non-H3 models, pose comes from <span class="mono">comfyui_controlnet_aux</span> DWPose — whole-body (hands + face + feet), preferred over classic OpenPose for dance, but it pulls the OpenMMLab stack.</li>
+      </ul></div>
+      <div class="panel"><h3>🎥 Framing &amp; audio plumbing</h3><ul>
+        <li><b>Face size is the hidden constraint.</b> Lip-sync needs a clean, roughly frontal, visible face all clip long. In a wide full-body dance shot the face is tiny (MuseTalk works on 256×256; LatentSync 1.6 on 512×512) — expect weak sync wide, tight sync only on closer cuts. Plan framing accordingly.</li>
+        <li>Reference-video audio <em>can</em> drive lip-sync: <span class="mono">VHS_LoadVideo</span> / <span class="mono">Get Video Components</span> extracts it for a lip-sync node or H3 <span class="mono">ref_video_audio_0</span>. But a full mix syncs worse than isolated vocals — separate the stem.</li>
+        <li>For “our own motion”: pose-guided is the authored route — the skeleton sequence <em>is</em> the choreography, whether it comes from a reference clip, hand-built poses, or a Blender block-out rendered as the driving pose video. The report covers pose extraction + transfer; authoring poses from scratch in Blender wasn’t separately benchmarked.</li>
+        <li>Only dub/animate people you have consent/rights for.</li>
+      </ul></div>
+    </div>
+    <details><summary>Open questions — not verified by the research</summary>
+      <ul>
+        <li>No live render was run on your RTX 4060 Ti 16GB — all times are third-party reports and may differ, especially Wan Animate / S2V, where no 16GB timing is published at all.</li>
+        <li>Whether H3 ref2va + Fun ControlNet + reference audio in one graph gives usable lip-sync while preserving pose — no source documents it; needs the test render above.</li>
+        <li>Exact 12s render time for your exact FL2V int8 / 8-step / 864×1152 config with ControlNet added — not published.</li>
+        <li>Whether your reference dance footage keeps a clean frontal face visible throughout — depends on the footage, not verifiable from the web.</li>
+        <li>Hallo v1 has no ComfyUI node found at all.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>
+    <p><b>Sources</b> — research dated 2026-11-29, from web index + fetched pages. Key sources:</p>
+    <p class="sources">
+      <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-fun-controlnet">docs.comfy.org — H3 Fun ControlNet Union</a><br>
+      <a href="https://stable-diffusion-art.com/minimax-h3-reference-to-video/">stable-diffusion-art.com — H3 ref2va</a><br>
+      <a href="https://jutsustudio.com/blog/open-source-lip-sync/">jutsustudio.com — lip-sync comparison</a><br>
+      <a href="https://github.com/GuardSkill/ComfyUI-LatentSyncEnhanced">github.com/GuardSkill — LatentSync Enhanced</a><br>
+      <a href="https://github.com/chaojie/ComfyUI-MuseTalk">github.com/chaojie — MuseTalk</a><br>
+      <a href="https://github.com/ShmuelRonen/ComfyUI_wav2lip">github.com/ShmuelRonen — Wav2Lip</a><br>
+      <a href="https://github.com/ZURAVFX/ComfyUI_zura_nodes">github.com/ZURAVFX — Zura nodes</a><br>
+      <a href="https://www.genvidkit.com/blog/wan-2-2-s2v">genvidkit.com — Wan2.2-S2V</a><br>
+      <a href="https://localaimaster.com/blog/wan-animate-2-local-guide">localaimaster.com — Wan Animate 2</a><br>
+      <a href="https://civitai.com/models/3050123/minimax-h3-ultimate-12gb-t2vi2vfflfr2vmultiframecontrolnetextend-one-dropdown-with-audio">Civitai — H3 Ultimate 12GB</a>
+    </p>
+    <p>Licence summary: Wav2Lip non-commercial only · LatentSync OpenRAIL++ + InsightFace research-only detector · MuseTalk MIT · Wan family Apache 2.0 · H3 under the MiniMax H3 Community License.</p>
+  </footer>
+</div>
+</body>
+</html>

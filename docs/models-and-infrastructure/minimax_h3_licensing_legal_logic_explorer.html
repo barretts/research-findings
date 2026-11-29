@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniMax H3 Licensing & Legal Logic Explorer</title>
+  <!-- Chosen Palette: Warm Alabaster & Legal Slate (Background #FAF8F5, Surface #FFFFFF, Primary Ink #1C1917, Restricted Terracotta #B91C1C, Cleared Teal #0F766E, Statutory Indigo #3730A3) -->
+  <!-- Application Structure Plan: Designed as a 5-part thematic analytical briefing moving from architectural root cause to actionable user decisions: (1) Executive Paradox & Two-Lane Architecture Inspector (contrasting the global hosted API against geo-fenced local weights), (2) The 5 Legal Pillars Explorer & Quantitative Exposure Chart (explaining why personal/educational carve-outs protect end users rather than commercial model providers), (3) The August 2026 Jurisdictional Convergence & Interactive Timeline (US, EU, UK, South Korea), (4) Industry Playbook & Peer Modality Benchmark (Tencent Hunyuan lineage and peer revenue/territory comparison), and (5) Enforceability Reality & Interactive Compliance Path Finder (helping creators/researchers navigate waivers, API privacy caveats, and open alternatives). This task-and-causality structure makes complex cross-border IP and AI regulation immediately intuitive. -->
+  <!-- Visualization & Content Choices: (1) Two-Lane System Diagram -> Goal: Organize/Compare -> Interactive HTML/CSS architectural flow with toggle -> Clarifies why omitted server-side guardrails (H3-Context-IR) drive territorial gating -> Vanilla JS + Tailwind. (2) Regulatory & Litigation Exposure Chart -> Goal: Compare -> Interactive dual-mode Bar Chart (Macro Turnover/Cap Benchmarks vs. Per-Violation Penalties) -> Avoids scale distortion while showing concrete financial stakes -> Chart.js Canvas. (3) Jurisdictional & Chronological Explorer -> Goal: Change/Inform -> Interactive region tabs + filterable 2025-2026 timeline -> Highlights the Aug 2, 2026 compliance cliff -> Vanilla JS. (4) Peer Open-Weight Revenue Ceiling Chart & Matrix -> Goal: Compare/Organize -> Horizontal Bar Chart + filterable table -> Contrasts MiniMax H3 ($20M cap, 4-region ban) against H3-Image ($1M), LTX-2.5 ($10M, global), and Wan 2.2 (Apache 2.0) -> Chart.js Canvas. (5) Compliance Path Finder -> Goal: Inform/Decision Support -> Interactive 3-variable rule engine -> Translates Section V.4 output traps and Nov 2026 privacy caveats into personalized recommendations -> Vanilla JS. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .tab-active {
+      background-color: #1C1917;
+      color: #FFFFFF;
+      border-color: #1C1917;
+    }
+    .pill-shadow {
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-stone-900 text-amber-50 font-bold text-sm">H3</span>
+        <div>
+          <span class="font-bold text-stone-900 tracking-tight text-sm sm:text-base block leading-none">MiniMax H3 Legal Logic</span>
+          <span class="text-[11px] text-stone-500 hidden sm:block">2026 Open-Weight Territorial Restriction Analysis</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-stone-600">
+        <a href="#architecture" class="hover:text-stone-950 transition-colors">Two-Lane Split</a>
+        <a href="#pillars" class="hover:text-stone-950 transition-colors">5 Legal Pillars</a>
+        <a href="#jurisdictions" class="hover:text-stone-950 transition-colors">4 Excluded Regions</a>
+        <a href="#benchmarks" class="hover:text-stone-950 transition-colors">Peer Playbook</a>
+        <a href="#pathfinder" class="px-3 py-1.5 rounded-full bg-stone-900 text-white hover:bg-stone-800 transition-colors">Path Finder</a>
+      </nav>
+      <button id="mobileMenuBtn" class="md:hidden px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-stone-700" aria-label="Toggle Menu">
+        Menu ☰
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-2 text-sm">
+      <a href="#architecture" class="block py-1 text-stone-700 font-medium">1. Two-Lane Architecture</a>
+      <a href="#pillars" class="block py-1 text-stone-700 font-medium">2. Why No Personal/Edu Carve-Out</a>
+      <a href="#jurisdictions" class="block py-1 text-stone-700 font-medium">3. The 4 Excluded Jurisdictions</a>
+      <a href="#benchmarks" class="block py-1 text-stone-700 font-medium">4. Peer Industry Playbook</a>
+      <a href="#pathfinder" class="block py-1 text-stone-900 font-bold">5. Compliance Path Finder →</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 pill-shadow">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-800 border border-red-200">Effective August 2, 2026</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200">MiniMax H3 Community License</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">Hosted API Globally Open</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight leading-tight mb-4">
+        Why MiniMax H3 Blocks Default Local Use in the US, UK, EU, and South Korea—Even for Personal or Educational Projects
+      </h1>
+      <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-4xl mb-6">
+        MiniMax’s refusal to grant default personal, hobbyist, or academic rights for its open-weight H3 video-and-audio model across four major jurisdictions is driven by <strong class="text-stone-900">defensive corporate liability insulation</strong>, not hostility toward students or independent creators. Statutory personal-use and research exemptions shield <em class="text-stone-800">end users</em>, not the commercial provider placing an unmoderated synthetic-media engine onto newly regulated markets while fighting an active Hollywood copyright lawsuit.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Core Asymmetry</div>
+          <div class="text-xl font-extrabold text-stone-900">API Open vs. Weights Gated</div>
+          <p class="text-xs text-stone-600 mt-1">Cloud API & Hailuo AI work globally; self-hosted weights exclude US, UK, EU & South Korea (§I.5).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Modality-Specific Rule</div>
+          <div class="text-xl font-extrabold text-teal-800">M2.7 Text Is Global</div>
+          <p class="text-xs text-stone-600 mt-1">MiniMax-M2.7 allows free global personal & academic use; geo-fencing targets H3 video & H3-Image.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Litigation & Fine Stakes</div>
+          <div class="text-xl font-extrabold text-red-800">$150K/Work & 3% ARR</div>
+          <p class="text-xs text-stone-600 mt-1">US willful copyright damages plus EU AI Act Art. 101 fines (~$24M on $800M ARR) hit live Aug 2, 2026.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Opt-In Escape Hatch</div>
+          <div class="text-xl font-extrabold text-indigo-900">Free Waiver &lt;$1M ARR</div>
+          <p class="text-xs text-stone-600 mt-1">A separate waiver portal converts anonymous liability into contractually ring-fenced compliance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-800">Section 01 · Technical & Contractual Split</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">The Two-Lane Architecture: Why the API Is Legal Globally While Open Weights Are Locked Out</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          To understand MiniMax’s licensing logic, compare what runs inside MiniMax’s cloud against what was uploaded to Hugging Face on August 3, 2026. Use the interactive lane switch below to inspect how omitting server-side guardrails forces MiniMax to replace technical filters with a territorial legal firewall, and filter the clause comparison table underneath.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 pill-shadow space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">Interactive H3 Stack & Control Inspector</h3>
+            <p class="text-xs text-stone-500">Toggle between deployment lanes to see which modules run and how compliance is enforced.</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200 self-start">
+            <button id="laneApiBtn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-stone-900 text-white">
+              Lane 1: Hosted Cloud API
+            </button>
+            <button id="laneWeightsBtn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-stone-900">
+              Lane 2: Self-Hosted Weights
+            </button>
+          </div>
+        </div>
+
+        <div id="laneBanner" class="p-4 rounded-xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-800" id="laneStatusTag">● Globally Authorized (US, UK, EU, South Korea Included)</div>
+            <p class="text-sm text-teal-950 font-medium mt-0.5" id="laneStatusSummary">
+              Every prompt and render passes through MiniMax’s cloud enclosure, enforcing automated safety filters, IP screening, and provenance disclosures before output delivery.
+            </p>
+          </div>
+          <span class="text-xs font-mono bg-white/80 text-teal-900 px-3 py-1.5 rounded-lg border border-teal-200 shrink-0" id="laneCodeBadge">
+            Refusal Codes Active: 1026, 1027, 1040, 1046
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4" id="moduleCards">
+          <div class="p-4 rounded-xl border border-teal-300 bg-teal-50/40 transition-all" data-module="context">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">Module 1</span>
+              <span class="text-xs font-semibold text-teal-800 module-state">Included (Cloud)</span>
+            </div>
+            <h4 class="font-bold text-stone-900 text-sm">H3-Context-IR</h4>
+            <p class="text-xs text-stone-600 mt-1">Interprets prompts and multimodal references; omitted from open-weight download.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-teal-300 bg-teal-50/40 transition-all" data-module="moderation">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">Guardrail Layer</span>
+              <span class="text-xs font-semibold text-teal-800 module-state">Included (Cloud)</span>
+            </div>
+            <h4 class="font-bold text-stone-900 text-sm">Automated Moderation</h4>
+            <p class="text-xs text-stone-600 mt-1">Screens text, images, audio & clips for IP infringement, likenesses, and unlawful content.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-stone-300 bg-stone-50 transition-all" data-module="base">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-stone-200 text-stone-800">Module 2 & 3</span>
+              <span class="text-xs font-semibold text-stone-700 module-state">Core Checkpoint</span>
+            </div>
+            <h4 class="font-bold text-stone-900 text-sm">H3-Base (FL2VA & Ref2VA)</h4>
+            <p class="text-xs text-stone-600 mt-1">Generates 768p video + 32 kHz stereo audio. Only component published locally.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-teal-300 bg-teal-50/40 transition-all" data-module="regen">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">Module 4</span>
+              <span class="text-xs font-semibold text-teal-800 module-state">Included (Cloud)</span>
+            </div>
+            <h4 class="font-bold text-stone-900 text-sm">H3-Regenerate-2K</h4>
+            <p class="text-xs text-stone-600 mt-1">Regenerates outputs at 2K resolution inside hosted cloud infrastructure.</p>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h4 class="text-base font-bold text-stone-900">Clause-by-Clause Comparison: Hosted API vs. Open Weights</h4>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button class="clause-filter px-3 py-1 rounded-full border border-stone-900 bg-stone-900 text-white font-medium" data-filter="all">All Clauses (9)</button>
+              <button class="clause-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium" data-filter="territory">Territory & Outputs</button>
+              <button class="clause-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium" data-filter="liability">Safety & Liability</button>
+              <button class="clause-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium" data-filter="commercial">Commercial Terms</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-stone-800 border-b border-stone-200">
+                  <th class="py-3 px-4 font-bold w-1/4">License Dimension</th>
+                  <th class="py-3 px-4 font-bold w-3/8 text-teal-900">Path 1: Hosted API (Open Platform)</th>
+                  <th class="py-3 px-4 font-bold w-3/8 text-red-900">Path 2: Self-Hosted Open Weights</th>
+                </tr>
+              </thead>
+              <tbody id="clauseTableBody" class="divide-y divide-stone-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars" class="space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-800">Section 02 · Core Legal Reasoning</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Why Not Even Personal, Hobbyist, Academic, or Educational Use?</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          To an individual experimenting in ComfyUI or a university researcher studying diffusion architectures, banning non-commercial local use looks excessive. Select each of the five pillars below to see how inserting a default "personal & educational use" carve-out would puncture MiniMax’s legal defense—and explore the quantitative penalty exposure driving that decision.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 pill-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-5" id="pillarTabs">
+              <button class="pillar-btn px-3 py-2 rounded-lg text-xs font-bold border border-stone-900 bg-stone-900 text-white" data-pillar="0">1. User vs. Provider Shield</button>
+              <button class="pillar-btn px-3 py-2 rounded-lg text-xs font-bold border border-stone-300 text-stone-700 hover:bg-stone-100" data-pillar="1">2. U.S. Inducement Suit</button>
+              <button class="pillar-btn px-3 py-2 rounded-lg text-xs font-bold border border-stone-300 text-stone-700 hover:bg-stone-100" data-pillar="2">3. EU Discovery Trap</button>
+              <button class="pillar-btn px-3 py-2 rounded-lg text-xs font-bold border border-stone-300 text-stone-700 hover:bg-stone-100" data-pillar="3">4. Provenance & Criminal Law</button>
+              <button class="pillar-btn px-3 py-2 rounded-lg text-xs font-bold border border-stone-300 text-stone-700 hover:bg-stone-100" data-pillar="4">5. Post-IPO Firewall</button>
+            </div>
+            <div id="pillarDetail" class="space-y-4"></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-500">
+            <span id="pillarCounter">Pillar 1 of 5</span>
+            <div class="space-x-2">
+              <button id="prevPillar" class="px-3 py-1 rounded border border-stone-300 text-stone-700 hover:bg-stone-100 font-semibold">← Previous</button>
+              <button id="nextPillar" class="px-3 py-1 rounded border border-stone-300 text-stone-700 hover:bg-stone-100 font-semibold">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 pill-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-base font-bold text-stone-900">Statutory & Litigation Exposure</h3>
+                <p class="text-xs text-stone-500">Switch scale to compare macro turnover caps vs. per-violation statutory fines.</p>
+              </div>
+              <select id="exposureModeSelect" class="text-xs font-semibold border border-stone-300 rounded-lg px-2.5 py-1.5 bg-[#FAF8F5] text-stone-800">
+                <option value="macro">Macro Turnover / Cap ($M)</option>
+                <option value="unit">Per-Violation Penalties ($K)</option>
+              </select>
+            </div>
+            <div class="chart-container mt-3">
+              <canvas id="exposureChart"></canvas>
+            </div>
+          </div>
+          <p id="exposureCaption" class="text-xs text-stone-600 mt-3 bg-[#FAF8F5] p-3 rounded-lg border border-stone-200">
+            <strong>Takeaway:</strong> At MiniMax’s reported ~$800M ARR run rate (Aug 2026), EU AI Act Art. 101’s 3% global turnover fine (~$24M) and UK Online Safety Act’s 10% cap (~$80M) create immediate balance-sheet risk if unmoderated weights enter those markets.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="jurisdictions" class="space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-800">Section 03 · Geographic & Chronological Triggers</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Inside the Four Excluded Jurisdictions & The August 2, 2026 Cliff</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          MiniMax made its H3 Community License effective on <strong>August 2, 2026</strong>—the exact day both EU AI Act GPAI enforcement powers and California’s AI Transparency Act took effect, capping seven months of adverse rulings and synthetic-media laws across South Korea, the UK, and the US. Inspect each excluded region and filter the 2025–2026 legal timeline below.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 pill-shadow space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="regionTabs">
+          <button class="region-btn p-3.5 rounded-xl border-2 border-stone-900 bg-stone-900 text-white text-left transition-all" data-region="US">
+            <div class="text-xs opacity-80 font-semibold">North America</div>
+            <div class="text-base font-bold mt-0.5">🇺🇸 United States</div>
+          </button>
+          <button class="region-btn p-3.5 rounded-xl border-2 border-stone-200 bg-[#FAF8F5] text-stone-800 hover:border-stone-400 text-left transition-all" data-region="EU">
+            <div class="text-xs text-stone-500 font-semibold">Single Market</div>
+            <div class="text-base font-bold mt-0.5">🇪🇺 European Union</div>
+          </button>
+          <button class="region-btn p-3.5 rounded-xl border-2 border-stone-200 bg-[#FAF8F5] text-stone-800 hover:border-stone-400 text-left transition-all" data-region="UK">
+            <div class="text-xs text-stone-500 font-semibold">Post-Brexit Regime</div>
+            <div class="text-base font-bold mt-0.5">🇬🇧 United Kingdom</div>
+          </button>
+          <button class="region-btn p-3.5 rounded-xl border-2 border-stone-200 bg-[#FAF8F5] text-stone-800 hover:border-stone-400 text-left transition-all" data-region="KR">
+            <div class="text-xs text-stone-500 font-semibold">First National AI Act</div>
+            <div class="text-base font-bold mt-0.5">🇰🇷 South Korea</div>
+          </button>
+        </div>
+
+        <div id="regionDetailCard" class="p-6 rounded-xl bg-[#FAF8F5] border border-stone-200"></div>
+
+        <div class="pt-4 border-t border-stone-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">The 2025–2026 Regulatory & Litigation Cascade</h3>
+              <p class="text-xs text-stone-500">Filter events leading up to the August 2, 2026 license effective date.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button class="time-filter px-3 py-1 rounded-full border border-stone-900 bg-stone-900 text-white font-medium" data-time="all">All Events</button>
+              <button class="time-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium" data-time="litigation">Litigation</button>
+              <button class="time-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium" data-time="regulation">Statutes & Enforcement</button>
+              <button class="time-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium" data-time="minimax">MiniMax Milestones</button>
+            </div>
+          </div>
+          <div id="timelineGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-800">Section 04 · Industry Lineage & Peer Comparison</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">The Industry Playbook: Legal Lineage and Modality-Specific Licensing</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          MiniMax did not invent this territorial structure from scratch. Section V.4 of the H3 license closely mirrors Section 5.c of Tencent’s August 2025 Hunyuan license (which excluded the EU, UK, and South Korea), with the United States added after MiniMax lost its May 2026 motion to dismiss. Compare commercial revenue ceilings and territorial openness across major 2025–2026 models below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 pill-shadow flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-stone-900">Open-Weight Commercial Revenue Ceilings ($M/Yr)</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Comparing annual revenue caps before separate commercial licensing is required (capped at $25M on axis to show unlimited Apache 2.0 peers).</p>
+            <div class="chart-container mt-4">
+              <canvas id="peerChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-3 text-xs text-stone-600 pt-3 border-t border-stone-200">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-700 inline-block"></span> Excludes US/UK/EU/SK</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-teal-700 inline-block"></span> Globally Available Weights</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-stone-400 inline-block"></span> Hosted API Only ($0 Open)</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 pill-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-stone-900">2025–2026 Frontier Model Licensing Matrix</h3>
+                <p class="text-xs text-stone-500">Filter by modality to see why audio-video generation triggers stricter gating than text.</p>
+              </div>
+              <select id="modalityFilter" class="text-xs font-semibold border border-stone-300 rounded-lg px-3 py-1.5 bg-[#FAF8F5] text-stone-800">
+                <option value="all">All Modalities</option>
+                <option value="av">Video + Audio</option>
+                <option value="video">Silent Video</option>
+                <option value="image">Image Generation</option>
+                <option value="text">Text / Coding</option>
+              </select>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-stone-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-stone-100 text-stone-800 border-b border-stone-200">
+                    <th class="py-2.5 px-3 font-bold">Model</th>
+                    <th class="py-2.5 px-3 font-bold">Modality</th>
+                    <th class="py-2.5 px-3 font-bold">Territorial Policy</th>
+                    <th class="py-2.5 px-3 font-bold">Revenue Cap</th>
+                  </tr>
+                </thead>
+                <tbody id="peerTableBody" class="divide-y divide-stone-200"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mt-4 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-stone-700">
+            <strong>Key Pattern:</strong> While MiniMax’s text model (<code class="font-mono text-stone-900">MiniMax-M2.7</code>) grants unrestricted global personal and academic rights, both <code class="font-mono text-stone-900">MiniMax-H3</code> (video+audio) and <code class="font-mono text-stone-900">MiniMax-H3-Image</code> (Nov 10, 2026) enforce the identical 4-jurisdiction block—with H3-Image lowering the commercial cap from $20M to $1M/year.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pathfinder" class="space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-800">Section 05 · Practical Enforceability & Action Guide</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Enforceability Reality & Interactive Compliance Path Finder</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          Even if pure algorithmic weights face copyrightability doubts in U.S. scholarship, contract covenants (<em>ProCD v. Zeidenberg</em>), institutional IP audits, and the <strong>Section V.4 Output Trap</strong> (which bars displaying local H3 outputs in excluded regions even if rendered elsewhere) create real operational hazards. Select your profile below to find a compliant workflow.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 pill-shadow space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="pfRegion" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">1. Your Location or Audience</label>
+            <select id="pfRegion" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm font-medium bg-[#FAF8F5] text-stone-900">
+              <option value="excluded">US, UK, EU, or South Korea (or Global YouTube/Steam Audience)</option>
+              <option value="permitted">Outside US/UK/EU/SK (Strictly Local Distribution Only)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pfRole" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">2. Project & Revenue Scale</label>
+            <select id="pfRole" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm font-medium bg-[#FAF8F5] text-stone-900">
+              <option value="personal">Personal Hobbyist / Student / Academic Lab</option>
+              <option value="indie">Indie Creator / Startup (&lt;$1M Annual Revenue)</option>
+              <option value="enterprise">Commercial Studio / Enterprise (&gt;$1M–$20M+ ARR)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pfDeploy" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">3. Preferred Execution Mode</label>
+            <select id="pfDeploy" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm font-medium bg-[#FAF8F5] text-stone-900">
+              <option value="local">Local GPU / Self-Hosted Weights (ComfyUI / SGLang)</option>
+              <option value="cloud">Hosted Cloud API / Hailuo AI / Partners</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pfResultCard" class="p-6 rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 space-y-4"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-xl border border-stone-200 bg-[#FAF8F5]">
+            <div class="text-xs font-bold text-indigo-900 uppercase mb-1">Path A · Formal Waiver Portal</div>
+            <h4 class="font-bold text-stone-900 text-sm">platform.minimax.io/h3-license</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Automated ~1-minute free email waiver confirmed for <code class="font-mono">H3-Image</code> (&lt;$1M ARR). For <code class="font-mono">H3</code> video, individual EU creators report slower, inconsistent manual turnaround; requires signing local compliance commitments.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-stone-200 bg-[#FAF8F5]">
+            <div class="text-xs font-bold text-teal-900 uppercase mb-1">Path B · Hosted API & Partners</div>
+            <h4 class="font-bold text-stone-900 text-sm">Open Platform, Hailuo, fal.ai, Replicate</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Cleared globally ($0.025–$0.13/sec API or ~$10/mo Hailuo) with 2K upscaling and no $20M cap. <strong>Security caveat (Nov 26, 2026):</strong> Reuters reported Dragos found private URLs in cloud prompts were accessed externally; never send confidential links or proprietary assets to hosted endpoints.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-stone-200 bg-[#FAF8F5]">
+            <div class="text-xs font-bold text-stone-800 uppercase mb-1">Path C · Cleared Local Alternatives</div>
+            <h4 class="font-bold text-stone-900 text-sm">Lightricks LTX-2.5 & Alibaba Wan 2.2</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              <strong>LTX-2.5</strong> (22B, native audio+video, Aug 11, 2026) is free globally under $10M ARR with zero territorial exclusions. <strong>Wan 2.2</strong> ships under global <strong>Apache 2.0</strong> with zero revenue caps (silent 720p video).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        Interactive Legal & Architectural Synthesis · Based on MiniMax H3 Community License (Effective Aug 2, 2026) & 2026 Statutory Developments
+      </div>
+      <div>
+        Informational analysis only; not formal legal counsel.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const clauseData = [
+      {
+        category: "territory",
+        dimension: "Governing Agreement",
+        api: "MiniMax Open Platform Terms of Service (effective March 30, 2026)",
+        weights: "MiniMax H3 Community License Agreement & Exhibit A AUP (effective August 2, 2026)"
+      },
+      {
+        category: "territory",
+        dimension: "Territorial Scope",
+        api: "Global — fully available in the US, EU, UK, and South Korea",
+        weights: "Worldwide EXCLUDING the US, EU, UK, and South Korea (§I.3, §I.5, §II)"
+      },
+      {
+        category: "territory",
+        dimension: "Personal / Educational Carve-Out",
+        api: "Permitted under standard Open Platform and Hailuo consumer plans",
+        weights: "None in default license; §I.9 binds natural persons for 'any purpose in any field of use'"
+      },
+      {
+        category: "territory",
+        dimension: "Output Geo-Fencing",
+        api: "No territorial display or distribution restriction",
+        weights: "Restricted (§V.4): Outputs may not be used, distributed, or displayed outside Applicable Territory"
+      },
+      {
+        category: "commercial",
+        dimension: "Commercial Revenue Ceiling",
+        api: "None (pay-as-you-go API / subscription)",
+        weights: "Written authorization required above $20M/yr for H3 video (§IV.1); $1M/yr for H3-Image"
+      },
+      {
+        category: "commercial",
+        dimension: "Mandatory Attribution",
+        api: "Not required",
+        weights: "Commercial UI must prominently display 'MiniMax H3' (§IV.2)"
+      },
+      {
+        category: "liability",
+        dimension: "Legal Defense & Indemnity",
+        api: "Limited IP defense against third-party patent/copyright claims (subject to strict conditions)",
+        weights: "Zero defense ('AS IS', §VII.2); user bears full output liability (§VI.4) & indemnifies MiniMax (§VI.3)"
+      },
+      {
+        category: "liability",
+        dimension: "Safety & Moderation Burden",
+        api: "Automated server-side filters (H3-Context-IR; refusal codes 1026, 1027, 1040, 1046)",
+        weights: "Operators must build, test, and maintain safeguards, reporting & suspension systems (§V.5)"
+      },
+      {
+        category: "liability",
+        dimension: "Governing Law & Venue",
+        api: "Governed by Open Platform Terms",
+        weights: "Hong Kong SAR law; exclusive jurisdiction of Hong Kong courts (§IX.1–IX.2)"
+      }
+    ];
+
+    const pillarsData = [
+      {
+        title: "1. Statutory Exemptions Protect the End User, Not the Commercial Provider",
+        tag: "Asymmetric Statutory Shield",
+        mechanism: "Under EU AI Act Article 2(10) and UK CDPA Sections 29/29A, personal-use and non-commercial research exceptions shield qualifying individual users or students—they do NOT exempt a commercial developer placing a general-purpose model onto the market. EU AI Act Art. 2(6) covers scientific research only if a model is developed for the 'sole' purpose of scientific R&D, which H3 fails because MiniMax monetizes it commercially.",
+        whyFails: "Authorizing EU or UK students to download H3 locally still constitutes placing a regulated commercial GPAI/generative system on those markets, triggering full upstream provider duties.",
+        citation: "EU AI Act Art. 2(6) & 2(10); UK CDPA 1988 §§ 29–29A; California SB 942 / SB 1000"
+      },
+      {
+        title: "2. Personal Use Does Not Neutralize U.S. Copyright or Secondary Inducement",
+        tag: "Active Hollywood Litigation",
+        mechanism: "In Disney Enterprises, Inc. et al. v. MiniMax et al. (Case No. 2:25-cv-08768-SB-E), studios sued over consumer-level prompts ('R2-D2', 'Spider-man') generating viral clips. On May 22, 2026, Judge Stanley Blumenfeld Jr. denied MiniMax's motion to dismiss, finding prima facie U.S. personal jurisdiction over Shanghai R&D entity SXJT under Rule 4(k)(2) and sustaining Grokster inducement claims.",
+        whyFails: "Explicitly licensing U.S. consumers—even hobbyists—to run an unmoderated successor to Hailuo locally would create fresh voluntary U.S. contacts mid-litigation and fuel injunction requests.",
+        citation: "Disney v. MiniMax (C.D. Cal., May 22, 2026 Order; Jury Trial set July 12, 2027)"
+      },
+      {
+        title: "3. The Cross-Border Discovery Trap Between Europe and California",
+        tag: "EU Art. 53 vs. U.S. Discovery",
+        mechanism: "Open-weight GPAI models placed on the EU market do not escape EU AI Act Article 53(1)(c)–(d) when monetized or restricted by a custom license. Placing H3 in the EU legally compels MiniMax to publish a detailed public summary of its video training datasets using the official European AI Office template.",
+        whyFails: "Publishing a formal regulatory inventory of video training data while entering fact discovery in California against Disney, Universal, and Warner Bros. Discovery would hand plaintiffs an immediate evidentiary roadmap.",
+        citation: "EU AI Act Art. 53(1)(c)–(d) & Art. 53(2); Federal Fact Discovery (2026–2027)"
+      },
+      {
+        title: "4. Unenforced Weights Conflict With Provenance and Criminal-Safety Laws",
+        tag: "Technical Impossibility",
+        mechanism: "California's AI Transparency Act (SB 942, live Aug 2, 2026) mandates latent watermarks and requires providers to revoke a licensee's license within 96 hours of discovering watermark tampering ($5,000/violation/day). Meanwhile, Section 99 of the UK Crime and Policing Act 2026 (SOA §66I, live June 29, 2026) criminalizes supplying tools that facilitate non-consensual intimate deepfakes unless the supplier takes 'all reasonable steps' (such as vetted access and safeguards).",
+        whyFails: "Anonymous downloaders running raw weights from Hugging Face cannot be monitored, vetted, or revoked within 96 hours.",
+        citation: "CA SB 942 / AB 853 / SB 1000; UK Sexual Offences Act 2003 §66I & §66L (2026)"
+      },
+      {
+        title: "5. The 'No Trespassing Sign' Firewall & Post-IPO Risk Discipline",
+        tag: "Corporate Governance (0100.HK)",
+        mechanism: "Following its January 9, 2026 Hong Kong Stock Exchange IPO (raising ~HK$4.82B at a ~$6.5B valuation) and China's October 2026 overseas AI export-registration rules, MiniMax flagged Disney's copyright suit as a material risk in its maiden annual report. Sections I.5, II, and V.4 act as an unambiguous contractual 'no trespassing' sign.",
+        whyFails: "Instead of diffuse liability from anonymous downloads, MiniMax routes excluded-region users through an opt-in waiver gate that requires applicant identification and contractual compliance commitments.",
+        citation: "MiniMax Group Inc. (0100.HK) 2026 Annual Report; Community License §§ I.5, II, V.4"
+      }
+    ];
+
+    const regionData = {
+      US: {
+        name: "United States",
+        trigger: "Active Hollywood Copyright Suit + California AI Transparency Act (SB 942)",
+        effective: "Suit filed Sept 16, 2025 · MTD Denied May 22, 2026 · SB 942 Live Aug 2, 2026",
+        summary: "MiniMax Head of Developer Relations Ryan Lee explicitly confirmed on Hugging Face and X that the U.S. carve-out stems from active copyright litigation with Disney, Universal, and Warner Bros. Discovery. Judge Blumenfeld kept willful inducement claims (up to $150,000 per infringed work under 17 U.S.C. § 504(c)(2)) alive ahead of a July 12, 2027 jury trial.",
+        statutes: [
+          "Disney v. MiniMax (C.D. Cal. 2:25-cv-08768): Rule 4(k)(2) jurisdiction upheld over Shanghai R&D unit SXJT.",
+          "California AI Transparency Act (SB 942 / AB 853, Aug 2, 2026; SB 1000, Sept 30, 2026): Requires latent watermarks, verification tools, and 96-hour revocation ($5,000/day penalty).",
+          "Federal TAKE IT DOWN Act (enforced May 19, 2026, up to $53k/violation) & NO FAKES Act (S. 4591)."
+        ]
+      },
+      EU: {
+        name: "European Union",
+        trigger: "EU AI Act GPAI Fines (Art. 101), Transparency (Art. 50) & Training Summary (Art. 53)",
+        effective: "August 2, 2026 (Exact Effective Date of H3 Community License)",
+        summary: "August 2, 2026 was the exact date the European Commission gained fining powers up to €15M or 3% of global turnover (~$24M on $800M ARR) and Article 50 synthetic-media marking took effect with NO grace period for new models (Digital Omnibus Reg. (EU) 2026/1744 only deferred pre-Aug 2 systems).",
+        statutes: [
+          "Art. 53(1)(c)–(d): Requires TDM opt-out compliance and a public EU AI Office training-data summary—a fatal discovery risk for MiniMax's U.S. trial.",
+          "Art. 50: Mandatory machine-readable AI watermarks and deepfake disclosures live Aug 2, 2026.",
+          "Omnibus Art. 5 Amendments (effective Dec 2, 2026): Up to €35M or 7% global turnover for non-consensual intimate imagery / CSAM."
+        ]
+      },
+      UK: {
+        name: "United Kingdom",
+        trigger: "Strict CDPA Copyright, Getty Appeal & Criminal Deepfake Tool Offences (SOA §66I)",
+        effective: "SOA §66I Commenced June 29, 2026 · Getty Appeal Heard Nov 2026",
+        summary: "UK copyright law restricts TDM strictly to non-commercial research (CDPA §29A; opt-out reform shelved March 18, 2026), while Getty Images v. Stability AI ([2025] EWHC 2863 (Ch)) established that downloadable weights can be an 'article' for secondary copyright importation—a hazard avoided by remote APIs.",
+        statutes: [
+          "Crime and Policing Act 2026 §99 (SOA §66I, June 29, 2026): Up to 3 years' imprisonment, unlimited fine, and director liability (§66L) for supplying tools facilitating non-consensual intimate deepfakes.",
+          "Data (Use and Access) Act 2025 §138 (Feb 6, 2026): Criminalizes creating or requesting intimate deepfakes.",
+          "Online Safety Act 2023: Ofcom enforcement up to 10% of global turnover for regulated services."
+        ]
+      },
+      KR: {
+        name: "South Korea",
+        trigger: "World's First National AI Basic Act + Strict Deepfake Criminal Statutes",
+        effective: "January 22, 2026 (AI Basic Act & Enforcement Decree Entered Into Force)",
+        summary: "South Korea operationalized the world's first comprehensive national AI law in January 2026 with explicit extraterritorial reach (Article 4) over foreign AI providers affecting Korean users, pairing generative labeling mandates with strict domestic-representative thresholds.",
+        statutes: [
+          "AI Basic Act Art. 31: Mandatory advance AI notice, generative output labeling, and clear deepfake disclosure (up to KRW 30M fine after Jan 2027 grace period).",
+          "Art. 36 Domestic Representative: Triggered at KRW 1T total revenue, KRW 10B (~$6.6M) Korean AI revenue, or 1M daily Korean users.",
+          "Sexual Violence Crimes Punishment Act (2024): Criminalizes creating, sharing, possessing, and viewing sexually explicit deepfakes."
+        ]
+      }
+    };
+
+    const timelineEvents = [
+      { date: "Aug 4, 2025", type: "minimax", title: "Tencent Hunyuan License Template", desc: "Tencent excludes EU, UK, and South Korea in Section 5.c—drafting language later mirrored in MiniMax H3 Section V.4." },
+      { date: "Sept 16, 2025", type: "litigation", title: "Disney, Universal & WB Sue MiniMax", desc: "Major studios file Case No. 2:25-cv-08768 in C.D. Cal. over Hailuo AI character generation and promotional ads." },
+      { date: "Nov 2025", type: "litigation", title: "UK High Court Getty v. Stability Ruling", desc: "Court holds intangible downloaded weights can constitute an 'article' under UK copyright importation rules." },
+      { date: "Jan 9, 2026", type: "minimax", title: "MiniMax IPO on HKEX (0100.HK)", desc: "MiniMax raises ~HK$4.82B (~$618M) at ~$6.5B valuation, heightening public-company compliance scrutiny." },
+      { date: "Jan 22, 2026", type: "regulation", title: "South Korea AI Basic Act Goes Live", desc: "World's first comprehensive national AI statute enters into force with extraterritorial labeling & representative rules." },
+      { date: "Feb 6, 2026", type: "regulation", title: "UK Criminalizes Deepfake Creation", desc: "Data (Use and Access) Act 2025 §138 makes creating or requesting non-consensual intimate deepfakes a crime." },
+      { date: "May 22, 2026", type: "litigation", title: "MiniMax Loses Motion to Dismiss", desc: "Judge Blumenfeld upholds U.S. jurisdiction over Shanghai unit SXJT and sustains Grokster inducement claims." },
+      { date: "June 29, 2026", type: "regulation", title: "UK Criminalizes Deepfake Generator Tools", desc: "Crime and Policing Act 2026 §99 (SOA §66I) commences in England & Wales with corporate/director liability." },
+      { date: "Aug 2, 2026", type: "minimax", title: "H3 License + EU & CA Compliance Cliff", desc: "H3 Community License takes effect on the exact day EU AI Act Art. 50/101 fines and CA SB 942 go live." }
+    ];
+
+    const peerModels = [
+      { name: "MiniMax-H3 (Video+Audio)", modality: "av", modalityLabel: "Video + 32kHz Audio", territory: "Excludes US, UK, EU, SK", status: "restricted", capNum: 20, capLabel: "$20M / yr" },
+      { name: "MiniMax-H3-Image", modality: "image", modalityLabel: "Image Generation", territory: "Excludes US, UK, EU, SK", status: "restricted", capNum: 1, capLabel: "$1M / yr (~1m waiver)" },
+      { name: "Lightricks LTX-2.5 (22B)", modality: "av", modalityLabel: "Video + Audio", territory: "Global (No Geo-Block)", status: "cleared", capNum: 10, capLabel: "$10M / yr" },
+      { name: "Alibaba Wan 2.2", modality: "video", modalityLabel: "Silent Video (720p)", territory: "Global (Apache 2.0)", status: "cleared", capNum: 25, capLabel: "Unlimited (Apache 2.0)" },
+      { name: "MiniMax-M2.7", modality: "text", modalityLabel: "Text & Coding", territory: "Global (Free Personal/Edu)", status: "cleared", capNum: 25, capLabel: "Unrestricted Global" },
+      { name: "Tencent HunyuanVideo 1.5", modality: "video", modalityLabel: "Video Generation", territory: "Excludes EU, UK, SK", status: "restricted", capNum: 15, capLabel: "Custom Threshold" },
+      { name: "Alibaba Wan 2.5–3.0 / Seedance 2.5", modality: "av", modalityLabel: "Video + Audio", territory: "Closed / Hosted API Only", status: "closed", capNum: 0, capLabel: "No Open Weights" }
+    ];
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach(word => {
+        if ((current + " " + word).trim().length <= maxLen) {
+          current = (current + " " + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    const laneApiBtn = document.getElementById("laneApiBtn");
+    const laneWeightsBtn = document.getElementById("laneWeightsBtn");
+    const laneBanner = document.getElementById("laneBanner");
+    const laneStatusTag = document.getElementById("laneStatusTag");
+    const laneStatusSummary = document.getElementById("laneStatusSummary");
+    const laneCodeBadge = document.getElementById("laneCodeBadge");
+    const moduleCards = document.querySelectorAll("#moduleCards > div");
+
+    function setLane(mode) {
+      if (mode === "api") {
+        laneApiBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-stone-900 text-white";
+        laneWeightsBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-stone-900";
+        laneBanner.className = "p-4 rounded-xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+        laneStatusTag.className = "text-xs font-bold uppercase tracking-wider text-teal-800";
+        laneStatusTag.textContent = "● Globally Authorized (US, UK, EU, South Korea Included)";
+        laneStatusSummary.className = "text-sm text-teal-950 font-medium mt-0.5";
+        laneStatusSummary.textContent = "Every prompt and render passes through MiniMax’s cloud enclosure, enforcing automated safety filters, IP screening, and provenance disclosures before output delivery.";
+        laneCodeBadge.className = "text-xs font-mono bg-white/80 text-teal-900 px-3 py-1.5 rounded-lg border border-teal-200 shrink-0";
+        laneCodeBadge.textContent = "Refusal Codes Active: 1026, 1027, 1040, 1046";
+
+        moduleCards.forEach(card => {
+          const mod = card.dataset.module;
+          const badge = card.querySelector(".module-state");
+          if (mod === "base") {
+            card.className = "p-4 rounded-xl border border-stone-300 bg-stone-50 transition-all";
+            badge.className = "text-xs font-semibold text-stone-700 module-state";
+            badge.textContent = "Core Checkpoint";
+          } else {
+            card.className = "p-4 rounded-xl border border-teal-300 bg-teal-50/40 transition-all";
+            badge.className = "text-xs font-semibold text-teal-800 module-state";
+            badge.textContent = "Included (Cloud)";
+          }
+        });
+      } else {
+        laneWeightsBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-red-800 text-white";
+        laneApiBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-600 hover:text-stone-900";
+        laneBanner.className = "p-4 rounded-xl bg-red-50 border border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+        laneStatusTag.className = "text-xs font-bold uppercase tracking-wider text-red-800";
+        laneStatusTag.textContent = "✕ Geo-Fenced (§I.5 & §V.4): Excluded in US, UK, EU & South Korea";
+        laneStatusSummary.className = "text-sm text-red-950 font-medium mt-0.5";
+        laneStatusSummary.textContent = "Downloadable weights omit H3-Context-IR, server-side moderation, and 2K regeneration. MiniMax’s SGLang docs warn that local serving lacks built-in license safeguards—requiring a contractual territory ban.";
+        laneCodeBadge.className = "text-xs font-mono bg-white/80 text-red-900 px-3 py-1.5 rounded-lg border border-red-200 shrink-0";
+        laneCodeBadge.textContent = "Safeguards: Omitted Locally";
+
+        moduleCards.forEach(card => {
+          const mod = card.dataset.module;
+          const badge = card.querySelector(".module-state");
+          if (mod === "base") {
+            card.className = "p-4 rounded-xl border-2 border-stone-900 bg-white transition-all";
+            badge.className = "text-xs font-bold text-stone-900 module-state";
+            badge.textContent = "Downloaded Locally";
+          } else {
+            card.className = "p-4 rounded-xl border border-dashed border-red-300 bg-red-50/40 opacity-85 transition-all";
+            badge.className = "text-xs font-semibold text-red-700 module-state";
+            badge.textContent = "Omitted from Weights";
+          }
+        });
+      }
+    }
+
+    laneApiBtn.addEventListener("click", () => setLane("api"));
+    laneWeightsBtn.addEventListener("click", () => setLane("weights"));
+
+    function renderClauses(filter = "all") {
+      const tbody = document.getElementById("clauseTableBody");
+      const filtered = filter === "all" ? clauseData : clauseData.filter(c => c.category === filter);
+      tbody.innerHTML = filtered.map(row => `
+        <tr class="hover:bg-stone-50/80 transition-colors">
+          <td class="py-3 px-4 font-semibold text-stone-900 align-top">${row.dimension}</td>
+          <td class="py-3 px-4 text-stone-700 align-top">${row.api}</td>
+          <td class="py-3 px-4 text-stone-800 font-medium align-top bg-red-50/20">${row.weights}</td>
+        </tr>
+      `).join("");
+    }
+    renderClauses("all");
+
+    document.querySelectorAll(".clause-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".clause-filter").forEach(b => {
+          b.className = "clause-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium";
+        });
+        btn.className = "clause-filter px-3 py-1 rounded-full border border-stone-900 bg-stone-900 text-white font-medium";
+        renderClauses(btn.dataset.filter);
+      });
+    });
+
+    let currentPillar = 0;
+    function renderPillar(idx) {
+      currentPillar = idx;
+      const p = pillarsData[idx];
+      const detail = document.getElementById("pillarDetail");
+      detail.innerHTML = `
+        <div class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-50 text-indigo-900 border border-indigo-200">
+          ${p.tag}
+        </div>
+        <h3 class="text-lg sm:text-xl font-bold text-stone-900 leading-snug">${p.title}</h3>
+        <div class="space-y-3 text-sm text-stone-700 leading-relaxed">
+          <p><strong class="text-stone-900">Legal Mechanism:</strong> ${p.mechanism}</p>
+          <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200 text-red-950">
+            <strong>Why a Personal / Educational Exception Fails:</strong> ${p.whyFails}
+          </div>
+          <p class="text-xs font-mono text-stone-500 pt-1">Key Authority: ${p.citation}</p>
+        </div>
+      `;
+      document.getElementById("pillarCounter").textContent = `Pillar ${idx + 1} of ${pillarsData.length}`;
+      document.querySelectorAll(".pillar-btn").forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = "pillar-btn px-3 py-2 rounded-lg text-xs font-bold border border-stone-900 bg-stone-900 text-white";
+        } else {
+          btn.className = "pillar-btn px-3 py-2 rounded-lg text-xs font-bold border border-stone-300 text-stone-700 hover:bg-stone-100";
+        }
+      });
+    }
+    renderPillar(0);
+
+    document.querySelectorAll(".pillar-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderPillar(Number(btn.dataset.pillar)));
+    });
+    document.getElementById("prevPillar").addEventListener("click", () => {
+      renderPillar((currentPillar - 1 + pillarsData.length) % pillarsData.length);
+    });
+    document.getElementById("nextPillar").addEventListener("click", () => {
+      renderPillar((currentPillar + 1) % pillarsData.length);
+    });
+
+    const exposureCtx = document.getElementById("exposureChart").getContext("2d");
+    const exposureConfigs = {
+      macro: {
+        labels: [
+          "UK Online Safety Act (10% ARR)",
+          "EU AI Act Art. 5 Omnibus (7% ARR)",
+          "EU AI Act Art. 101 GPAI (3% ARR)",
+          "EU AI Act Art. 101 Base Floor"
+        ].map(l => wrapLabel(l, 16)),
+        fullLabels: [
+          "UK Online Safety Act (10% Global Turnover)",
+          "EU AI Act Art. 5 Omnibus (7% Turnover)",
+          "EU AI Act Art. 101 GPAI (3% Turnover)",
+          "EU AI Act Art. 101 Statutory Floor (€15M)"
+        ],
+        values: [80, 56, 24, 16.2],
+        unit: "$M",
+        colors: ["#991B1B", "#B91C1C", "#DC2626", "#3730A3"],
+        caption: "<strong>Takeaway:</strong> At MiniMax’s reported ~$800M ARR run rate (Aug 2026), EU AI Act Art. 101’s 3% global turnover fine (~$24M) and UK Online Safety Act’s 10% cap (~$80M) create immediate balance-sheet risk if unmoderated weights enter those markets."
+      },
+      unit: {
+        labels: [
+          "US Willful Copyright (Per Work)",
+          "US TAKE IT DOWN Act (Per Violation)",
+          "South Korea AI Act (Per Violation)",
+          "CA SB 942 Transparency (Per Day)"
+        ].map(l => wrapLabel(l, 16)),
+        fullLabels: [
+          "US Willful Copyright Damages (17 U.S.C. §504)",
+          "US FTC TAKE IT DOWN Act (Per Platform Violation)",
+          "South Korea AI Basic Act (KRW 30M Max Fine)",
+          "California SB 942 / AB 853 (Per Violation Per Day)"
+        ],
+        values: [150, 53, 20, 5],
+        unit: "$K",
+        colors: ["#B91C1C", "#C2410C", "#3730A3", "#0F766E"],
+        caption: "<strong>Takeaway:</strong> Per-work willful copyright statutory damages ($150,000/work) in the Hollywood lawsuit and daily California SB 942 penalties ($5,000/day for unrevoked watermark tampering) scale rapidly across viral consumer clips."
+      }
+    };
+
+    let exposureChart = new Chart(exposureCtx, {
+      type: "bar",
+      data: {
+        labels: exposureConfigs.macro.labels,
+        datasets: [{
+          label: "Benchmark Exposure ($M)",
+          data: exposureConfigs.macro.values,
+          backgroundColor: exposureConfigs.macro.colors,
+          borderRadius: 6,
+          barPercentage: 0.62
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: (items) => {
+                const mode = document.getElementById("exposureModeSelect").value;
+                return exposureConfigs[mode].fullLabels[items[0].dataIndex];
+              },
+              label: (ctx) => {
+                const mode = document.getElementById("exposureModeSelect").value;
+                return `Exposure Benchmark: ${ctx.parsed.y} ${exposureConfigs[mode].unit}`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: "#E7E5E4" },
+            ticks: {
+              color: "#57534E",
+              font: { size: 11 },
+              callback: (val) => {
+                const mode = document.getElementById("exposureModeSelect").value;
+                return `$${val}${exposureConfigs[mode].unit === "$M" ? "M" : "K"}`;
+              }
+            }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: "#292524", font: { size: 11, weight: "600" } }
+          }
+        }
+      }
+    });
+
+    document.getElementById("exposureModeSelect").addEventListener("change", (e) => {
+      const cfg = exposureConfigs[e.target.value];
+      exposureChart.data.labels = cfg.labels;
+      exposureChart.data.datasets[0].data = cfg.values;
+      exposureChart.data.datasets[0].backgroundColor = cfg.colors;
+      exposureChart.update();
+      document.getElementById("exposureCaption").innerHTML = cfg.caption;
+    });
+
+    function renderRegion(code) {
+      const r = regionData[code];
+      const card = document.getElementById("regionDetailCard");
+      card.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-stone-200">
+          <div>
+            <h3 class="text-xl font-bold text-stone-900">${r.name} — Exclusion Rationale</h3>
+            <p class="text-xs font-semibold text-red-800 mt-0.5">${r.trigger}</p>
+          </div>
+          <span class="text-xs font-mono bg-white px-3 py-1.5 rounded-lg border border-stone-200 text-stone-700 self-start">
+            ${r.effective}
+          </span>
+        </div>
+        <p class="text-sm text-stone-700 leading-relaxed mt-3">${r.summary}</p>
+        <div class="mt-4 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-500">Key Statutory & Judicial Drivers</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-800">
+            ${r.statutes.map(s => `<li class="flex items-start gap-2"><span class="text-red-700 font-bold mt-0.5">▸</span><span>${s}</span></li>`).join("")}
+          </ul>
+        </div>
+      `;
+      document.querySelectorAll(".region-btn").forEach(btn => {
+        if (btn.dataset.region === code) {
+          btn.className = "region-btn p-3.5 rounded-xl border-2 border-stone-900 bg-stone-900 text-white text-left transition-all";
+          btn.querySelector("div:first-child").className = "text-xs opacity-80 font-semibold";
+        } else {
+          btn.className = "region-btn p-3.5 rounded-xl border-2 border-stone-200 bg-[#FAF8F5] text-stone-800 hover:border-stone-400 text-left transition-all";
+          btn.querySelector("div:first-child").className = "text-xs text-stone-500 font-semibold";
+        }
+      });
+    }
+    renderRegion("US");
+
+    document.querySelectorAll(".region-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderRegion(btn.dataset.region));
+    });
+
+    function renderTimeline(filter = "all") {
+      const grid = document.getElementById("timelineGrid");
+      const items = filter === "all" ? timelineEvents : timelineEvents.filter(e => e.type === filter);
+      const badgeStyles = {
+        litigation: "bg-red-50 text-red-800 border-red-200",
+        regulation: "bg-indigo-50 text-indigo-900 border-indigo-200",
+        minimax: "bg-amber-50 text-amber-900 border-amber-200"
+      };
+      const badgeLabels = {
+        litigation: "Litigation",
+        regulation: "Statute",
+        minimax: "MiniMax / Peer"
+      };
+      grid.innerHTML = items.map(ev => `
+        <div class="p-4 rounded-xl border ${ev.date === 'Aug 2, 2026' ? 'border-red-400 bg-red-50/30' : 'border-stone-200 bg-[#FAF8F5]'} flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-mono font-bold text-stone-900">${ev.date}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded border ${badgeStyles[ev.type]}">${badgeLabels[ev.type]}</span>
+            </div>
+            <h4 class="font-bold text-stone-900 text-sm">${ev.title}</h4>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">${ev.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+    renderTimeline("all");
+
+    document.querySelectorAll(".time-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".time-filter").forEach(b => {
+          b.className = "time-filter px-3 py-1 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-100 font-medium";
+        });
+        btn.className = "time-filter px-3 py-1 rounded-full border border-stone-900 bg-stone-900 text-white font-medium";
+        renderTimeline(btn.dataset.time);
+      });
+    });
+
+    const peerCtx = document.getElementById("peerChart").getContext("2d");
+    const peerColorMap = {
+      restricted: "#B91C1C",
+      cleared: "#0F766E",
+      closed: "#A8A29E"
+    };
+
+    new Chart(peerCtx, {
+      type: "bar",
+      data: {
+        labels: peerModels.map(m => wrapLabel(m.name, 16)),
+        datasets: [{
+          label: "Annual Revenue Cap ($M)",
+          data: peerModels.map(m => m.capNum),
+          backgroundColor: peerModels.map(m => peerColorMap[m.status]),
+          borderRadius: 6,
+          barPercentage: 0.65
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: (items) => peerModels[items[0].dataIndex].name,
+              label: (ctx) => {
+                const m = peerModels[ctx.dataIndex];
+                return `Cap: ${m.capLabel} · ${m.territory}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 25,
+            grid: { color: "#E7E5E4" },
+            ticks: {
+              color: "#57534E",
+              font: { size: 11 },
+              callback: (v) => v === 25 ? "Unlimited" : `$${v}M`
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: "#1C1917", font: { size: 11, weight: "600" } }
+          }
+        }
+      }
+    });
+
+    function renderPeerTable(mod = "all") {
+      const tbody = document.getElementById("peerTableBody");
+      const list = mod === "all" ? peerModels : peerModels.filter(m => m.modality === mod);
+      tbody.innerHTML = list.map(m => {
+        const badge = m.status === "cleared"
+          ? `<span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-semibold text-[11px]">${m.territory}</span>`
+          : m.status === "restricted"
+          ? `<span class="px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200 font-semibold text-[11px]">${m.territory}</span>`
+          : `<span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200 font-semibold text-[11px]">${m.territory}</span>`;
+        return `
+          <tr class="hover:bg-stone-50">
+            <td class="py-2.5 px-3 font-bold text-stone-900">${m.name}</td>
+            <td class="py-2.5 px-3 text-stone-600">${m.modalityLabel}</td>
+            <td class="py-2.5 px-3">${badge}</td>
+            <td class="py-2.5 px-3 font-mono text-xs text-stone-800">${m.capLabel}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+    renderPeerTable("all");
+
+    document.getElementById("modalityFilter").addEventListener("change", (e) => {
+      renderPeerTable(e.target.value);
+    });
+
+    function updatePathFinder() {
+      const region = document.getElementById("pfRegion").value;
+      const role = document.getElementById("pfRole").value;
+      const deploy = document.getElementById("pfDeploy").value;
+      const card = document.getElementById("pfResultCard");
+
+      if (deploy === "cloud") {
+        card.className = "p-6 rounded-2xl border-2 border-teal-300 bg-teal-50/50 space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-800 text-white">✓ Globally Cleared Under Platform Terms</span>
+            <span class="text-xs font-mono text-teal-900">Recommended Path: Hosted API / Hailuo / Partners</span>
+          </div>
+          <h3 class="text-lg font-bold text-stone-900">Cleared for Worldwide Use & Output Distribution</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            Running MiniMax H3 via the MiniMax Open Platform ($0.025–$0.13/sec), Hailuo AI consumer plans (~$10/mo), or authorized partners (fal.ai, Replicate) bypasses the Community License’s territorial exclusions, §V.4 output geo-fencing, and revenue caps—while unlocking the hosted 2K regenerator.
+          </p>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>Operational Privacy Precaution:</strong> Per Reuters’ November 26, 2026 report on Dragos research, private web links embedded in prompts routed to MiniMax’s cloud were accessed externally in test requests. Strip private URLs, credentials, and confidential files before calling hosted endpoints.
+          </div>
+        `;
+        return;
+      }
+
+      if (region === "permitted" && role !== "enterprise") {
+        card.className = "p-6 rounded-2xl border-2 border-amber-300 bg-amber-50/50 space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-800 text-white">⚠ Permitted Locally, But Watch the §V.4 Output Trap</span>
+            <span class="text-xs font-mono text-amber-950">Recommended Path: Local Weights + Waiver if Publishing Globally</span>
+          </div>
+          <h3 class="text-lg font-bold text-stone-900">Authorized Inside Applicable Territory Only</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            Because you operate outside the US, UK, EU, and South Korea and earn under $20M/year, the default Community License covers local generation—provided commercial UIs display <strong>"MiniMax H3"</strong> (§IV.2). However, <strong>Section V.4</strong> prohibits displaying or distributing H3 outputs in the US, UK, EU, or South Korea. If you publish to YouTube, TikTok, Patreon, or Steam, apply for MiniMax’s free waiver (&lt;$1M ARR) or switch to <strong>Lightricks LTX-2.5</strong>.
+          </p>
+        `;
+        return;
+      }
+
+      if (role === "enterprise") {
+        card.className = "p-6 rounded-2xl border-2 border-red-300 bg-red-50/50 space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-800 text-white">✕ Blocked Without Formal Commercial License</span>
+            <span class="text-xs font-mono text-red-900">Recommended Path: Hosted API or Enterprise License Negotiation</span>
+          </div>
+          <h3 class="text-lg font-bold text-stone-900">Dual Barrier: Territorial Exclusion & Commercial Revenue Ceiling</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            Enterprise deployment in excluded jurisdictions—or commercial scale above $20M/year ($1M/year for H3-Image)—requires direct written authorization from MiniMax (<code class="font-mono">platform.minimax.io/h3-license</code>) plus mandatory operator safety/moderation infrastructure (§V.5). For immediate audit-clean production, use the <strong>Hosted API</strong> (which has no revenue cap) or evaluate <strong>Alibaba Wan 2.2</strong> (Apache 2.0, silent video).
+          </p>
+        `;
+        return;
+      }
+
+      card.className = "p-6 rounded-2xl border-2 border-red-300 bg-red-50/50 space-y-3";
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-800 text-white">✕ Not Authorized Under Default Community License</span>
+          <span class="text-xs font-mono text-red-900">Recommended Path: Switch to LTX-2.5 / Wan 2.2 or Request Waiver</span>
+        </div>
+        <h3 class="text-lg font-bold text-stone-900">No Default Personal, Educational, or Indie Carve-Out in Your Region</h3>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          Under Sections I.5, I.9, and II of the MiniMax H3 Community License, natural persons in the US, UK, EU, and South Korea are barred from local deployment even for non-commercial study or hobbyist projects—and university labs or startups will fail IP compliance sign-off.
+        </p>
+        <ul class="text-xs sm:text-sm text-stone-800 space-y-1.5 pt-1">
+          <li><strong>1. Fastest Local Audio-Video Alternative:</strong> Use <strong>Lightricks LTX-2.5 (22B)</strong>—free worldwide under $10M ARR with zero territorial blocks.</li>
+          <li><strong>2. Fully Open-Source Alternative:</strong> Use <strong>Alibaba Wan 2.2</strong> under <strong>Apache 2.0</strong> (silent 720p video, zero restrictions).</li>
+          <li><strong>3. Official H3 Waiver Route:</strong> Apply at <code class="font-mono">platform.minimax.io/h3-license</code> (automated ~1-min approval works smoothly for H3-Image &lt;$1M ARR, though H3 video waivers have faced delays).</li>
+        </ul>
+      `;
+    }
+
+    updatePathFinder();
+    ["pfRegion", "pfRole", "pfDeploy"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updatePathFinder);
+    });
+  </script>
+</body>
+</html>
